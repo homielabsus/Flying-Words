@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying Words GLB check (three r128)</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1b3a; color: #fff7ec; font: 14px/1.4 system-ui, sans-serif; }
+  #ui { position: fixed; left: 12px; top: 10px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #ui select, #ui button { font: inherit; border-radius: 8px; border: 0; padding: 4px 10px; background: #fff7ec; color: #1b1b3a; }
+  #ui button.on { background: #ffd23f; }
+  #log { position: fixed; left: 12px; bottom: 10px; right: 12px; white-space: pre-wrap; font: 12px/1.35 ui-monospace, monospace; }
+  .bad { color: #ff7a9a; } .ok { color: #8dffb0; }
+</style>
+</head>
+<body>
+<div id="ui"><select id="file"></select><span id="clips"></span><span id="vars"></span></div>
+<div id="log"></div>
+<!-- the page's three.js: r128 -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* Serve the art/ folder (any static server) and open tools/viewer.html.
+   ?f=3d/robots3d/robot.glb picks a file; the list comes from manifest.json.
+   Every console warning or error while loading is shown in red at the bottom:
+   a good GLB loads with none. */
+const logEl = document.getElementById('log'), report = { warnings: [], loaded: null, clips: [], playing: [] };
+const say = (t, cls) => { const d = document.createElement('div'); d.textContent = t; if (cls) d.className = cls; logEl.appendChild(d); };
+for (const k of ['warn', 'error']) { const f = console[k].bind(console); console[k] = (...a) => { report.warnings.push(a.join(' ')); say(k + ': ' + a.join(' '), 'bad'); f(...a); }; }
+window.addEventListener('error', (e) => { report.warnings.push(String(e.message)); say('error: ' + e.message, 'bad'); });
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); /* linear output, as on the page */
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x2a0b5c);
+const cam = new THREE.PerspectiveCamera(46, 1, .1, 500); cam.position.set(4, 4, 12);
+const controls = new THREE.OrbitControls(cam, renderer.domElement);
+/* lights like the page's worlds: ambient, a sun, two coloured lamps */
+scene.add(new THREE.AmbientLight(0x9f8cff, .62));
+const sun = new THREE.DirectionalLight(0xffffff, .62); sun.position.set(5, 16, 12); scene.add(sun);
+const lampA = new THREE.PointLight(0xff4fd8, 1.0, 40), lampB = new THREE.PointLight(0x4dfcff, 1.0, 40);
+lampA.position.set(-7, 6, 4); lampB.position.set(7, 6, 4); scene.add(lampA, lampB);
+const grid = new THREE.GridHelper(20, 20, 0x8b5cf6, 0x3d2a7a); scene.add(grid);
+
+let mixer = null, current = null, materials = {};
+const clock = new THREE.Clock(), loader = new THREE.GLTFLoader();
+function fit() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+addEventListener('resize', fit); fit();
+
+function load(f) {
+  report.warnings = []; report.loaded = null; report.clips = []; report.playing = [];
+  logEl.textContent = ''; say('loading ' + f);
+  if (current) scene.remove(current);
+  loader.load('../' + f, (gltf) => {
+    current = gltf.scene; scene.add(current);
+    materials = {};
+    current.traverse((o) => { if (o.material) materials[o.material.name] = o.material; });
+    const v = current.getObjectByName('variants'); if (v) v.visible = false;
+    const box = new THREE.Box3().setFromObject(current), size = box.getSize(new THREE.Vector3());
+    controls.target.set(0, size.y / 2, 0); cam.position.set(size.y * .7, size.y * .75, size.y * 2.3); controls.update();
+    mixer = new THREE.AnimationMixer(current);
+    const clipsEl = document.getElementById('clips'); clipsEl.textContent = '';
+    gltf.animations.forEach((c, i) => {
+      const act = mixer.clipAction(c), b = document.createElement('button');
+      b.textContent = c.name + ' ' + c.duration.toFixed(2) + 's';
+      b.onclick = () => { act.isRunning() ? act.stop() : act.play(); b.classList.toggle('on', act.isRunning()); };
+      clipsEl.appendChild(b); report.clips.push({ name: c.name, seconds: +c.duration.toFixed(3), tracks: c.tracks.length });
+      if (i === 0) { act.play(); b.classList.add('on'); report.playing.push(c.name); }
+    });
+    const varsEl = document.getElementById('vars'); varsEl.textContent = '';
+    const skins = Object.keys(materials).filter((n) => /^var-/.test(n) && !/-trim$/.test(n));
+    skins.forEach((n) => {
+      const b = document.createElement('button'); b.textContent = n;
+      b.onclick = () => current.traverse((o) => {
+        if (!o.material || o.parent && o.parent.name === 'variants') return;
+        const m = o.material.name;
+        if (/^var-/.test(m)) o.material = materials[/-trim$/.test(m) ? n + '-trim' : n] || o.material;
+      });
+      varsEl.appendChild(b);
+    });
+    let tris = 0; current.traverse((o) => { if (o.isMesh && o.visible) { const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+    report.loaded = { file: f, height: +size.y.toFixed(3), tris, materials: Object.keys(materials) };
+    say('loaded ' + f + ': height ' + size.y.toFixed(2) + ', ' + tris + ' tris, clips ' + gltf.animations.map((c) => c.name + ' ' + c.duration.toFixed(2) + 's').join(', '), 'ok');
+    say(report.warnings.length ? report.warnings.length + ' warning(s)' : 'no warnings', report.warnings.length ? 'bad' : 'ok');
+  }, undefined, (err) => { report.warnings.push(String(err)); say('failed: ' + err, 'bad'); });
+}
+window.fwReport = report;
+
+const sel = document.getElementById('file');
+const want = new URLSearchParams(location.search).get('f');
+fetch('../manifest.json').then((r) => r.json()).then((m) => {
+  const files = (m['3d'] || []).map((e) => e.file);
+  if (want && !files.includes(want)) files.unshift(want);
+  for (const f of files) { const o = document.createElement('option'); o.value = o.textContent = f; sel.appendChild(o); }
+  sel.value = want || files[0]; if (sel.value) load(sel.value);
+}).catch(() => { if (want) load(want); });
+sel.onchange = () => load(sel.value);
+
+(function tick() { requestAnimationFrame(tick); if (mixer) mixer.update(clock.getDelta()); else clock.getDelta(); renderer.render(scene, cam); })();
+</script>
+</body>
+</html>

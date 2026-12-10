@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "blender": "5.2.3",
+  "2d": [
+    {
+      "model": "FISH",
+      "variant": "clown",
+      "scene": "sea",
+      "file": "2d/sea/fish-clown.webp",
+      "w": 512,
+      "h": 338,
+      "ar": 0.66,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 14980,
+      "parts": [
+        {
+          "model": "FISH_TAIL",
+          "file": "2d/sea/fish-clown-tail.webp",
+          "w": 164,
+          "h": 164,
+          "ar": 1,
+          "anchor": [
+            1,
+            0.5
+          ],
+          "size": 0.32,
+          "at": [
+            -0.4,
+            -0.01
+          ],
+          "behind": true,
+          "bytes": 3530
+        }
+      ]
+    },
+    {
+      "model": "FISH",
+      "variant": "pink",
+      "scene": "sea",
+      "file": "2d/sea/fish-pink.webp",
+      "w": 512,
+      "h": 338,
+      "ar": 0.66,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 13948,
+      "parts": [
+        {
+          "model": "FISH_TAIL",
+          "file": "2d/sea/fish-pink-tail.webp",
+          "w": 164,
+          "h": 164,
+          "ar": 1,
+          "anchor": [
+            1,
+            0.5
+          ],
+          "size": 0.32,
+          "at": [
+            -0.4,
+            -0.01
+          ],
+          "behind": true,
+          "bytes": 3350
+        }
+      ]
+    },
+    {
+      "model": "FISH",
+      "variant": "tang",
+      "scene": "sea",
+      "file": "2d/sea/fish-tang.webp",
+      "w": 512,
+      "h": 338,
+      "ar": 0.66,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 13428,
+      "parts": [
+        {
+          "model": "FISH_TAIL",
+          "file": "2d/sea/fish-tang-tail.webp",
+          "w": 164,
+          "h": 164,
+          "ar": 1,
+          "anchor": [
+            1,
+            0.5
+          ],
+          "size": 0.32,
+          "at": [
+            -0.4,
+            -0.01
+          ],
+          "behind": true,
+          "bytes": 3458
+        }
+      ]
+    },
+    {
+      "model": "FISH",
+      "variant": "yellow",
+      "scene": "sea",
+      "file": "2d/sea/fish-yellow.webp",
+      "w": 512,
+      "h": 338,
+      "ar": 0.66,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 14568,
+      "parts": [
+        {
+          "model": "FISH_TAIL",
+          "file": "2d/sea/fish-yellow-tail.webp",
+          "w": 164,
+          "h": 164,
+          "ar": 1,
+          "anchor": [
+            1,
+            0.5
+          ],
+          "size": 0.32,
+          "at": [
+            -0.4,
+            -0.01
+          ],
+          "behind": true,
+          "bytes": 3720
+        }
+      ]
+    }
+  ],
+  "3d": [
+    {
+      "world": "robots3d",
+      "name": "robot",
+      "file": "3d/robots3d/robot.glb",
+      "height": 5.24,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 11200,
+      "variants": [
+        "var-teal",
+        "var-orange",
+        "var-pink"
+      ],
+      "clips": [
+        {
+          "name": "dance",
+          "seconds": 2.0,
+          "loop": true
+        }
+      ],
+      "bytes": 222376
+    }
+  ],
+  "posters": [],
+  "looks": [
+    {
+      "look": "choco",
+      "tile": "looks/choco-tile.webp",
+      "ramp": null,
+      "w": 256,
+      "h": 256,
+      "opaque": true,
+      "bytes": 1858
+    }
+  ]
+}
