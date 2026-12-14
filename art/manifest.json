@@ -2918,6 +2918,68 @@
         }
       ],
       "bytes": 59492
+    },
+    {
+      "world": "unicorn3d",
+      "name": "bunny",
+      "file": "3d/unicorn3d/bunny.glb",
+      "height": 1.805,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 2536,
+      "variants": [
+        "var-white",
+        "var-tan",
+        "var-grey"
+      ],
+      "clips": [
+        {
+          "name": "hop",
+          "seconds": 1.2,
+          "loop": true
+        }
+      ],
+      "bytes": 64172
+    },
+    {
+      "world": "unicorn3d",
+      "name": "pegasus",
+      "file": "3d/unicorn3d/pegasus.glb",
+      "height": 4.657,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 6338,
+      "variants": [],
+      "clips": [
+        {
+          "name": "fly",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "bytes": 153172
+    },
+    {
+      "world": "unicorn3d",
+      "name": "unicorn",
+      "file": "3d/unicorn3d/unicorn.glb",
+      "height": 4.657,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 4834,
+      "variants": [
+        "var-pink",
+        "var-blue",
+        "var-sun"
+      ],
+      "clips": [
+        {
+          "name": "gallop",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "bytes": 124332
     }
   ],
   "posters": [
@@ -2965,6 +3027,11 @@
       "world": "space3d",
       "file": "3d/space3d/poster.webp",
       "bytes": 14892
+    },
+    {
+      "world": "unicorn3d",
+      "file": "3d/unicorn3d/poster.webp",
+      "bytes": 24320
     }
   ],
   "looks": [
