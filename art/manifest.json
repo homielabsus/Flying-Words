@@ -839,6 +839,73 @@
       ]
     },
     {
+      "model": "CASTLE",
+      "variant": null,
+      "scene": "magic",
+      "file": "2d/magic/castle.webp",
+      "w": 1024,
+      "h": 973,
+      "ar": 0.95,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "faces": "front",
+      "bytes": 36174
+    },
+    {
+      "model": "FAIRY",
+      "variant": null,
+      "scene": "magic",
+      "file": "2d/magic/fairy.webp",
+      "w": 465,
+      "h": 512,
+      "ar": 1.1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 17292,
+      "parts": [
+        {
+          "model": "FAIRY_WING",
+          "file": "2d/magic/fairy-wing.webp",
+          "w": 386,
+          "h": 386,
+          "ar": 1,
+          "anchor": [
+            0,
+            0.55
+          ],
+          "size": 0.83,
+          "at": [
+            -0.067,
+            -0.067
+          ],
+          "behind": true,
+          "bytes": 10948,
+          "sx": -1,
+          "moves": "flaps by sx (.4 to 1)"
+        }
+      ]
+    },
+    {
+      "model": "MOON",
+      "variant": null,
+      "scene": "magic",
+      "file": "2d/magic/moon.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 13270
+    },
+    {
       "model": "BALLOON",
       "variant": "blue",
       "scene": "party",

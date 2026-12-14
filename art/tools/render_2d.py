@@ -46,8 +46,9 @@ def mesh_bounds(coll):
     return min(xs), max(xs), -max(zs), -min(zs)  # x0, x1, y0, y1 in box units (y down)
 
 
-def fit(coll, ar, anchor, margin):
-    """Scale the sprite about its anchor so it and its outline stay inside the box."""
+def fit(coll, ar, anchor, margin, sunk=False):
+    """Scale the sprite about its anchor so it and its outline stay inside the box.
+    A sunk sprite's base goes below the bottom edge (into the ground) and is cut there."""
     x0, x1, y0, y1 = mesh_bounds(coll)
     ax, ay = anchor[0], anchor[1] * ar
     s = 1.0
@@ -55,7 +56,7 @@ def fit(coll, ar, anchor, margin):
         # an anchor on the box edge (a tree's foot) stays there: that side may be cut
         if lo < margin and a - lo > 1e-6 and a > margin:
             s = min(s, (a - margin) / (a - lo))
-        if hi > lim - margin and hi - a > 1e-6 and a < lim - margin:
+        if hi > lim - margin and hi - a > 1e-6 and a < lim - margin and not (sunk and lim == ar):
             s = min(s, (lim - margin - a) / (hi - a))
     if s < 0.999:
         A = Vector((ax, 0, -ay))
@@ -92,7 +93,7 @@ def build(scene, only):
             if item.get('fit', True):
                 w, h, out_px = sizes(s, None if item is s else item)
                 margin = (out_px * (1 + fw.INNER / fw.OUTLINE / 2) + 4) / w
-                item['fit_scale'] = round(fit(c, item['ar'], item['anchor'], margin), 4)
+                item['fit_scale'] = round(fit(c, item['ar'], item['anchor'], margin, item.get('sunk', False)), 4)
                 if 'joint' in item and item['fit_scale'] < .999:
                     raise SystemExit(f"{item['name']}: too big for its box (fit {item['fit_scale']}); "
                                      "scaling it would move the joint")
