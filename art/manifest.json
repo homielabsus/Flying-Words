@@ -3138,13 +3138,169 @@
   ],
   "looks": [
     {
+      "look": "bubble",
+      "tile": null,
+      "ramp": "looks/bubble-ramp.webp",
+      "ramp_size": [
+        512,
+        128
+      ],
+      "ramp_bytes": 832
+    },
+    {
       "look": "choco",
       "tile": "looks/choco-tile.webp",
       "ramp": null,
-      "w": 256,
-      "h": 256,
       "opaque": true,
-      "bytes": 1858
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 1926
+    },
+    {
+      "look": "chrome",
+      "tile": null,
+      "ramp": "looks/chrome-ramp.webp",
+      "ramp_size": [
+        512,
+        128
+      ],
+      "ramp_bytes": 938
+    },
+    {
+      "look": "diamond",
+      "tile": "looks/diamond-tile.webp",
+      "ramp": "looks/diamond-ramp.webp",
+      "opaque": true,
+      "tile_size": [
+        256,
+        256
+      ],
+      "ramp_size": [
+        512,
+        128
+      ],
+      "tile_bytes": 3990,
+      "ramp_bytes": 1034
+    },
+    {
+      "look": "dino",
+      "tile": "looks/dino-tile.webp",
+      "ramp": null,
+      "opaque": false,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 14620
+    },
+    {
+      "look": "galaxy",
+      "tile": "looks/galaxy-tile.webp",
+      "ramp": null,
+      "opaque": false,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 5236
+    },
+    {
+      "look": "glitter",
+      "tile": "looks/glitter-tile.webp",
+      "ramp": null,
+      "opaque": false,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 23418
+    },
+    {
+      "look": "gold",
+      "tile": null,
+      "ramp": "looks/gold-ramp.webp",
+      "ramp_size": [
+        512,
+        128
+      ],
+      "ramp_bytes": 1108
+    },
+    {
+      "look": "ice",
+      "tile": null,
+      "ramp": "looks/ice-ramp.webp",
+      "ramp_size": [
+        512,
+        128
+      ],
+      "ramp_bytes": 1106
+    },
+    {
+      "look": "lava",
+      "tile": "looks/lava-tile.webp",
+      "ramp": null,
+      "opaque": true,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 6746
+    },
+    {
+      "look": "melon",
+      "tile": "looks/melon-tile.webp",
+      "ramp": null,
+      "opaque": false,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 11366
+    },
+    {
+      "look": "movie",
+      "tile": null,
+      "ramp": "looks/movie-ramp.webp",
+      "ramp_size": [
+        512,
+        128
+      ],
+      "ramp_bytes": 1150
+    },
+    {
+      "look": "slime",
+      "tile": "looks/slime-tile.webp",
+      "ramp": null,
+      "opaque": true,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 3824
+    },
+    {
+      "look": "sprinkles",
+      "tile": "looks/sprinkles-tile.webp",
+      "ramp": null,
+      "opaque": false,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 16760
+    },
+    {
+      "look": "tiger",
+      "tile": "looks/tiger-tile.webp",
+      "ramp": null,
+      "opaque": false,
+      "tile_size": [
+        256,
+        256
+      ],
+      "tile_bytes": 10100
     }
   ]
 }
