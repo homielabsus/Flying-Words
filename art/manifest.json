@@ -2524,6 +2524,103 @@
       "bytes": 331156
     },
     {
+      "world": "garden3d",
+      "name": "bee",
+      "file": "3d/garden3d/bee.glb",
+      "height": 1.622,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 3374,
+      "variants": [],
+      "clips": [
+        {
+          "name": "fly",
+          "seconds": 1.0,
+          "loop": true
+        }
+      ],
+      "bytes": 77624
+    },
+    {
+      "world": "garden3d",
+      "name": "butterfly",
+      "file": "3d/garden3d/butterfly.glb",
+      "height": 0.793,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 2680,
+      "variants": [
+        "var-orange",
+        "var-blue",
+        "var-pink"
+      ],
+      "clips": [
+        {
+          "name": "flap",
+          "seconds": 0.8,
+          "loop": true
+        }
+      ],
+      "bytes": 84700
+    },
+    {
+      "world": "garden3d",
+      "name": "caterpillar",
+      "file": "3d/garden3d/caterpillar.glb",
+      "height": 2.033,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 5400,
+      "variants": [],
+      "clips": [
+        {
+          "name": "crawl",
+          "seconds": 1.85,
+          "loop": true
+        }
+      ],
+      "bytes": 131292
+    },
+    {
+      "world": "garden3d",
+      "name": "ladybird",
+      "file": "3d/garden3d/ladybird.glb",
+      "height": 1.54,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3318,
+      "variants": [
+        "var-red",
+        "var-orange"
+      ],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.71,
+          "loop": true
+        }
+      ],
+      "bytes": 87116
+    },
+    {
+      "world": "garden3d",
+      "name": "snail",
+      "file": "3d/garden3d/snail.glb",
+      "height": 2.5,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3400,
+      "variants": [],
+      "clips": [
+        {
+          "name": "creep",
+          "seconds": 2.5,
+          "loop": true
+        }
+      ],
+      "bytes": 76696
+    },
+    {
       "world": "moon3d",
       "name": "alien",
       "file": "3d/moon3d/alien.glb",
@@ -2997,6 +3094,11 @@
       "world": "dragon3d",
       "file": "3d/dragon3d/poster.webp",
       "bytes": 21384
+    },
+    {
+      "world": "garden3d",
+      "file": "3d/garden3d/poster.webp",
+      "bytes": 35972
     },
     {
       "world": "moon3d",
