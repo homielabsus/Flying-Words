@@ -228,6 +228,57 @@
       "bytes": 13414
     },
     {
+      "model": "CLAP",
+      "variant": null,
+      "scene": "cinema",
+      "file": "2d/cinema/clap.webp",
+      "w": 1024,
+      "h": 737,
+      "ar": 0.72,
+      "anchor": [
+        0.5,
+        0.97
+      ],
+      "faces": "front",
+      "bytes": 13740,
+      "parts": [
+        {
+          "model": "CLAP_ARM",
+          "file": "2d/cinema/clap-arm.webp",
+          "w": 1024,
+          "h": 164,
+          "ar": 0.16,
+          "anchor": [
+            0.03,
+            0.5
+          ],
+          "size": 1,
+          "at": [
+            -0.45,
+            -0.62
+          ],
+          "behind": false,
+          "bytes": 6256,
+          "moves": "opens by rot (0 to -.55)"
+        }
+      ]
+    },
+    {
+      "model": "POPCORN",
+      "variant": null,
+      "scene": "cinema",
+      "file": "2d/cinema/popcorn.webp",
+      "w": 853,
+      "h": 1024,
+      "ar": 1.2,
+      "anchor": [
+        0.5,
+        0.97
+      ],
+      "faces": "front",
+      "bytes": 34786
+    },
+    {
       "model": "BRONTO",
       "variant": null,
       "scene": "dino",
