@@ -22,45 +22,45 @@
       "variant": "blue",
       "scene": "dino",
       "file": "2d/dino/egg-blue.webp",
-      "w": 512,
-      "h": 640,
+      "w": 410,
+      "h": 512,
       "ar": 1.25,
       "anchor": [
         0.5,
         0.97
       ],
       "faces": "front",
-      "bytes": 14114
+      "bytes": 11064
     },
     {
       "model": "EGG",
       "variant": "mint",
       "scene": "dino",
       "file": "2d/dino/egg-mint.webp",
-      "w": 512,
-      "h": 640,
+      "w": 410,
+      "h": 512,
       "ar": 1.25,
       "anchor": [
         0.5,
         0.97
       ],
       "faces": "front",
-      "bytes": 13360
+      "bytes": 10606
     },
     {
       "model": "EGG",
       "variant": "pink",
       "scene": "dino",
       "file": "2d/dino/egg-pink.webp",
-      "w": 512,
-      "h": 640,
+      "w": 410,
+      "h": 512,
       "ar": 1.25,
       "anchor": [
         0.5,
         0.97
       ],
       "faces": "front",
-      "bytes": 13324
+      "bytes": 10522
     },
     {
       "model": "FERN",
@@ -82,15 +82,15 @@
       "variant": null,
       "scene": "dino",
       "file": "2d/dino/palm.webp",
-      "w": 1024,
-      "h": 1331,
+      "w": 788,
+      "h": 1024,
       "ar": 1.3,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 35432
+      "bytes": 26246
     },
     {
       "model": "PTERO",
@@ -393,81 +393,81 @@
       "variant": "pink",
       "scene": "garden",
       "file": "2d/garden/tulip-pink.webp",
-      "w": 1024,
-      "h": 1075,
+      "w": 975,
+      "h": 1024,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 32394
+      "bytes": 30644
     },
     {
       "model": "TULIP",
       "variant": "purple",
       "scene": "garden",
       "file": "2d/garden/tulip-purple.webp",
-      "w": 1024,
-      "h": 1075,
+      "w": 975,
+      "h": 1024,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 31606
+      "bytes": 29806
     },
     {
       "model": "TULIP",
       "variant": "red",
       "scene": "garden",
       "file": "2d/garden/tulip-red.webp",
-      "w": 1024,
-      "h": 1075,
+      "w": 975,
+      "h": 1024,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 33252
+      "bytes": 31136
     },
     {
       "model": "TULIP",
       "variant": "yellow",
       "scene": "garden",
       "file": "2d/garden/tulip-yellow.webp",
-      "w": 1024,
-      "h": 1075,
+      "w": 975,
+      "h": 1024,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 36936
+      "bytes": 34704
     },
     {
       "model": "WING",
       "variant": "blue",
       "scene": "garden",
       "file": "2d/garden/wing-blue.webp",
-      "w": 512,
-      "h": 538,
+      "w": 488,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0,
         0.5
       ],
       "faces": "front",
-      "bytes": 17652,
+      "bytes": 16714,
       "parts": [
         {
           "model": "WING",
           "file": "2d/garden/wing-blue.webp",
-          "w": 512,
-          "h": 538,
+          "w": 488,
+          "h": 512,
           "ar": 1.05,
           "anchor": [
             0,
@@ -479,15 +479,15 @@
             0
           ],
           "behind": false,
-          "bytes": 17652,
+          "bytes": 16714,
           "sx": -1,
           "moves": "flaps by sx with the other wing"
         },
         {
           "model": "BFLY_BODY",
           "file": "2d/garden/bfly-body.webp",
-          "w": 204,
-          "h": 388,
+          "w": 196,
+          "h": 372,
           "ar": 1.9,
           "anchor": [
             0.5,
@@ -499,7 +499,7 @@
             0.12
           ],
           "behind": false,
-          "bytes": 5850
+          "bytes": 5620
         }
       ]
     },
@@ -508,21 +508,21 @@
       "variant": "orange",
       "scene": "garden",
       "file": "2d/garden/wing-orange.webp",
-      "w": 512,
-      "h": 538,
+      "w": 488,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0,
         0.5
       ],
       "faces": "front",
-      "bytes": 18650,
+      "bytes": 17472,
       "parts": [
         {
           "model": "WING",
           "file": "2d/garden/wing-orange.webp",
-          "w": 512,
-          "h": 538,
+          "w": 488,
+          "h": 512,
           "ar": 1.05,
           "anchor": [
             0,
@@ -534,15 +534,15 @@
             0
           ],
           "behind": false,
-          "bytes": 18650,
+          "bytes": 17472,
           "sx": -1,
           "moves": "flaps by sx with the other wing"
         },
         {
           "model": "BFLY_BODY",
           "file": "2d/garden/bfly-body.webp",
-          "w": 204,
-          "h": 388,
+          "w": 196,
+          "h": 372,
           "ar": 1.9,
           "anchor": [
             0.5,
@@ -554,7 +554,7 @@
             0.12
           ],
           "behind": false,
-          "bytes": 5850
+          "bytes": 5620
         }
       ]
     },
@@ -563,21 +563,21 @@
       "variant": "pink",
       "scene": "garden",
       "file": "2d/garden/wing-pink.webp",
-      "w": 512,
-      "h": 538,
+      "w": 488,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0,
         0.5
       ],
       "faces": "front",
-      "bytes": 17218,
+      "bytes": 16380,
       "parts": [
         {
           "model": "WING",
           "file": "2d/garden/wing-pink.webp",
-          "w": 512,
-          "h": 538,
+          "w": 488,
+          "h": 512,
           "ar": 1.05,
           "anchor": [
             0,
@@ -589,15 +589,15 @@
             0
           ],
           "behind": false,
-          "bytes": 17218,
+          "bytes": 16380,
           "sx": -1,
           "moves": "flaps by sx with the other wing"
         },
         {
           "model": "BFLY_BODY",
           "file": "2d/garden/bfly-body.webp",
-          "w": 204,
-          "h": 388,
+          "w": 196,
+          "h": 372,
           "ar": 1.9,
           "anchor": [
             0.5,
@@ -609,7 +609,7 @@
             0.12
           ],
           "behind": false,
-          "bytes": 5850
+          "bytes": 5620
         }
       ]
     },
@@ -1072,15 +1072,15 @@
       "variant": null,
       "scene": "sky",
       "file": "2d/sky/hot-air.webp",
-      "w": 512,
-      "h": 717,
+      "w": 366,
+      "h": 512,
       "ar": 1.4,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "front",
-      "bytes": 19328
+      "bytes": 13544
     },
     {
       "model": "SUN_FACE",
@@ -1117,30 +1117,30 @@
       "variant": "deep",
       "scene": "sky",
       "file": "2d/sky/tree-deep.webp",
-      "w": 512,
-      "h": 640,
+      "w": 410,
+      "h": 512,
       "ar": 1.25,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 11604
+      "bytes": 9022
     },
     {
       "model": "TREE",
       "variant": "green",
       "scene": "sky",
       "file": "2d/sky/tree-green.webp",
-      "w": 512,
-      "h": 640,
+      "w": 410,
+      "h": 512,
       "ar": 1.25,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 14230
+      "bytes": 11206
     },
     {
       "model": "CABIN",
@@ -1177,60 +1177,60 @@
       "variant": null,
       "scene": "snow",
       "file": "2d/snow/penguin.webp",
-      "w": 512,
-      "h": 614,
+      "w": 427,
+      "h": 512,
       "ar": 1.2,
       "anchor": [
         0.5,
         0.97
       ],
       "faces": "front",
-      "bytes": 17724
+      "bytes": 14164
     },
     {
       "model": "PINE",
       "variant": "far",
       "scene": "snow",
       "file": "2d/snow/pine-far.webp",
-      "w": 512,
-      "h": 666,
+      "w": 394,
+      "h": 512,
       "ar": 1.3,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 18480
+      "bytes": 13602
     },
     {
       "model": "PINE",
       "variant": "near",
       "scene": "snow",
       "file": "2d/snow/pine-near.webp",
-      "w": 512,
-      "h": 666,
+      "w": 394,
+      "h": 512,
       "ar": 1.3,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 18156
+      "bytes": 13502
     },
     {
       "model": "SNOWMAN",
       "variant": null,
       "scene": "snow",
       "file": "2d/snow/snowman.webp",
-      "w": 512,
-      "h": 717,
+      "w": 366,
+      "h": 512,
       "ar": 1.4,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 20940
+      "bytes": 14194
     },
     {
       "model": "MOONLET",
@@ -1267,15 +1267,15 @@
       "variant": null,
       "scene": "space",
       "file": "2d/space/rocket.webp",
-      "w": 512,
-      "h": 973,
+      "w": 269,
+      "h": 512,
       "ar": 1.9,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "up",
-      "bytes": 24224
+      "bytes": 11634
     },
     {
       "model": "UFO",
@@ -1327,15 +1327,15 @@
       "variant": null,
       "scene": "sunset",
       "file": "2d/sunset/palm-dark.webp",
-      "w": 1024,
-      "h": 1331,
+      "w": 788,
+      "h": 1024,
       "ar": 1.3,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 23464
+      "bytes": 17430
     }
   ],
   "3d": [

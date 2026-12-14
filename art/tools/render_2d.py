@@ -67,8 +67,9 @@ def fit(coll, ar, anchor, margin):
 
 
 def sizes(spec, part=None):
-    W = spec['px']
-    H = round(W * spec['ar'])
+    W, H = spec['px'], round(spec['px'] * spec['ar'])  # px is the long side
+    if spec['ar'] > 1:
+        W, H = round(spec['px'] / spec['ar']), spec['px']
     out_px = fw.OUTLINE * max(W, H)  # the body's outline, in final pixels
     if part:
         w = max(2, round(W * part['size'] / 2) * 2)
