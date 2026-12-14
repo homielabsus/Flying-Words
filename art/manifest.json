@@ -2335,10 +2335,16 @@
           "loop": true
         }
       ],
-      "bytes": 222376
+      "bytes": 226536
     }
   ],
-  "posters": [],
+  "posters": [
+    {
+      "world": "robots3d",
+      "file": "3d/robots3d/poster.webp",
+      "bytes": 39190
+    }
+  ],
   "looks": [
     {
       "look": "choco",

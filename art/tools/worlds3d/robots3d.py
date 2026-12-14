@@ -89,7 +89,7 @@ def dance(root, seconds=2.0):
     """The code's dance, as a 2 s loop (4 beats at 2 beats a second): a hop on
     every beat, sway, head bob, two arm poses, alternating kicks, a blink.
     In place: the root never moves; the hop is on 'bounce'."""
-    O = {o.name: o for o in root.children_recursive}
+    O = {o.name.split('.')[0]: o for o in root.children_recursive}  # copies carry .001 suffixes
     act = bpy.data.actions.new('dance')
     n = int(seconds * FPS)
     for o in O.values():
@@ -126,6 +126,22 @@ def dance(root, seconds=2.0):
                 o.keyframe_insert('rotation_euler', frame=fr)
                 o.keyframe_insert('scale', frame=fr)
     return act
+
+
+def poster(roots):
+    """Three robots, one per colour, mid-dance under the disco lights."""
+    main = roots['robot']
+    for i, v in enumerate(('orange', 'pink')):
+        r = robot(main.users_collection[0])
+        dance(r)
+        for o in r.children_recursive:
+            for slot in getattr(o, 'material_slots', []):
+                if slot.material and slot.material.name.startswith('var-teal'):
+                    slot.material = bpy.data.materials[slot.material.name.replace('teal', v)]
+        r.location = (-3.3 if i == 0 else 3.3, .6, 0)
+        r.rotation_euler = (0, 0, .25 if i == 0 else -.25)
+    return dict(cam=(0, -17, 4.2), target=(0, 0, 2.5), lens=42, frame=8, light=5.0,
+                bg=[(0, '#2a0f5c'), (.6, '#5a1f8f'), (1, '#c43f9f')], rim=('#7ffcff', '#ff7ad9'))
 
 
 def characters():

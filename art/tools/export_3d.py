@@ -6,12 +6,14 @@ Builds art/blender/3d-<world>.blend from tools/worlds3d/<world>.py, exports
 one GLB per character to art/3d/<world>/<name>.glb (glTF binary, modifiers
 applied, +Y up so the character faces +Z, no Draco/meshopt/KTX2), renders a
 preview of each (art/previews/3d-<world>-<name>.png) and updates
-manifest.json."""
+manifest.json. A full run (no character names) also renders the world's poster,
+art/3d/<world>/poster.webp (1280x720, at most 150 KB), from the world module's
+poster(roots), and its contact sheet, art/previews/3d-<world>.webp."""
 import sys, os, json, importlib, tempfile, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Vector
-import fw
+import fw, sheets
 
 
 def args():
@@ -99,6 +101,56 @@ def preview(root, spec, path, frame=0):
     return fw.render_to(path)
 
 
+def poster(mod, roots, world):
+    """The world's characters together, posed and lit, on the world's sky."""
+    sc = bpy.context.scene
+    for o in list(sc.collection.objects):
+        if o.type in ('LIGHT', 'CAMERA'):
+            bpy.data.objects.remove(o)
+    p = mod.poster(roots)
+    cam = bpy.data.cameras.new('poster-cam')
+    cam.lens = p.get('lens', 50)
+    co = fw.link(bpy.data.objects.new('poster-cam', cam))
+    co.location = p['cam']
+    co.rotation_euler = (Vector(p['target']) - Vector(p['cam'])).to_track_quat('-Z', 'Y').to_euler()
+    sc.camera = co
+    fw.studio(center=p['target'], scale=p.get('light', 4.0), rim=p.get('rim', ('#ffffff', '#ffffff')))
+    fw.render_setup(1280, 720, samples=128)
+    sc.frame_set(p.get('frame', 0))
+    img = fw.render_to(os.path.join(tempfile.mkdtemp(), 'poster.png'))
+    out = fw.over(img, fw.gradient(1280, 720, p['bg']))
+    path = os.path.join(fw.ART, '3d', world, 'poster.webp')
+    for q in (85, 80, 75, 70, 65):
+        fw.save_image(out, path, quality=q)
+        if os.path.getsize(path) <= 150 * 1024:
+            break
+    print('poster', path, os.path.getsize(path), 'q', q)
+    return dict(world=world, file=f'3d/{world}/poster.webp', bytes=os.path.getsize(path))
+
+
+def contact(world, entries):
+    """Every character of the world with its size, triangles and clips."""
+    W, CW, CH, PAD = 1800, 420, 480, 24
+    cols = (W - PAD) // (CW + PAD)
+    rows = math.ceil(len(entries) / cols)
+    out = fw.gradient(W, 90 + rows * (CH + PAD) + PAD, [(0, '#eef1fb'), (1, '#d9def0')])
+    fw.paste(out, sheets.label(f'{world}: {len(entries)} characters', 34), PAD, 14)
+    for i, e in enumerate(entries):
+        r, c = divmod(i, cols)
+        x0, y0 = PAD + c * (CW + PAD), 90 + r * (CH + PAD)
+        img = fw.load_rgba(os.path.join(fw.ART, 'previews', f"3d-{world}-{e['name']}.png"))
+        H, Wd = img.shape[:2]
+        k = min((CW - 10) / Wd, (CH - 80) / H)
+        img = fw.resize(img, max(1, round(Wd * k)), max(1, round(H * k)))
+        fw.paste(out, img, x0 + (CW - img.shape[1]) // 2, y0 + (CH - 80 - img.shape[0]) // 2)
+        clips = ', '.join(cl['name'] for cl in e['clips'])
+        fw.paste(out, sheets.label(f"{e['name']}  {e['bytes'] / 1024:.0f} KB  {e['tris']} tris", 20), x0, y0 + CH - 72)
+        fw.paste(out, sheets.label(f"{e['height']} tall  clips: {clips}", 18), x0, y0 + CH - 42)
+    path = os.path.join(fw.ART, 'previews', f'3d-{world}.webp')
+    fw.save_image(out, path, quality=88)
+    print('contact sheet:', path)
+
+
 def main():
     a = args()
     world, only = a[0], a[1:]
@@ -145,6 +197,10 @@ def main():
     man['blender'] = bpy.app.version_string.split(' ')[0]
     done = {e['file'] for e in entries}
     man['3d'] = sorted([e for e in man['3d'] if e['file'] not in done] + entries, key=lambda e: e['file'])
+    if not only:
+        pe = poster(mod, roots, world)
+        man['posters'] = sorted([q for q in man.get('posters', []) if q['world'] != world] + [pe], key=lambda q: q['world'])
+        contact(world, [e for e in man['3d'] if e['world'] == world])
     fw.write_json(man_path, man)
 
 
