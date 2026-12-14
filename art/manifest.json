@@ -2406,6 +2406,101 @@
       "bytes": 57416
     },
     {
+      "world": "dino3d",
+      "name": "egg",
+      "file": "3d/dino3d/egg.glb",
+      "height": 1.97,
+      "origin": "ground",
+      "faces": "+z",
+      "tris": 2776,
+      "variants": [],
+      "clips": [
+        {
+          "name": "hatch",
+          "seconds": 5.6,
+          "loop": true
+        }
+      ],
+      "bytes": 72424
+    },
+    {
+      "world": "dino3d",
+      "name": "longneck",
+      "file": "3d/dino3d/longneck.glb",
+      "height": 7.572,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 6120,
+      "variants": [],
+      "clips": [
+        {
+          "name": "munch",
+          "seconds": 6.0,
+          "loop": true
+        }
+      ],
+      "bytes": 186884
+    },
+    {
+      "world": "dino3d",
+      "name": "ptero",
+      "file": "3d/dino3d/ptero.glb",
+      "height": 1.177,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 1672,
+      "variants": [],
+      "clips": [
+        {
+          "name": "flap",
+          "seconds": 1.4,
+          "loop": true
+        }
+      ],
+      "bytes": 46336
+    },
+    {
+      "world": "dino3d",
+      "name": "rex",
+      "file": "3d/dino3d/rex.glb",
+      "height": 6.742,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 6984,
+      "variants": [],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.9,
+          "loop": true
+        },
+        {
+          "name": "roar",
+          "seconds": 2.4,
+          "loop": true
+        }
+      ],
+      "bytes": 188236
+    },
+    {
+      "world": "dino3d",
+      "name": "tricera",
+      "file": "3d/dino3d/tricera.glb",
+      "height": 4.1,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3584,
+      "variants": [],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.75,
+          "loop": true
+        }
+      ],
+      "bytes": 96348
+    },
+    {
       "world": "dragon3d",
       "name": "dragon",
       "file": "3d/dragon3d/dragon.glb",
@@ -2510,6 +2605,11 @@
       "world": "blocks3d",
       "file": "3d/blocks3d/poster.webp",
       "bytes": 22288
+    },
+    {
+      "world": "dino3d",
+      "file": "3d/dino3d/poster.webp",
+      "bytes": 31478
     },
     {
       "world": "dragon3d",
