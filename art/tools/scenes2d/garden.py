@@ -1,6 +1,6 @@
 """Garden: daisy, tulips, sunflower, cosmos, forget-me-nots, leaf, petal, bee (+ wing),
 butterfly wings (+ body). Layouts follow index.html (DAISY, TULIP, SUNFLOWER, COSMOS,
-FMN, LEAF, PETAL, BEE, BEE_WING, WING, BFLY_BODY)."""
+FORGETMENOT, LEAF, PETAL, BEE, BEE_WING, WING, BFLY_BODY)."""
 import math
 import fw
 from fw import Path, inflate, toy, ball, Paint
@@ -244,7 +244,7 @@ def sprites():
     out += [sprite(SCENE, 'TULIP', f'tulip-{v}', 1.05, lambda c, v=v: tulip(v, c), anchor=(.5, 1), px=1024, variant=v,
                    ground=True) for v in TULIP]
     out += [sprite(SCENE, 'COSMOS', f'cosmos-{v}', 1, lambda c, v=v: cosmos(v, c), px=1024, variant=v) for v in COSMOS]
-    out += [sprite(SCENE, 'FMN', f'fmn-{v}', 1, lambda c, v=v: fmn(v, c), px=256, variant=v) for v in FMN]
+    out += [sprite(SCENE, 'FORGETMENOT', f'fmn-{v}', 1, lambda c, v=v: fmn(v, c), px=256, variant=v) for v in FMN]
     out += [sprite(SCENE, 'LEAF', 'leaf', .42, leaf, anchor=(0, .5), px=1024),
             sprite(SCENE, 'PETAL', 'petal', .6, petal, px=256, lines=False),
             sprite(SCENE, 'BEE', 'bee', .8, bee, faces='left', parts=bee_parts())]

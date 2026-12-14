@@ -1,5 +1,5 @@
 """Candy Land: cane, gumdrops, lollipops, wrapped sweets, donut, cupcake, ice cream,
-candy cloud (CANE, GUM, LOLLI, WRAP, DONUT, CUPCAKE, ICECREAM, CLOUD)."""
+candy cloud (CANE, GUMDROP, LOLLI, WRAPPED, DONUT, CUPCAKE, ICECREAM, CLOUD)."""
 import math
 import fw
 from fw import Path, inflate, toy, ball, Paint
@@ -174,9 +174,9 @@ def icecream(coll):
 
 def sprites():
     out = [sprite(SCENE, 'CANE', 'cane', 2.1, cane, anchor=(.26, .98), ground=True)]
-    out += [sprite(SCENE, 'GUM', f'gum-{v}', .85, lambda c, v=v: gum(v, c), anchor=(.5, .95), variant=v) for v in GUM]
+    out += [sprite(SCENE, 'GUMDROP', f'gum-{v}', .85, lambda c, v=v: gum(v, c), anchor=(.5, .95), variant=v) for v in GUM]
     out += [sprite(SCENE, 'LOLLI', f'lolli-{v}', 1, lambda c, v=v: lolli(v, c), variant=v) for v in LOLLI]
-    out += [sprite(SCENE, 'WRAP', f'wrap-{v}', .5, lambda c, v=v: wrap(v, c), variant=v) for v in WRAP]
+    out += [sprite(SCENE, 'WRAPPED', f'wrap-{v}', .5, lambda c, v=v: wrap(v, c), variant=v) for v in WRAP]
     out += [sprite(SCENE, 'DONUT', 'donut', 1, donut),
             sprite(SCENE, 'CUPCAKE', 'cupcake', 1.15, cupcake),
             sprite(SCENE, 'ICECREAM', 'icecream', 1.7, icecream),

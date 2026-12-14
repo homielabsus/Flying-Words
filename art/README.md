@@ -8,9 +8,11 @@ page can use it.
 - Blender: **5.2.3 LTS**, Cycles (OptiX) for the 2D sprites, tiles and posters.
 - Everything is made by scripts in `tools/`. Nothing is drawn by hand, so any
   change is a script edit and a re-run.
-- Status: **style frame** (`previews/style-frame.png`) made, waiting for
-  approval before the rest. Done so far: the four sea fish with their tails,
-  the Robot Disco robot (GLB with `dance`), the chocolate tile.
+- Status: **done**. The style frame (`previews/style-frame.png`) was
+  approved; all 16 2D scenes, all 11 3D worlds and all letter looks are
+  made, and `tools/check.py` passes. Each scene and world has a contact sheet
+  in `previews/`, each tile a 3×3 proof in `previews/looks/`, and
+  `previews/looks/ramps.png` stacks the six ramps.
 - Folder names: 2D scenes and 3D worlds use the ids in `index.html`
   (`sea`, `robots3d`, ...), so `3d/robots3d/robot.glb`.
 
@@ -69,11 +71,23 @@ one by one:
 | `tools/render_2d.py -- <scene>` | builds `blender/2d-<scene>.blend`, renders `2d/<scene>/*.webp`, updates `manifest.json` |
 | `tools/export_3d.py -- <world>` | builds `blender/3d-<world>.blend`, exports `3d/<world>/*.glb`, renders the poster and preview |
 | `tools/render_looks.py -- <look>` | renders `looks/<look>-tile.webp` or `-ramp.webp` and its 3×3 proof sheet |
-| `tools/check.py` | (after approval) validates `manifest.json` against the files and the budgets, prints the budget table |
+| `tools/check.py` | validates `manifest.json` against the files, `index.html` and the budgets, prints the budget table; exits 1 on a problem |
 | `tools/viewer.html` | loads any GLB with three@0.128.0 and plays its clips (`?f=3d/robot/robot.glb`) |
 
-(`blender -b --factory-startup -P <script> -- <args>`; check.py also runs in
-Blender: `blender -b --factory-startup -P art/tools/check.py`.)
+(`blender -b --factory-startup -P <script> -- <args>`. `check.py` needs no
+Blender: run it with any Python 3, e.g. Blender's own
+`"C:\Program Files\Blender Foundation\Blender 5.2\5.2\python\bin\python.exe" art/tools/check.py`.)
+
+Everything, in order: `render_2d.py -- <scene>` for each scene,
+`export_3d.py -- <world>` for each world (about a minute each),
+`render_looks.py` with no arguments (all tiles and ramps, under a minute),
+then `check.py`.
+
+The 3D worlds are built by `tools/worlds3d/<world>.py` on a small kit
+(`tools/worlds3d/kit3d.py`): the page's own shapes (blob, block, spike, pole,
+torus, dome, flat wing outlines, `eyes`, joint `chain`s) at the code's sizes,
+colours and pivots, and `clip()`, which samples a pose function once per
+frame and keys only the nodes and channels that move.
 
 ## Inventory (read from `index.html`)
 
@@ -132,8 +146,8 @@ Part placements in the code (relative to the body, in body widths `s`):
 | Unicorn Land 3D (`unicorn3d`) | unicorn ~5 tall; winged unicorn, wingspan ~13; bunny ~1.5 | gallop; fly; hop |
 | Bug Garden 3D (`garden3d`) | ladybird ~2 wide; bumblebee ~2.5; caterpillar ~10 long; butterfly ~3.4 wide; snail ~2.5 | walk, figure-eight flight, crawl, flutter |
 
-The 3D sizes other than the robot are first estimates from the primitives.
-Each one is measured again when its world is made.
+These sizes are estimates from the code's primitives. The exported heights
+are measured and recorded in `manifest.json` (`height`).
 
 ### Letter looks
 
@@ -151,10 +165,55 @@ gold variant), movie-star gold, ice, diamond, bubble gum.
   fish. The clownfish has two bands outlined in dark orange (not black) on a
   round body.
 - The bat is not an unused model: `bat()` draws it every frame in Spooky
-  Night (its wings are a path). It will be made as a body plus a wing part.
+  Night (its wings are a path). It is made as a body plus a wing part.
 - The robot has one head design (rounded box with a screen face) for all
   three variants; today's kinds differ in head shape and antennae. The
   variants differ by colour, as the brief asks.
+
+- **2D**
+  - The Flower Garden scene is **536 KB**, over the "about 400 KB" per
+    scene: it has 26 files, and nine of them are the 1024 px flowers the
+    brief asks for (daisy, sunflower, four tulips, three cosmos). Every sprite
+    is inside its own budget, and all 2D art together is 2.1 MB of 4 MB.
+  - Not made, because the code never draws them: the cosmos `sky` variant and
+    the butterfly wing `purple` variant.
+  - The pirate ship's flag carries a star, not a skull: the cove is friendly.
+  - The sea bubble is 128 px, not 512: it is a small, plain ring.
+  - Drawn straight onto the canvas today, not with `model()`, and made as
+    sprites anyway so the page can switch to them: `BAT` + `BAT_WING`
+    (Spooky Night) and `SPOOKY_TREE`.
+- **3D**
+  - Only the characters are exported. Scenery (planets, palms, trees, the
+    castle island, volcano, igloo, lander, flowers, mushrooms ...) stays as
+    the code draws it today; each world's poster shows the characters on its
+    sky colours.
+  - Characters keep the code's units. The page scales some of them when it
+    places them, so their GLBs are left at scale 1: the Block World pets
+    (1.5), the jellyfish (1.35) and the bumblebee (1.25).
+  - The neon car is built facing +z like every other character (the code's
+    car faces the other way and is turned by the code).
+  - The dragon is one GLB: the head and a chain of 30 body beads
+    (`bead-0` ... `bead-29`) that the `fly` clip waves; the code's path
+    following can drive the same beads instead. 30 beads (not the code's 36)
+    keep it under 400 KB.
+  - Optional parts are child nodes the page shows one at a time: the penguin's
+    extras `extra-mohawk`, `extra-scarf`, `extra-cap`, `extra-cheeks`; the
+    alien's `eyes-one` / `eyes-two`. The GLBs carry all of them, visible.
+  - The unicorn herd's mane colours are variants `var-pink`, `var-blue`,
+    `var-sun`, each with a `-2` partner for the alternate beads
+    (`var-pink-2` ...). The bunny's fur is `var-white` / `var-tan` /
+    `var-grey`, the ladybird's shell `var-red` / `var-orange`, the
+    butterfly's wings `var-orange` / `var-blue` / `var-pink`, the jellyfish
+    `var-pink` / `var-blue` / `var-lilac`.
+  - Clips play in place; the page keeps moving each character along its path.
+- **Letter looks**
+  - Six tiles are transparent (tiger, dino, glitter, galaxy, sprinkles,
+    melon): the shapes and their soft shadows sit on the page's own gradient.
+    Four are opaque and cover it (chocolate, lava, slime, diamond), because
+    their ground is part of the material.
+  - The ramps are rendered from a round bar of each material in a procedural
+    studio sky (no HDRI was downloaded) with one long softbox for the gloss
+    streak. The bubble gum ramp is pink; the CSS one takes each letter's hue.
 
 ## Notes for the page
 

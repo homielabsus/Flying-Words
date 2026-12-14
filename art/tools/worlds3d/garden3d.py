@@ -43,6 +43,7 @@ def ladybird(coll):
     for i, (s, z) in enumerate((s, z) for z in (.55, 0, -.55) for s in (-1, 1)):
         g = node(f'leg-{i}', s * .8, .3, z, b, coll)
         pole(f'leg-{i}-pole', ink, .055, .42, s * .1, -.17, 0, g, coll, rot=(0, 0, s * .5), seg=6)
+    fw.swatches([f'var-{v}' for v in LADY], root, coll)
     return root
 
 

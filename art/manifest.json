@@ -63,7 +63,7 @@
       "bytes": 21918
     },
     {
-      "model": "GUM",
+      "model": "GUMDROP",
       "variant": "green",
       "scene": "candy",
       "file": "2d/candy/gum-green.webp",
@@ -78,7 +78,7 @@
       "bytes": 10834
     },
     {
-      "model": "GUM",
+      "model": "GUMDROP",
       "variant": "orange",
       "scene": "candy",
       "file": "2d/candy/gum-orange.webp",
@@ -93,7 +93,7 @@
       "bytes": 11526
     },
     {
-      "model": "GUM",
+      "model": "GUMDROP",
       "variant": "purple",
       "scene": "candy",
       "file": "2d/candy/gum-purple.webp",
@@ -108,7 +108,7 @@
       "bytes": 10654
     },
     {
-      "model": "GUM",
+      "model": "GUMDROP",
       "variant": "red",
       "scene": "candy",
       "file": "2d/candy/gum-red.webp",
@@ -183,7 +183,7 @@
       "bytes": 18022
     },
     {
-      "model": "WRAP",
+      "model": "WRAPPED",
       "variant": "blue",
       "scene": "candy",
       "file": "2d/candy/wrap-blue.webp",
@@ -198,7 +198,7 @@
       "bytes": 13706
     },
     {
-      "model": "WRAP",
+      "model": "WRAPPED",
       "variant": "pink",
       "scene": "candy",
       "file": "2d/candy/wrap-pink.webp",
@@ -213,7 +213,7 @@
       "bytes": 12832
     },
     {
-      "model": "WRAP",
+      "model": "WRAPPED",
       "variant": "yellow",
       "scene": "candy",
       "file": "2d/candy/wrap-yellow.webp",
@@ -575,7 +575,7 @@
       "bytes": 40106
     },
     {
-      "model": "FMN",
+      "model": "FORGETMENOT",
       "variant": "blue",
       "scene": "garden",
       "file": "2d/garden/fmn-blue.webp",
@@ -590,7 +590,7 @@
       "bytes": 5962
     },
     {
-      "model": "FMN",
+      "model": "FORGETMENOT",
       "variant": "pink",
       "scene": "garden",
       "file": "2d/garden/fmn-pink.webp",
@@ -605,7 +605,7 @@
       "bytes": 5830
     },
     {
-      "model": "FMN",
+      "model": "FORGETMENOT",
       "variant": "white",
       "scene": "garden",
       "file": "2d/garden/fmn-white.webp",
@@ -2367,7 +2367,7 @@
           "loop": true
         }
       ],
-      "bytes": 75100
+      "bytes": 75096
     },
     {
       "world": "blocks3d",
@@ -2385,7 +2385,7 @@
           "loop": true
         }
       ],
-      "bytes": 60204
+      "bytes": 60200
     },
     {
       "world": "blocks3d",
@@ -2403,7 +2403,7 @@
           "loop": true
         }
       ],
-      "bytes": 54420
+      "bytes": 54416
     },
     {
       "world": "dino3d",
@@ -2421,7 +2421,7 @@
           "loop": true
         }
       ],
-      "bytes": 73276
+      "bytes": 72424
     },
     {
       "world": "dino3d",
@@ -2439,7 +2439,7 @@
           "loop": true
         }
       ],
-      "bytes": 185740
+      "bytes": 186884
     },
     {
       "world": "dino3d",
@@ -2457,7 +2457,7 @@
           "loop": true
         }
       ],
-      "bytes": 46096
+      "bytes": 46336
     },
     {
       "world": "dino3d",
@@ -2480,7 +2480,7 @@
           "loop": true
         }
       ],
-      "bytes": 188480
+      "bytes": 188236
     },
     {
       "world": "dino3d",
@@ -2498,7 +2498,7 @@
           "loop": true
         }
       ],
-      "bytes": 96348
+      "bytes": 96344
     },
     {
       "world": "dragon3d",
@@ -2539,7 +2539,7 @@
           "loop": true
         }
       ],
-      "bytes": 77624
+      "bytes": 79100
     },
     {
       "world": "garden3d",
@@ -2561,7 +2561,7 @@
           "loop": true
         }
       ],
-      "bytes": 84700
+      "bytes": 85564
     },
     {
       "world": "garden3d",
@@ -2579,7 +2579,7 @@
           "loop": true
         }
       ],
-      "bytes": 131292
+      "bytes": 133152
     },
     {
       "world": "garden3d",
@@ -2600,7 +2600,7 @@
           "loop": true
         }
       ],
-      "bytes": 87116
+      "bytes": 88576
     },
     {
       "world": "garden3d",
@@ -2726,7 +2726,7 @@
           "loop": true
         }
       ],
-      "bytes": 57052
+      "bytes": 58768
     },
     {
       "world": "reef3d",
@@ -2744,7 +2744,7 @@
           "loop": true
         }
       ],
-      "bytes": 65332
+      "bytes": 64600
     },
     {
       "world": "reef3d",
@@ -2766,7 +2766,7 @@
           "loop": true
         }
       ],
-      "bytes": 113664
+      "bytes": 113052
     },
     {
       "world": "reef3d",
@@ -2784,7 +2784,7 @@
           "loop": true
         }
       ],
-      "bytes": 246124
+      "bytes": 246984
     },
     {
       "world": "reef3d",
@@ -2802,7 +2802,7 @@
           "loop": true
         }
       ],
-      "bytes": 68400
+      "bytes": 68384
     },
     {
       "world": "reef3d",
@@ -2820,7 +2820,7 @@
           "loop": true
         }
       ],
-      "bytes": 78860
+      "bytes": 78572
     },
     {
       "world": "reef3d",
@@ -2838,7 +2838,7 @@
           "loop": true
         }
       ],
-      "bytes": 60616
+      "bytes": 60612
     },
     {
       "world": "reef3d",
@@ -2856,7 +2856,7 @@
           "loop": true
         }
       ],
-      "bytes": 94132
+      "bytes": 94996
     },
     {
       "world": "reef3d",
@@ -2874,7 +2874,7 @@
           "loop": true
         }
       ],
-      "bytes": 119480
+      "bytes": 121192
     },
     {
       "world": "robots3d",
@@ -2914,7 +2914,7 @@
           "loop": true
         }
       ],
-      "bytes": 128304
+      "bytes": 129984
     },
     {
       "world": "snow3d",
@@ -2942,7 +2942,7 @@
           "loop": true
         }
       ],
-      "bytes": 108820
+      "bytes": 107968
     },
     {
       "world": "snow3d",
@@ -2960,7 +2960,7 @@
           "loop": true
         }
       ],
-      "bytes": 77860
+      "bytes": 80476
     },
     {
       "world": "snow3d",
@@ -2978,7 +2978,7 @@
           "loop": true
         }
       ],
-      "bytes": 83064
+      "bytes": 86360
     },
     {
       "world": "space3d",
@@ -3083,12 +3083,12 @@
     {
       "world": "blocks3d",
       "file": "3d/blocks3d/poster.webp",
-      "bytes": 22292
+      "bytes": 22296
     },
     {
       "world": "dino3d",
       "file": "3d/dino3d/poster.webp",
-      "bytes": 32580
+      "bytes": 32662
     },
     {
       "world": "dragon3d",
@@ -3098,7 +3098,7 @@
     {
       "world": "garden3d",
       "file": "3d/garden3d/poster.webp",
-      "bytes": 35972
+      "bytes": 35998
     },
     {
       "world": "moon3d",
@@ -3123,7 +3123,7 @@
     {
       "world": "snow3d",
       "file": "3d/snow3d/poster.webp",
-      "bytes": 24456
+      "bytes": 24418
     },
     {
       "world": "space3d",

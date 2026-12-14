@@ -62,6 +62,7 @@ def page_colours(objs):
 
 
 def export(root, path):
+    clip_names(root)
     undo = page_colours(objects_of(root))
     bpy.ops.object.select_all(action='DESELECT')
     for o in objects_of(root):
@@ -77,6 +78,20 @@ def export(root, path):
         export_draco_mesh_compression_enable=False)
     for inp, old in undo:
         inp.default_value = old
+
+
+def clip_names(root):
+    """Blender keeps action names unique, so a second character's 'walk' is
+    'walk.001'. The GLB names each animation after its action: give this
+    character's actions their clip (track) names while it is exported."""
+    for o in objects_of(root):
+        for tr in (o.animation_data.nla_tracks if o.animation_data else []):
+            for st in tr.strips:
+                if st.action and st.action.name != tr.name:
+                    other = bpy.data.actions.get(tr.name)
+                    if other:
+                        other.name = tr.name + '-other'
+                    st.action.name = tr.name
 
 
 def preview(root, spec, path, frame=0):
