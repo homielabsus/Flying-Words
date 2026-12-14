@@ -1982,6 +1982,167 @@
       "bytes": 11626
     },
     {
+      "model": "BAT",
+      "variant": null,
+      "scene": "spooky",
+      "file": "2d/spooky/bat.webp",
+      "w": 427,
+      "h": 512,
+      "ar": 1.2,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 10498,
+      "parts": [
+        {
+          "model": "BAT_WING",
+          "file": "2d/spooky/bat-wing.webp",
+          "w": 684,
+          "h": 581,
+          "ar": 0.85,
+          "anchor": [
+            0.02,
+            0.235
+          ],
+          "size": 1.6,
+          "at": [
+            0.2,
+            -0.08
+          ],
+          "behind": true,
+          "bytes": 12220,
+          "moves": "flaps by sy"
+        },
+        {
+          "model": "BAT_WING",
+          "file": "2d/spooky/bat-wing.webp",
+          "w": 684,
+          "h": 581,
+          "ar": 0.85,
+          "anchor": [
+            0.02,
+            0.235
+          ],
+          "size": 1.6,
+          "at": [
+            -0.2,
+            -0.08
+          ],
+          "behind": true,
+          "bytes": 12220,
+          "sx": -1,
+          "moves": "flaps by sy"
+        }
+      ]
+    },
+    {
+      "model": "CAT",
+      "variant": null,
+      "scene": "spooky",
+      "file": "2d/spooky/cat.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "faces": "front",
+      "bytes": 10342
+    },
+    {
+      "model": "CLOUD",
+      "variant": "night",
+      "scene": "spooky",
+      "file": "2d/spooky/cloud-night.webp",
+      "w": 512,
+      "h": 317,
+      "ar": 0.62,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 7850
+    },
+    {
+      "model": "GHOST",
+      "variant": "boo",
+      "scene": "spooky",
+      "file": "2d/spooky/ghost-boo.webp",
+      "w": 445,
+      "h": 512,
+      "ar": 1.15,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 11814
+    },
+    {
+      "model": "GHOST",
+      "variant": "smile",
+      "scene": "spooky",
+      "file": "2d/spooky/ghost-smile.webp",
+      "w": 445,
+      "h": 512,
+      "ar": 1.15,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 11646
+    },
+    {
+      "model": "HAUNT",
+      "variant": null,
+      "scene": "spooky",
+      "file": "2d/spooky/haunt.webp",
+      "w": 890,
+      "h": 1024,
+      "ar": 1.15,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 18564
+    },
+    {
+      "model": "PUMPKIN",
+      "variant": null,
+      "scene": "spooky",
+      "file": "2d/spooky/pumpkin.webp",
+      "w": 512,
+      "h": 461,
+      "ar": 0.9,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "faces": "front",
+      "bytes": 14462
+    },
+    {
+      "model": "SPOOKY_TREE",
+      "variant": null,
+      "scene": "spooky",
+      "file": "2d/spooky/spooky-tree.webp",
+      "w": 488,
+      "h": 512,
+      "ar": 1.05,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 10948
+    },
+    {
       "model": "BOAT",
       "variant": null,
       "scene": "sunset",
