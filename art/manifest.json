@@ -3,6 +3,231 @@
   "blender": "5.2.3",
   "2d": [
     {
+      "model": "CANE",
+      "variant": null,
+      "scene": "candy",
+      "file": "2d/candy/cane.webp",
+      "w": 244,
+      "h": 512,
+      "ar": 2.1,
+      "anchor": [
+        0.26,
+        0.98
+      ],
+      "faces": "front",
+      "bytes": 12510
+    },
+    {
+      "model": "CLOUD",
+      "variant": "candy",
+      "scene": "candy",
+      "file": "2d/candy/cloud-candy.webp",
+      "w": 512,
+      "h": 317,
+      "ar": 0.62,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 8374
+    },
+    {
+      "model": "CUPCAKE",
+      "variant": null,
+      "scene": "candy",
+      "file": "2d/candy/cupcake.webp",
+      "w": 445,
+      "h": 512,
+      "ar": 1.15,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 17346
+    },
+    {
+      "model": "DONUT",
+      "variant": null,
+      "scene": "candy",
+      "file": "2d/candy/donut.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 21918
+    },
+    {
+      "model": "GUM",
+      "variant": "green",
+      "scene": "candy",
+      "file": "2d/candy/gum-green.webp",
+      "w": 512,
+      "h": 435,
+      "ar": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "faces": "front",
+      "bytes": 10834
+    },
+    {
+      "model": "GUM",
+      "variant": "orange",
+      "scene": "candy",
+      "file": "2d/candy/gum-orange.webp",
+      "w": 512,
+      "h": 435,
+      "ar": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "faces": "front",
+      "bytes": 11526
+    },
+    {
+      "model": "GUM",
+      "variant": "purple",
+      "scene": "candy",
+      "file": "2d/candy/gum-purple.webp",
+      "w": 512,
+      "h": 435,
+      "ar": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "faces": "front",
+      "bytes": 10654
+    },
+    {
+      "model": "GUM",
+      "variant": "red",
+      "scene": "candy",
+      "file": "2d/candy/gum-red.webp",
+      "w": 512,
+      "h": 435,
+      "ar": 0.85,
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "faces": "front",
+      "bytes": 11292
+    },
+    {
+      "model": "ICECREAM",
+      "variant": null,
+      "scene": "candy",
+      "file": "2d/candy/icecream.webp",
+      "w": 301,
+      "h": 512,
+      "ar": 1.7,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 12084
+    },
+    {
+      "model": "LOLLI",
+      "variant": "mint",
+      "scene": "candy",
+      "file": "2d/candy/lolli-mint.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 18324
+    },
+    {
+      "model": "LOLLI",
+      "variant": "pink",
+      "scene": "candy",
+      "file": "2d/candy/lolli-pink.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 19246
+    },
+    {
+      "model": "LOLLI",
+      "variant": "rainbow",
+      "scene": "candy",
+      "file": "2d/candy/lolli-rainbow.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 18022
+    },
+    {
+      "model": "WRAP",
+      "variant": "blue",
+      "scene": "candy",
+      "file": "2d/candy/wrap-blue.webp",
+      "w": 512,
+      "h": 256,
+      "ar": 0.5,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 13706
+    },
+    {
+      "model": "WRAP",
+      "variant": "pink",
+      "scene": "candy",
+      "file": "2d/candy/wrap-pink.webp",
+      "w": 512,
+      "h": 256,
+      "ar": 0.5,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 12832
+    },
+    {
+      "model": "WRAP",
+      "variant": "yellow",
+      "scene": "candy",
+      "file": "2d/candy/wrap-yellow.webp",
+      "w": 512,
+      "h": 256,
+      "ar": 0.5,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 13414
+    },
+    {
       "model": "BRONTO",
       "variant": null,
       "scene": "dino",
