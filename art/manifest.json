@@ -3,6 +3,437 @@
   "blender": "5.2.3",
   "2d": [
     {
+      "model": "BEE",
+      "variant": null,
+      "scene": "garden",
+      "file": "2d/garden/bee.webp",
+      "w": 512,
+      "h": 410,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "left",
+      "bytes": 13478,
+      "parts": [
+        {
+          "model": "BEE_WING",
+          "file": "2d/garden/bee-wing.webp",
+          "w": 282,
+          "h": 282,
+          "ar": 1,
+          "anchor": [
+            0.1,
+            0.9
+          ],
+          "size": 0.55,
+          "at": [
+            0.02,
+            -0.12
+          ],
+          "behind": true,
+          "bytes": 7112,
+          "rot": 0.2,
+          "moves": "flaps by sy"
+        },
+        {
+          "model": "BEE_WING",
+          "file": "2d/garden/bee-wing.webp",
+          "w": 282,
+          "h": 282,
+          "ar": 1,
+          "anchor": [
+            0.1,
+            0.9
+          ],
+          "size": 0.55,
+          "at": [
+            0.1,
+            -0.12
+          ],
+          "behind": false,
+          "bytes": 7112,
+          "moves": "flaps by sy"
+        }
+      ]
+    },
+    {
+      "model": "COSMOS",
+      "variant": "coral",
+      "scene": "garden",
+      "file": "2d/garden/cosmos-coral.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 45934
+    },
+    {
+      "model": "COSMOS",
+      "variant": "lilac",
+      "scene": "garden",
+      "file": "2d/garden/cosmos-lilac.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 42082
+    },
+    {
+      "model": "COSMOS",
+      "variant": "pink",
+      "scene": "garden",
+      "file": "2d/garden/cosmos-pink.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 41540
+    },
+    {
+      "model": "DAISY",
+      "variant": null,
+      "scene": "garden",
+      "file": "2d/garden/daisy.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 40106
+    },
+    {
+      "model": "FMN",
+      "variant": "blue",
+      "scene": "garden",
+      "file": "2d/garden/fmn-blue.webp",
+      "w": 256,
+      "h": 256,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 5962
+    },
+    {
+      "model": "FMN",
+      "variant": "pink",
+      "scene": "garden",
+      "file": "2d/garden/fmn-pink.webp",
+      "w": 256,
+      "h": 256,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 5830
+    },
+    {
+      "model": "FMN",
+      "variant": "white",
+      "scene": "garden",
+      "file": "2d/garden/fmn-white.webp",
+      "w": 256,
+      "h": 256,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 5186
+    },
+    {
+      "model": "LEAF",
+      "variant": null,
+      "scene": "garden",
+      "file": "2d/garden/leaf.webp",
+      "w": 1024,
+      "h": 430,
+      "ar": 0.42,
+      "anchor": [
+        0,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 18786
+    },
+    {
+      "model": "PETAL",
+      "variant": null,
+      "scene": "garden",
+      "file": "2d/garden/petal.webp",
+      "w": 256,
+      "h": 154,
+      "ar": 0.6,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 3944
+    },
+    {
+      "model": "SUNFLOWER",
+      "variant": null,
+      "scene": "garden",
+      "file": "2d/garden/sunflower.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 54290
+    },
+    {
+      "model": "TULIP",
+      "variant": "pink",
+      "scene": "garden",
+      "file": "2d/garden/tulip-pink.webp",
+      "w": 1024,
+      "h": 1075,
+      "ar": 1.05,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 32394
+    },
+    {
+      "model": "TULIP",
+      "variant": "purple",
+      "scene": "garden",
+      "file": "2d/garden/tulip-purple.webp",
+      "w": 1024,
+      "h": 1075,
+      "ar": 1.05,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 31606
+    },
+    {
+      "model": "TULIP",
+      "variant": "red",
+      "scene": "garden",
+      "file": "2d/garden/tulip-red.webp",
+      "w": 1024,
+      "h": 1075,
+      "ar": 1.05,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 33252
+    },
+    {
+      "model": "TULIP",
+      "variant": "yellow",
+      "scene": "garden",
+      "file": "2d/garden/tulip-yellow.webp",
+      "w": 1024,
+      "h": 1075,
+      "ar": 1.05,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 36936
+    },
+    {
+      "model": "WING",
+      "variant": "blue",
+      "scene": "garden",
+      "file": "2d/garden/wing-blue.webp",
+      "w": 512,
+      "h": 538,
+      "ar": 1.05,
+      "anchor": [
+        0,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 17652,
+      "parts": [
+        {
+          "model": "WING",
+          "file": "2d/garden/wing-blue.webp",
+          "w": 512,
+          "h": 538,
+          "ar": 1.05,
+          "anchor": [
+            0,
+            0.5
+          ],
+          "size": 1,
+          "at": [
+            0,
+            0
+          ],
+          "behind": false,
+          "bytes": 17652,
+          "sx": -1,
+          "moves": "flaps by sx with the other wing"
+        },
+        {
+          "model": "BFLY_BODY",
+          "file": "2d/garden/bfly-body.webp",
+          "w": 204,
+          "h": 388,
+          "ar": 1.9,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "size": 0.4,
+          "at": [
+            0,
+            0.12
+          ],
+          "behind": false,
+          "bytes": 5850
+        }
+      ]
+    },
+    {
+      "model": "WING",
+      "variant": "orange",
+      "scene": "garden",
+      "file": "2d/garden/wing-orange.webp",
+      "w": 512,
+      "h": 538,
+      "ar": 1.05,
+      "anchor": [
+        0,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 18650,
+      "parts": [
+        {
+          "model": "WING",
+          "file": "2d/garden/wing-orange.webp",
+          "w": 512,
+          "h": 538,
+          "ar": 1.05,
+          "anchor": [
+            0,
+            0.5
+          ],
+          "size": 1,
+          "at": [
+            0,
+            0
+          ],
+          "behind": false,
+          "bytes": 18650,
+          "sx": -1,
+          "moves": "flaps by sx with the other wing"
+        },
+        {
+          "model": "BFLY_BODY",
+          "file": "2d/garden/bfly-body.webp",
+          "w": 204,
+          "h": 388,
+          "ar": 1.9,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "size": 0.4,
+          "at": [
+            0,
+            0.12
+          ],
+          "behind": false,
+          "bytes": 5850
+        }
+      ]
+    },
+    {
+      "model": "WING",
+      "variant": "pink",
+      "scene": "garden",
+      "file": "2d/garden/wing-pink.webp",
+      "w": 512,
+      "h": 538,
+      "ar": 1.05,
+      "anchor": [
+        0,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 17218,
+      "parts": [
+        {
+          "model": "WING",
+          "file": "2d/garden/wing-pink.webp",
+          "w": 512,
+          "h": 538,
+          "ar": 1.05,
+          "anchor": [
+            0,
+            0.5
+          ],
+          "size": 1,
+          "at": [
+            0,
+            0
+          ],
+          "behind": false,
+          "bytes": 17218,
+          "sx": -1,
+          "moves": "flaps by sx with the other wing"
+        },
+        {
+          "model": "BFLY_BODY",
+          "file": "2d/garden/bfly-body.webp",
+          "w": 204,
+          "h": 388,
+          "ar": 1.9,
+          "anchor": [
+            0.5,
+            0.5
+          ],
+          "size": 0.4,
+          "at": [
+            0,
+            0.12
+          ],
+          "behind": false,
+          "bytes": 5850
+        }
+      ]
+    },
+    {
       "model": "CLOUD",
       "variant": "pink-face",
       "scene": "rainbow",

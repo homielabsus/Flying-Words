@@ -156,7 +156,7 @@ def main():
     done_parts = {}  # a part the code draws twice (mirrored wings) is one file
     for s in meta:
         W, H, out_px = sizes(s)
-        r = render_one(s, W, H, out_px, tmp)
+        r = done_parts[s['file']] = render_one(s, W, H, out_px, tmp)  # a part may reuse the body's file
         e = dict(model=s['model'], variant=s.get('variant'), scene=scene, file=s['file'], w=r['w'], h=r['h'],
                  ar=s['ar'], anchor=s['anchor'], faces=s['faces'], bytes=r['bytes'])
         if r['touches_edge']:
