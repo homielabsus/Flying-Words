@@ -2316,6 +2316,96 @@
   ],
   "3d": [
     {
+      "world": "blocks3d",
+      "name": "boat",
+      "file": "3d/blocks3d/boat.glb",
+      "height": 3.3,
+      "origin": "waterline",
+      "faces": "+z",
+      "tris": 940,
+      "variants": [],
+      "clips": [
+        {
+          "name": "bob",
+          "seconds": 3.0,
+          "loop": true
+        }
+      ],
+      "bytes": 20432
+    },
+    {
+      "world": "blocks3d",
+      "name": "chick",
+      "file": "3d/blocks3d/chick.glb",
+      "height": 1.81,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3008,
+      "variants": [],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "bytes": 56380
+    },
+    {
+      "world": "blocks3d",
+      "name": "cow",
+      "file": "3d/blocks3d/cow.glb",
+      "height": 2.15,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 4324,
+      "variants": [],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "bytes": 78092
+    },
+    {
+      "world": "blocks3d",
+      "name": "pig",
+      "file": "3d/blocks3d/pig.glb",
+      "height": 2.12,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3384,
+      "variants": [],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "bytes": 63196
+    },
+    {
+      "world": "blocks3d",
+      "name": "sheep",
+      "file": "3d/blocks3d/sheep.glb",
+      "height": 2.1,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3008,
+      "variants": [],
+      "clips": [
+        {
+          "name": "walk",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "bytes": 57416
+    },
+    {
       "world": "neon3d",
       "name": "car",
       "file": "3d/neon3d/car.glb",
@@ -2393,6 +2483,11 @@
     }
   ],
   "posters": [
+    {
+      "world": "blocks3d",
+      "file": "3d/blocks3d/poster.webp",
+      "bytes": 22288
+    },
     {
       "world": "neon3d",
       "file": "3d/neon3d/poster.webp",
