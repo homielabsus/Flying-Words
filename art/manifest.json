@@ -1303,6 +1303,81 @@
       "bytes": 5534
     },
     {
+      "model": "ACACIA",
+      "variant": null,
+      "scene": "safari",
+      "file": "2d/safari/acacia.webp",
+      "w": 512,
+      "h": 410,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 10222
+    },
+    {
+      "model": "ELEPHANT",
+      "variant": null,
+      "scene": "safari",
+      "file": "2d/safari/elephant.webp",
+      "w": 512,
+      "h": 430,
+      "ar": 0.84,
+      "anchor": [
+        0.5,
+        0.96
+      ],
+      "faces": "right",
+      "bytes": 12058
+    },
+    {
+      "model": "GIRAFFE",
+      "variant": null,
+      "scene": "safari",
+      "file": "2d/safari/giraffe.webp",
+      "w": 683,
+      "h": 1024,
+      "ar": 1.5,
+      "anchor": [
+        0.45,
+        0.995
+      ],
+      "faces": "right",
+      "bytes": 26516
+    },
+    {
+      "model": "LION",
+      "variant": null,
+      "scene": "safari",
+      "file": "2d/safari/lion.webp",
+      "w": 512,
+      "h": 399,
+      "ar": 0.78,
+      "anchor": [
+        0.5,
+        0.995
+      ],
+      "faces": "right",
+      "bytes": 16982
+    },
+    {
+      "model": "MONKEY",
+      "variant": null,
+      "scene": "safari",
+      "file": "2d/safari/monkey.webp",
+      "w": 410,
+      "h": 512,
+      "ar": 1.25,
+      "anchor": [
+        0.5,
+        0.03
+      ],
+      "faces": "front",
+      "bytes": 14326
+    },
+    {
       "model": "BUBBLE",
       "variant": null,
       "scene": "sea",
