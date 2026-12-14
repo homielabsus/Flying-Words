@@ -206,9 +206,14 @@ def clip(name, root, seconds, pose):
             o.location, o.rotation_quaternion, o.scale = l, q, s
         pose(O, fr / FPS)
         frames.append({o: (o.location.copy(), o.rotation_quaternion.copy(), o.scale.copy()) for o in nodes})
-    moving = [o for o in nodes if any(
-        (f[o][0] - frames[0][o][0]).length > 1e-5 or abs(abs(f[o][1].dot(frames[0][o][1])) - 1) > 1e-7 or
-        (f[o][2] - frames[0][o][2]).length > 1e-5 for f in frames)]
+    def moves(o, i):
+        f0 = frames[0][o][i]
+        if i == 1:
+            return any(abs(abs(f[o][1].dot(f0)) - 1) > 1e-7 for f in frames)
+        return any((f[o][i] - f0).length > 1e-5 for f in frames)
+    paths = ('location', 'rotation_quaternion', 'scale')
+    channels = {o: [p for i, p in enumerate(paths) if moves(o, i)] for o in nodes}
+    moving = [o for o in nodes if channels[o]]
     act = bpy.data.actions.new(name)
     for o in moving:
         o.animation_data_create()
@@ -220,7 +225,7 @@ def clip(name, root, seconds, pose):
                 q = -q
             prev = q
             o.location, o.rotation_quaternion, o.scale = l, q, s
-            for path in ('location', 'rotation_quaternion', 'scale'):
+            for path in channels[o]:  # only what moves: lighter GLBs
                 o.keyframe_insert(path, frame=fr)
     # park the clip on an NLA track, so the next clip gets its own action
     for o in moving:

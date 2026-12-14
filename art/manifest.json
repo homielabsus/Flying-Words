@@ -2406,6 +2406,29 @@
       "bytes": 57416
     },
     {
+      "world": "dragon3d",
+      "name": "dragon",
+      "file": "3d/dragon3d/dragon.glb",
+      "height": 3.731,
+      "origin": "head",
+      "faces": "+z",
+      "tris": 9454,
+      "variants": [],
+      "clips": [
+        {
+          "name": "fly",
+          "seconds": 3.6,
+          "loop": true
+        },
+        {
+          "name": "roar",
+          "seconds": 2.4,
+          "loop": true
+        }
+      ],
+      "bytes": 332504
+    },
+    {
       "world": "neon3d",
       "name": "car",
       "file": "3d/neon3d/car.glb",
@@ -2487,6 +2510,11 @@
       "world": "blocks3d",
       "file": "3d/blocks3d/poster.webp",
       "bytes": 22288
+    },
+    {
+      "world": "dragon3d",
+      "file": "3d/dragon3d/poster.webp",
+      "bytes": 21390
     },
     {
       "world": "neon3d",
