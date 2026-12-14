@@ -229,9 +229,11 @@ def clip(name, root, seconds, pose):
                 o.keyframe_insert(path, frame=fr)
     # park the clip on an NLA track, so the next clip gets its own action
     for o in moving:
+        slot = o.animation_data.action_slot  # one action, one slot per object
         tr = o.animation_data.nla_tracks.new()
         tr.name = name
         st = tr.strips.new(name, 0, act)
+        st.action_slot = slot
         st.name = name
         tr.mute = True
         o.animation_data.action = None
@@ -241,11 +243,20 @@ def clip(name, root, seconds, pose):
 
 
 def show_clip(root, name, frame=0):
-    """Play one parked clip (for previews and posters)."""
+    """Pose the character at one frame of a parked clip (for previews and
+    posters). The curves are evaluated here and the tracks stay muted: the
+    exported GLB reads the action slots itself, and Blender's own playback of
+    these muted per-object strips is not needed."""
     for o in [root] + list(root.children_recursive):
         ad = o.animation_data
         if not ad:
             continue
+        ad.action = None  # the GLB exporter can leave one assigned
         for tr in ad.nla_tracks:
-            tr.mute = tr.name != name
-    bpy.context.scene.frame_set(frame)
+            tr.mute = True
+            if tr.name != name:
+                continue
+            for st in tr.strips:
+                bag = st.action.layers[0].strips[0].channelbag(st.action_slot)
+                for fc in bag.fcurves:
+                    getattr(o, fc.data_path)[fc.array_index] = fc.evaluate(frame)

@@ -2542,6 +2542,172 @@
       "bytes": 88060
     },
     {
+      "world": "reef3d",
+      "name": "clownfish",
+      "file": "3d/reef3d/clownfish.glb",
+      "height": 1.5,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 2376,
+      "variants": [],
+      "clips": [
+        {
+          "name": "swim",
+          "seconds": 1.0,
+          "loop": true
+        }
+      ],
+      "bytes": 57052
+    },
+    {
+      "world": "reef3d",
+      "name": "crab",
+      "file": "3d/reef3d/crab.glb",
+      "height": 1.485,
+      "origin": "ground",
+      "faces": "+z",
+      "tris": 1900,
+      "variants": [],
+      "clips": [
+        {
+          "name": "scuttle",
+          "seconds": 2.1,
+          "loop": true
+        }
+      ],
+      "bytes": 65332
+    },
+    {
+      "world": "reef3d",
+      "name": "jelly",
+      "file": "3d/reef3d/jelly.glb",
+      "height": 4.895,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 2582,
+      "variants": [
+        "var-pink",
+        "var-blue",
+        "var-lilac"
+      ],
+      "clips": [
+        {
+          "name": "pulse",
+          "seconds": 3.2,
+          "loop": true
+        }
+      ],
+      "bytes": 113664
+    },
+    {
+      "world": "reef3d",
+      "name": "octopus",
+      "file": "3d/reef3d/octopus.glb",
+      "height": 3.28,
+      "origin": "ground",
+      "faces": "+z",
+      "tris": 7656,
+      "variants": [],
+      "clips": [
+        {
+          "name": "wiggle",
+          "seconds": 3.3,
+          "loop": true
+        }
+      ],
+      "bytes": 246124
+    },
+    {
+      "world": "reef3d",
+      "name": "puffer",
+      "file": "3d/reef3d/puffer.glb",
+      "height": 2.52,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 2274,
+      "variants": [],
+      "clips": [
+        {
+          "name": "puff",
+          "seconds": 3.0,
+          "loop": true
+        }
+      ],
+      "bytes": 68400
+    },
+    {
+      "world": "reef3d",
+      "name": "sub",
+      "file": "3d/reef3d/sub.glb",
+      "height": 4.7,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 3568,
+      "variants": [],
+      "clips": [
+        {
+          "name": "cruise",
+          "seconds": 2.1,
+          "loop": true
+        }
+      ],
+      "bytes": 78860
+    },
+    {
+      "world": "reef3d",
+      "name": "tang",
+      "file": "3d/reef3d/tang.glb",
+      "height": 1.5,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 2256,
+      "variants": [],
+      "clips": [
+        {
+          "name": "swim",
+          "seconds": 1.0,
+          "loop": true
+        }
+      ],
+      "bytes": 60616
+    },
+    {
+      "world": "reef3d",
+      "name": "turtle",
+      "file": "3d/reef3d/turtle.glb",
+      "height": 1.27,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 3862,
+      "variants": [],
+      "clips": [
+        {
+          "name": "swim",
+          "seconds": 2.8,
+          "loop": true
+        }
+      ],
+      "bytes": 94132
+    },
+    {
+      "world": "reef3d",
+      "name": "whale",
+      "file": "3d/reef3d/whale.glb",
+      "height": 6.13,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 5348,
+      "variants": [],
+      "clips": [
+        {
+          "name": "swim",
+          "seconds": 4.0,
+          "loop": true
+        }
+      ],
+      "bytes": 119480
+    },
+    {
       "world": "robots3d",
       "name": "robot",
       "file": "3d/robots3d/robot.glb",
@@ -2620,6 +2786,11 @@
       "world": "neon3d",
       "file": "3d/neon3d/poster.webp",
       "bytes": 22064
+    },
+    {
+      "world": "reef3d",
+      "file": "3d/reef3d/poster.webp",
+      "bytes": 36236
     },
     {
       "world": "robots3d",

@@ -97,10 +97,10 @@ def preview(root, spec, path, frame=0):
     s = cam.ortho_scale / 1.6
     fw.studio(center=tgt, scale=s, rim=p.get('rim', ('#ffffff', '#ffffff')))
     fw.render_setup(p.get('w', 800), p.get('h', 1000), samples=128)
+    sc.frame_set(frame)
     if p.get('clip'):  # worlds built with kit3d park each clip on its own NLA track
         from worlds3d import kit3d
         kit3d.show_clip(root, p['clip'], frame)
-    sc.frame_set(frame)
     mine = set(objects_of(root))
     others = [o for o in sc.objects if o.type == 'MESH' and o not in mine and not o.hide_render]
     for o in others:  # only this character in its preview
@@ -179,7 +179,9 @@ def main():
         roots[spec['name']] = root
     os.makedirs(os.path.join(fw.ART, 'blender'), exist_ok=True)
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(fw.ART, 'blender', f'3d-{world}.blend'), compress=True)
+    blend = os.path.join(fw.ART, 'blender', f'3d-{world}.blend')
+    bpy.ops.wm.save_as_mainfile(filepath=blend, compress=True)
+    names = {k: r.name for k, r in roots.items()}
 
     entries = []
     for spec in specs:
@@ -197,8 +199,17 @@ def main():
                  bytes=os.path.getsize(path))
         entries.append(e)
         print('exported', rel, e)
+
+    # previews and the poster come from the saved scene: the exporter leaves
+    # animation state behind that would override the poses
+    bpy.ops.wm.open_mainfile(filepath=blend)
+    roots = {k: bpy.data.objects[n] for k, n in names.items()}
+    for spec in specs:
+        if only and spec['name'] not in only:
+            continue
         prev = os.path.join(fw.ART, 'previews', f"3d-{world}-{spec['name']}.png")
-        img = preview(root, spec, os.path.join(tempfile.mkdtemp(), 'p.png'), spec.get('preview', {}).get('frame', 0))
+        img = preview(roots[spec['name']], spec, os.path.join(tempfile.mkdtemp(), 'p.png'),
+                      spec.get('preview', {}).get('frame', 0))
         fw.save_image(img, prev)
 
     man_path = os.path.join(fw.ART, 'manifest.json')
