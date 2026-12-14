@@ -103,7 +103,9 @@ def moon(coll):
 def palm_dark(coll):
     """Sunset palm: a soft dark-plum silhouette (it stands against the sun)."""
     ar = 1.3
-    dark = toy('palm-dark-m', '#3a1852', rough=.5, coat=.1)
+    P = Paint(512, ar, bg='#3a1852')
+    P.fill(Path().ellipse(.58, .2, .5, .2), '#6a3488', soft=.14)
+    dark = toy('palm-dark-m', '#3a1852', rough=.5, coat=.1, image=P.image('palm-dark-decal'))
     trunk = curve((.52, 1.32), (.5, .9), (.45, .62), (.57, .35), n=40)
     inflate('palm-dark-trunk', tube(trunk, .085, .06), dark, ar, layer=.03, puff=.35, coll=coll)
     for i, (ang, ln) in enumerate([(-2.7, .44), (-2.2, .4), (-1.5, .3), (-.9, .42), (-.4, .44), (.2, .36), (2.9, .38)]):
