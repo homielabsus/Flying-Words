@@ -6,14 +6,14 @@ background, large and small (60 px), in art/previews/style-frame.png.
 
 Without --compose-only it first re-renders the three pieces with
 render_2d.py, export_3d.py and render_looks.py."""
-import sys, os, json, math, subprocess, tempfile
+import sys, os, json, subprocess, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 import numpy as np
 from mathutils import Vector
 import fw, sheets
+from sheets import text_mask, label
 
-FONT = 'C:/Windows/Fonts/ARLRDBD.TTF'  # Arial Rounded MT Bold, the page's 2nd font (previews only)
 TMP = tempfile.mkdtemp(prefix='fwstyle-')
 
 
@@ -47,54 +47,6 @@ def robot_frames(frames, w, h):
 
 
 # ---------------------------------------------------------------- text
-
-def text_mask(text, px):
-    """White-on-transparent text, `px` = font size in pixels. Returns alpha."""
-    fw.reset()
-    cu = bpy.data.curves.new('t', 'FONT')
-    cu.body = text
-    cu.font = bpy.data.fonts.load(FONT)
-    cu.size = 1.0
-    o = fw.link(bpy.data.objects.new('t', cu))
-    o.rotation_euler = (math.pi / 2, 0, 0)
-    m = bpy.data.materials.new('w')
-    m.use_nodes = True
-    nt = m.node_tree
-    nt.nodes.clear()
-    em = nt.nodes.new('ShaderNodeEmission')
-    em.inputs['Color'].default_value = (1, 1, 1, 1)
-    outn = nt.nodes.new('ShaderNodeOutputMaterial')
-    nt.links.new(em.outputs[0], outn.inputs[0])
-    cu.materials.append(m)
-    bpy.context.view_layer.update()
-    bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
-    x0, x1 = min(v.x for v in bb), max(v.x for v in bb)
-    pad = 0.25
-    # a fixed em box: descender to ascender, so every line sits alike
-    z0, z1 = -0.3 - pad, 0.95 + pad
-    W = int(math.ceil((x1 - x0 + 2 * pad) * px))
-    H = int(math.ceil((z1 - z0) * px))
-    cam = bpy.data.cameras.new('c')
-    cam.type = 'ORTHO'
-    cam.ortho_scale = max(W, H) / px
-    co = fw.link(bpy.data.objects.new('c', cam))
-    co.location = ((x0 + x1) / 2, -5, (z0 + z1) / 2)
-    co.rotation_euler = (math.pi / 2, 0, 0)
-    bpy.context.scene.camera = co
-    sc = fw.render_setup(W, H, samples=16)
-    sc.render.engine = 'BLENDER_EEVEE'
-    sc.render.filter_size = 1.0
-    img = fw.render_to(os.path.join(TMP, 'text.png'))
-    return img[..., 3]
-
-
-def label(text, px, color=fw.INK):
-    a = text_mask(text, px)
-    img = np.zeros(a.shape + (4,), np.float32)
-    img[..., :3] = fw.srgb(color)
-    img[..., 3] = a
-    return img
-
 
 def shift(a, dx, dy):
     out = np.zeros_like(a)

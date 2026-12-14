@@ -3,6 +3,81 @@
   "blender": "5.2.3",
   "2d": [
     {
+      "model": "BUBBLE",
+      "variant": null,
+      "scene": "sea",
+      "file": "2d/sea/bubble.webp",
+      "w": 128,
+      "h": 128,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 4538
+    },
+    {
+      "model": "CORAL",
+      "variant": "orange",
+      "scene": "sea",
+      "file": "2d/sea/coral-orange.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 13730
+    },
+    {
+      "model": "CORAL",
+      "variant": "pink",
+      "scene": "sea",
+      "file": "2d/sea/coral-pink.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 12158
+    },
+    {
+      "model": "CORAL",
+      "variant": "purple",
+      "scene": "sea",
+      "file": "2d/sea/coral-purple.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 11778
+    },
+    {
+      "model": "CRAB",
+      "variant": null,
+      "scene": "sea",
+      "file": "2d/sea/crab.webp",
+      "w": 512,
+      "h": 358,
+      "ar": 0.7,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 18456
+    },
+    {
       "model": "FISH",
       "variant": "clown",
       "scene": "sea",
@@ -50,7 +125,7 @@
         0.5
       ],
       "faces": "right",
-      "bytes": 13512,
+      "bytes": 13530,
       "parts": [
         {
           "model": "FISH_TAIL",
@@ -120,7 +195,7 @@
         0.5
       ],
       "faces": "right",
-      "bytes": 14216,
+      "bytes": 14226,
       "parts": [
         {
           "model": "FISH_TAIL",
@@ -138,9 +213,69 @@
             -0.01
           ],
           "behind": true,
-          "bytes": 4050
+          "bytes": 4046
         }
       ]
+    },
+    {
+      "model": "JELLY",
+      "variant": null,
+      "scene": "sea",
+      "file": "2d/sea/jelly.webp",
+      "w": 512,
+      "h": 399,
+      "ar": 0.78,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 11722
+    },
+    {
+      "model": "SHELL",
+      "variant": null,
+      "scene": "sea",
+      "file": "2d/sea/shell.webp",
+      "w": 512,
+      "h": 435,
+      "ar": 0.85,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 15440
+    },
+    {
+      "model": "STARFISH",
+      "variant": "orange",
+      "scene": "sea",
+      "file": "2d/sea/starfish-orange.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 17696
+    },
+    {
+      "model": "STARFISH",
+      "variant": "pink",
+      "scene": "sea",
+      "file": "2d/sea/starfish-pink.webp",
+      "w": 512,
+      "h": 512,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 16224
     }
   ],
   "3d": [

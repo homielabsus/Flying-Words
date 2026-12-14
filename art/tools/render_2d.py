@@ -52,9 +52,10 @@ def fit(coll, ar, anchor, margin):
     ax, ay = anchor[0], anchor[1] * ar
     s = 1.0
     for lo, hi, a, lim in ((x0, x1, ax, 1.0), (y0, y1, ay, ar)):
-        if lo < margin and a - lo > 1e-6:
+        # an anchor on the box edge (a tree's foot) stays there: that side may be cut
+        if lo < margin and a - lo > 1e-6 and a > margin:
             s = min(s, (a - margin) / (a - lo))
-        if hi > lim - margin and hi - a > 1e-6:
+        if hi > lim - margin and hi - a > 1e-6 and a < lim - margin:
             s = min(s, (lim - margin - a) / (hi - a))
     if s < 0.999:
         A = Vector((ax, 0, -ay))
@@ -79,8 +80,12 @@ def build(scene, only):
     mod = importlib.import_module('scenes2d.' + scene)
     specs = mod.sprites()  # the .blend always holds the whole scene
     fw.reset()
+    built = set()
     for s in specs:
         for item in [s] + s.get('parts', []):
+            if item['name'] in built:  # the same part placed twice
+                continue
+            built.add(item['name'])
             c = fw.collection(item['name'])
             item['build'](c)
             if item.get('fit', True):
@@ -111,10 +116,12 @@ def render_one(item, w, h, out_px, tmp):
     ar = item['ar']
     fw.ortho_camera(0.5, -ar / 2, max(1.0, ar))
     fw.studio(center=(0.5, 0, -ar / 2), scale=max(1.0, ar))
-    fw.render_setup(w * SS, h * SS, samples=128, freestyle=True)
-    fw.freestyle_lines(fw.INNER / fw.OUTLINE * out_px * SS)
+    fw.render_setup(w * SS, h * SS, samples=128, freestyle=item.get('lines', True))
+    if item.get('lines', True):
+        fw.freestyle_lines(fw.INNER / fw.OUTLINE * out_px * SS)
     raw = fw.render_to(os.path.join(tmp, item['name'] + '.png'))
-    img = fw.outline(raw, out_px * SS)
+    ink = item.get('outline', fw.INK)  # a sprite may ask for another colour, or none
+    img = fw.outline(raw, out_px * SS, ink) if ink else raw.copy()
     j = item.get('joint')
     if j:
         # Open the outline where a part's root comes out from under the body,
@@ -126,7 +133,9 @@ def render_one(item, w, h, out_px, tmp):
              & (np.hypot(dx, dy) < j['r'] * ww + 1.5 * out_px * SS))
         img[m] = raw[m]
     img = fw.downsample(img, SS)
-    edge = max(img[:2, :, 3].max(), img[-2:, :, 3].max(), img[:, :2, 3].max(), img[:, -2:, 3].max())
+    # a sprite standing on its anchor at the bottom edge (coral, trees) may be cut there
+    bottom = 0 if item.get('ground') else img[-2:, :, 3].max()
+    edge = max(img[:2, :, 3].max(), bottom, img[:, :2, 3].max(), img[:, -2:, 3].max())
     path = os.path.join(fw.ART, item['file'])
     fw.save_image(img, path, quality=85)
     return dict(w=w, h=h, bytes=os.path.getsize(path), touches_edge=bool(edge > 0.05))
@@ -144,6 +153,7 @@ def main():
         meta = build(scene, only)
     tmp = tempfile.mkdtemp(prefix='fw2d-')
     entries = []
+    done_parts = {}  # a part the code draws twice (mirrored wings) is one file
     for s in meta:
         W, H, out_px = sizes(s)
         r = render_one(s, W, H, out_px, tmp)
@@ -154,9 +164,15 @@ def main():
         parts = []
         for p in s.get('parts', []):
             w, h, _ = sizes(s, p)
-            rp = render_one(p, w, h, out_px, tmp)
-            parts.append(dict(model=p['model'], file=p['file'], w=rp['w'], h=rp['h'], ar=p['ar'], anchor=p['anchor'],
-                              size=p['size'], at=p['at'], behind=p['behind'], bytes=rp['bytes']))
+            if p['file'] not in done_parts:
+                done_parts[p['file']] = render_one(p, w, h, out_px, tmp)
+            rp = done_parts[p['file']]
+            pe = dict(model=p['model'], file=p['file'], w=rp['w'], h=rp['h'], ar=p['ar'], anchor=p['anchor'],
+                      size=p['size'], at=p['at'], behind=p['behind'], bytes=rp['bytes'])
+            for k in ('sx', 'rot', 'alpha', 'moves'):  # how the code draws it, where it matters
+                if k in p:
+                    pe[k] = p[k]
+            parts.append(pe)
         if parts:
             e['parts'] = parts
         entries.append(e)

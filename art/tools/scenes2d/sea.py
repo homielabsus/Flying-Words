@@ -2,6 +2,9 @@
 (line ~5677), made chubbier and softer."""
 import fw
 from fw import Path, inflate, toy, ball, Paint, circle
+import math
+import bpy
+from scenes2d.kit import surface, eye, eyes, face_decal, tube, curve, part, sprite, mix
 
 SCENE = 'sea'
 
@@ -19,26 +22,6 @@ TAIL = {
     'yellow': ('#fff3a0', '#ffc21a', '#c98a00'),
     'pink': ('#ffd1ea', '#ff6fb5', '#b8357f'),
 }
-
-
-def surface(obj, x, y):
-    """World Y of obj's front surface at sprite point (x, y)."""
-    hit, loc, *_ = obj.ray_cast((x, -5.0, -y), (0, 1, 0))
-    return loc.y if hit else 0.0
-
-
-def eye(name, body, x, y, r, coll, look=(0.25, 0.0)):
-    """Big friendly eye: a white dome, a dark pupil, a highlight dot."""
-    s = surface(body, x, y)
-    white = toy('eye-white', '#ffffff', rough=0.3)
-    dark = toy('eye-pupil', '#1e1530', rough=0.25, coat=0.6)
-    shine = toy('eye-shine', '#ffffff', rough=0.2, emit='#ffffff', emit_strength=2.0)
-    ball(name + '-white', (x, s + r * 0.15, -y), (r, r * 0.55, r), white, coll)
-    px, py = x + look[0] * r, y + look[1] * r
-    pr = r * 0.62
-    ball(name + '-pupil', (px, s - r * 0.38, -py), (pr, pr * 0.5, pr), dark, coll)
-    ball(name + '-shine', (px + pr * 0.35, s - r * 0.62, -(py - pr * 0.38)), r * 0.2, shine, coll)
-    ball(name + '-shine2', (px - pr * 0.35, s - r * 0.6, -(py + pr * 0.4)), r * 0.09, shine, coll)
 
 
 # The tail's root sits on its pivot: box x .1, y .5 - .01 / .66 (fish() in
@@ -116,6 +99,116 @@ def tail(v, coll):
             layer=0, puff=.45, coll=coll)
 
 
+
+def crab(coll):
+    ar = .7
+    red, light, dark = '#ff5545', '#ffa08c', '#c92f2f'
+    leg = toy('crab-leg', '#f0483e', rough=.45)
+    for d in (-1, 1):
+        for k in range(3):
+            pts = curve((.5 + d * .2, .5 + k * .04), (.5 + d * (.36 + k * .03), .5 + k * .03), (.5 + d * (.41 + k * .035), .655))
+            inflate(f'crab-leg{d}{k}', tube(pts, .052, .042), leg, ar, layer=.04, puff=.35, coll=coll)
+        arm = curve((.5 + d * .2, .4), (.5 + d * .33, .3), (.5 + d * .35, .21))
+        inflate(f'crab-arm{d}', tube(arm, .055, .045), leg, ar, layer=.03, puff=.35, coll=coll)
+        claw = toy(f'crab-claw{d}', red, rough=.4)
+        part(f'crab-claw{d}', Path().ellipse(.5 + d * .36, .17, .095, .072, d * .45), None, ar, coll, layer=-.01, puff=.55, mat=claw)
+        part(f'crab-pinch{d}', Path().ellipse(.5 + d * .41, .085, .05, .03, d * 1.0), None, ar, coll, layer=0, puff=.45, mat=claw)
+        stalk = inflate(f'crab-stalk{d}', tube(curve((.5 + d * .075, .32), (.5 + d * .08, .25), (.5 + d * .085, .2)), .032),
+                        leg, ar, layer=.02, puff=.3, coll=coll)
+        eye(f'crab-eye{d}', stalk, .5 + d * .085, .16, .055, coll, look=(.1 * d, 0))
+    P = Paint(1024, ar, bg=red)
+    P.fill(Path().ellipse(.5, .36, .2, .09), light, .8, soft=.08)
+    face_decal(P, .5, .42, .06)
+    part('crab-body', Path().ellipse(.5, .45, .255, .18), None, ar, coll, puff=.62,
+         mat=toy('crab-body-m', red, image=P.image('crab-decal')))
+
+
+def jelly(coll):
+    ar = .78
+    bell = Path().M(.08, .62).C(.06, .1, .94, .1, .92, .62)
+    for k in range(5):
+        x0 = .92 - k * .168
+        bell.Q(x0 - .084, .74, x0 - .168, .62)
+    P = Paint(1024, ar, bg='#ff86cf')
+    P.fill(Path().ellipse(.5, .22, .4, .2), '#ffe2f6', .9, soft=.12)
+    P.fill(Path().ellipse(.5, .7, .5, .08), '#e05cbc', .6, soft=.06)
+    for x, y, r in ((.27, .4, .04), (.73, .38, .035), (.36, .24, .03), (.64, .22, .025)):
+        P.fill(Path().ellipse(x, y, r, r), '#ffffff', .75)
+    face_decal(P, .5, .46, .085, cheek='#ff4f9a')
+    body = part('jelly-bell', bell, None, ar, coll, puff=.6, mat=toy('jelly-m', '#ff86cf', rough=.32, coat=.6, image=P.image('jelly-decal')))
+    eyes(body, .5, .45, .085, coll, r=.062)
+
+
+def starfish(v, coll):
+    a, b, e = {'orange': ('#ffc48a', '#ff7a3c', '#c24e14'), 'pink': ('#ffd1ea', '#ff6fb5', '#b8357f')}[v]
+    cx, cy, ro, ri = .5, .54, .45, .23
+    pts = []
+    for i in range(360):
+        t = i / 360 * 2 * math.pi
+        k = ((1 + math.cos(5 * t)) / 2) ** 1.4
+        r = ri + (ro - ri) * k
+        pts.append((cx + r * math.sin(t), cy - r * math.cos(t)))
+    path = Path()
+    path.subs.append(pts)
+    P = Paint(1024, 1, bg=b)
+    P.fill(Path().ellipse(cx, cy, .2, .2), a, .9, soft=.12)
+    for k in range(5):
+        t = k / 5 * 2 * math.pi
+        for r in (.2, .3, .38):
+            P.fill(Path().ellipse(cx + r * math.sin(t), cy - r * math.cos(t), .02, .02), '#ffffff', .7)
+    face_decal(P, cx, cy - .03, .07, ink='#5a1a00')
+    body = part(f'starfish-{v}', path, None, 1, coll, puff=.5, mat=toy(f'starfish-{v}-m', b, image=P.image(f'starfish-{v}-decal')))
+    eyes(body, cx, cy - .04, .07, coll, r=.055)
+
+
+def shell(coll):
+    ar = .85
+    hinge = (.5, .76)
+    top = curve((.1, .38), (.12, .06), (.88, .06), (.9, .38), n=60)
+    n = 6
+    for i in range(n):
+        p0, p1 = top[i * 10], top[(i + 1) * 10]
+        mx, my = (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2
+        dx, dy = mx - hinge[0], my - hinge[1]
+        L = math.hypot(dx, dy)
+        ctrl = (mx + dx / L * .06, my + dy / L * .06)
+        w = Path().M(*hinge).L(*p0).Q(*ctrl, *p1).Z()
+        part(f'shell-rib{i}', w, '#ffd3e4' if i % 2 else '#ffbcd6', ar, coll, puff=.32, rough=.35)
+    part('shell-hinge', Path().M(.4, .8).L(.6, .8).L(.57, .7).L(.43, .7).Z(), '#ffa9c9', ar, coll, layer=-.03, puff=.3)
+    ball('shell-pearl', (.5, -.03, -.62), .05, toy('pearl', '#fff6fb', rough=.2, coat=.8), coll)
+
+
+def coral(v, coll):
+    a, b = {'pink': ('#ff9ac8', '#e0479e'), 'orange': ('#ffb36b', '#ff6a3a'), 'purple': ('#c9a2ff', '#8b5cf6')}[v]
+    stem = toy(f'coral-{v}-m', mix(a, b, .55), rough=.45)
+    tip = toy(f'coral-{v}-tip', a, rough=.35)
+    n = [0]
+
+    def branch(x, y, ang, ln, w, d):
+        x2, y2 = x + math.cos(ang) * ln, y + math.sin(ang) * ln
+        n[0] += 1
+        inflate(f'coral-{v}-b{n[0]}', tube([(x, y), ((x + x2) / 2, (y + y2) / 2), (x2, y2)], w * 1.15, w), stem, 1,
+                layer=.01 * d, puff=.45, coll=coll)
+        if d > 0:
+            branch(x2, y2, ang - .45, ln * .72, w * .8, d - 1)
+            branch(x2, y2, ang + .4, ln * .7, w * .8, d - 1)
+        else:
+            part(f'coral-{v}-t{n[0]}', Path().ellipse(x2, y2, w * .8, w * .8), None, 1, coll, layer=-.02, puff=.8, mat=tip)
+    branch(.5, 1.0, -math.pi / 2, .29, .1, 3)
+
+
+def bubble(coll):
+    bpy.ops.mesh.primitive_torus_add(major_radius=.4, minor_radius=.045, major_segments=64, minor_segments=16,
+                                     location=(.5, 0, -.5), rotation=(math.pi / 2, 0, 0))
+    ring = bpy.context.active_object
+    for c in list(ring.users_collection):
+        c.objects.unlink(ring)
+    coll.objects.link(ring)
+    ring.data.materials.append(toy('bubble-ring', '#e8fdff', rough=.2, coat=.8, emit='#bff6ff', emit_strength=.4))
+    ring.data.shade_smooth()
+    shine = toy('bubble-shine', '#ffffff', rough=.2, emit='#ffffff', emit_strength=1.5)
+    ball('bubble-shine', (.34, -.1, -.34), (.1, .04, .07), shine, coll)
+
 def sprites():
     """Every sprite of this scene: what to build and how to render it."""
     out = []
@@ -126,4 +219,12 @@ def sprites():
                         parts=[dict(name=f'fish-{v}-tail', model='FISH_TAIL', file=f'2d/sea/fish-{v}-tail.webp',
                                     ar=1, anchor=[1, .5], size=.32, at=[-.4, -.01], behind=True, fit=False,
                                     build=lambda c, v=v: tail(v, c))]))
+    out.append(sprite(SCENE, 'CRAB', 'crab', .7, crab))
+    out.append(sprite(SCENE, 'JELLY', 'jelly', .78, jelly))
+    for v in ('pink', 'orange', 'purple'):
+        out.append(sprite(SCENE, 'CORAL', f'coral-{v}', 1, lambda c, v=v: coral(v, c), anchor=(.5, 1), variant=v, ground=True))
+    for v in ('orange', 'pink'):
+        out.append(sprite(SCENE, 'STARFISH', f'starfish-{v}', 1, lambda c, v=v: starfish(v, c), variant=v))
+    out.append(sprite(SCENE, 'SHELL', 'shell', .85, shell))
+    out.append(sprite(SCENE, 'BUBBLE', 'bubble', 1, bubble, px=128, outline=None, lines=False))
     return out
