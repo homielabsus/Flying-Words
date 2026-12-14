@@ -2524,6 +2524,78 @@
       "bytes": 331156
     },
     {
+      "world": "moon3d",
+      "name": "alien",
+      "file": "3d/moon3d/alien.glb",
+      "height": 1.91,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 2748,
+      "variants": [],
+      "clips": [
+        {
+          "name": "pop",
+          "seconds": 7.0,
+          "loop": true
+        }
+      ],
+      "bytes": 80268
+    },
+    {
+      "world": "moon3d",
+      "name": "astronaut",
+      "file": "3d/moon3d/astronaut.glb",
+      "height": 3.91,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3776,
+      "variants": [],
+      "clips": [
+        {
+          "name": "hop",
+          "seconds": 1.8,
+          "loop": true
+        }
+      ],
+      "bytes": 89596
+    },
+    {
+      "world": "moon3d",
+      "name": "rover",
+      "file": "3d/moon3d/rover.glb",
+      "height": 3.5,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 4468,
+      "variants": [],
+      "clips": [
+        {
+          "name": "drive",
+          "seconds": 3.0,
+          "loop": true
+        }
+      ],
+      "bytes": 93192
+    },
+    {
+      "world": "moon3d",
+      "name": "ufo",
+      "file": "3d/moon3d/ufo.glb",
+      "height": 1.4,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 3128,
+      "variants": [],
+      "clips": [
+        {
+          "name": "hover",
+          "seconds": 4.0,
+          "loop": true
+        }
+      ],
+      "bytes": 75968
+    },
+    {
       "world": "neon3d",
       "name": "car",
       "file": "3d/neon3d/car.glb",
@@ -2730,6 +2802,88 @@
       "bytes": 226536
     },
     {
+      "world": "snow3d",
+      "name": "bear",
+      "file": "3d/snow3d/bear.glb",
+      "height": 4.8,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 5960,
+      "variants": [],
+      "clips": [
+        {
+          "name": "wave",
+          "seconds": 2.8,
+          "loop": true
+        }
+      ],
+      "bytes": 128304
+    },
+    {
+      "world": "snow3d",
+      "name": "penguin",
+      "file": "3d/snow3d/penguin.glb",
+      "height": 2.94,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 4260,
+      "variants": [],
+      "clips": [
+        {
+          "name": "skate",
+          "seconds": 2.1,
+          "loop": true
+        },
+        {
+          "name": "spin",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "slide",
+          "seconds": 1.4,
+          "loop": true
+        }
+      ],
+      "bytes": 108820
+    },
+    {
+      "world": "snow3d",
+      "name": "seal",
+      "file": "3d/snow3d/seal.glb",
+      "height": 4.024,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3228,
+      "variants": [],
+      "clips": [
+        {
+          "name": "balance",
+          "seconds": 1.2,
+          "loop": true
+        }
+      ],
+      "bytes": 77860
+    },
+    {
+      "world": "snow3d",
+      "name": "snowman",
+      "file": "3d/snow3d/snowman.glb",
+      "height": 6.275,
+      "origin": "feet",
+      "faces": "+z",
+      "tris": 3614,
+      "variants": [],
+      "clips": [
+        {
+          "name": "wave",
+          "seconds": 1.6,
+          "loop": true
+        }
+      ],
+      "bytes": 83064
+    },
+    {
       "world": "space3d",
       "name": "rocket",
       "file": "3d/space3d/rocket.glb",
@@ -2783,6 +2937,11 @@
       "bytes": 21384
     },
     {
+      "world": "moon3d",
+      "file": "3d/moon3d/poster.webp",
+      "bytes": 20426
+    },
+    {
       "world": "neon3d",
       "file": "3d/neon3d/poster.webp",
       "bytes": 22054
@@ -2796,6 +2955,11 @@
       "world": "robots3d",
       "file": "3d/robots3d/poster.webp",
       "bytes": 39190
+    },
+    {
+      "world": "snow3d",
+      "file": "3d/snow3d/poster.webp",
+      "bytes": 24456
     },
     {
       "world": "space3d",

@@ -182,7 +182,7 @@ def hover(root, seconds):
 def characters():
     return [
         dict(name='astronaut', build=astronaut, clips=[('hop', hop, 1.8)], origin='feet',
-             preview=dict(clip='hop', frame=27, cam=((3, -9, 3), (0, 0, 2.1)), ortho=4.4, w=700, h=900)),
+             preview=dict(clip='hop', frame=6, cam=((3, -9, 3.4), (0, 0, 2.7)), ortho=5, w=700, h=900)),
         dict(name='alien', build=alien, clips=[('pop', pop, 7.0)], origin='feet',
              preview=dict(clip='pop', frame=50, cam=((2, -7, 2), (0, 0, 1)), ortho=2.9, w=700, h=800, hide=['eyes-one'])),
         dict(name='rover', build=rover, clips=[('drive', drive, 3.0)], origin='feet',
