@@ -2237,6 +2237,81 @@
       ],
       "faces": "front",
       "bytes": 17430
+    },
+    {
+      "model": "ENGINE",
+      "variant": null,
+      "scene": "train",
+      "file": "2d/train/engine.webp",
+      "w": 1024,
+      "h": 819,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        1.05
+      ],
+      "faces": "right",
+      "bytes": 22532
+    },
+    {
+      "model": "WAGON",
+      "variant": "green",
+      "scene": "train",
+      "file": "2d/train/wagon-green.webp",
+      "w": 1024,
+      "h": 819,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        1.05
+      ],
+      "faces": "front",
+      "bytes": 23238
+    },
+    {
+      "model": "WAGON",
+      "variant": "purple",
+      "scene": "train",
+      "file": "2d/train/wagon-purple.webp",
+      "w": 1024,
+      "h": 819,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        1.05
+      ],
+      "faces": "front",
+      "bytes": 16358
+    },
+    {
+      "model": "WAGON",
+      "variant": "yellow",
+      "scene": "train",
+      "file": "2d/train/wagon-yellow.webp",
+      "w": 1024,
+      "h": 819,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        1.05
+      ],
+      "faces": "front",
+      "bytes": 20624
+    },
+    {
+      "model": "WHEEL",
+      "variant": null,
+      "scene": "train",
+      "file": "2d/train/wheel.webp",
+      "w": 256,
+      "h": 256,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 8968
     }
   ],
   "3d": [
