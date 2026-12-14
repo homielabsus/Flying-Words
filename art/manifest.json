@@ -2336,6 +2336,42 @@
         }
       ],
       "bytes": 226536
+    },
+    {
+      "world": "space3d",
+      "name": "rocket",
+      "file": "3d/space3d/rocket.glb",
+      "height": 2.533,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 1998,
+      "variants": [],
+      "clips": [
+        {
+          "name": "fly",
+          "seconds": 8.0,
+          "loop": true
+        }
+      ],
+      "bytes": 52724
+    },
+    {
+      "world": "space3d",
+      "name": "ufo",
+      "file": "3d/space3d/ufo.glb",
+      "height": 2.22,
+      "origin": "center",
+      "faces": "+z",
+      "tris": 2512,
+      "variants": [],
+      "clips": [
+        {
+          "name": "hover",
+          "seconds": 4.0,
+          "loop": true
+        }
+      ],
+      "bytes": 59864
     }
   ],
   "posters": [
@@ -2343,6 +2379,11 @@
       "world": "robots3d",
       "file": "3d/robots3d/poster.webp",
       "bytes": 39190
+    },
+    {
+      "world": "space3d",
+      "file": "3d/space3d/poster.webp",
+      "bytes": 14898
     }
   ],
   "looks": [

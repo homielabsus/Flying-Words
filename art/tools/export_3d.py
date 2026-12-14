@@ -97,8 +97,18 @@ def preview(root, spec, path, frame=0):
     s = cam.ortho_scale / 1.6
     fw.studio(center=tgt, scale=s, rim=p.get('rim', ('#ffffff', '#ffffff')))
     fw.render_setup(p.get('w', 800), p.get('h', 1000), samples=128)
+    if p.get('clip'):  # worlds built with kit3d park each clip on its own NLA track
+        from worlds3d import kit3d
+        kit3d.show_clip(root, p['clip'], frame)
     sc.frame_set(frame)
-    return fw.render_to(path)
+    mine = set(objects_of(root))
+    others = [o for o in sc.objects if o.type == 'MESH' and o not in mine and not o.hide_render]
+    for o in others:  # only this character in its preview
+        o.hide_render = True
+    img = fw.render_to(path)
+    for o in others:
+        o.hide_render = False
+    return img
 
 
 def poster(mod, roots, world):
