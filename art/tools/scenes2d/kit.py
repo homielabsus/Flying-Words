@@ -72,6 +72,34 @@ def tube(pts, w, w2=None):
     return path
 
 
+def blobs(circles, cx, cy, n=480):
+    """One smooth outline around overlapping circles [(x, y, r), ...], seen
+    from (cx, cy) (the union must be star-shaped from there: clouds, crowns)."""
+    pts = []
+    for i in range(n):
+        a = i / n * 2 * math.pi
+        dx, dy = math.cos(a), math.sin(a)
+        best = 0.0
+        for x, y, r in circles:
+            ox, oy = cx - x, cy - y
+            b = ox * dx + oy * dy
+            c = ox * ox + oy * oy - r * r
+            disc = b * b - c
+            if disc >= 0:
+                best = max(best, -b + math.sqrt(disc))
+        pts.append((cx + dx * best, cy + dy * best))
+    p = Path()
+    p.subs.append(pts)
+    return p
+
+
+def sleepy_decal(P, x, y, s, ink=fw.INK, cheek='#ff5f8f'):
+    """Closed happy eyes, a small smile and cheeks, painted."""
+    for d in (-1, 1):
+        P.stroke(Path().M(x + d * s - s * .45, y).Q(x + d * s, y + s * .5, x + d * s + s * .45, y), s * .2, ink, closed=False)
+    face_decal(P, x, y, s, ink, cheek, smile=.8)
+
+
 def curve(*ctrl, n=24):
     """Points along a quadratic (3 points) or cubic (4 points) curve."""
     pts = []

@@ -276,6 +276,185 @@
       ],
       "faces": "front",
       "bytes": 16224
+    },
+    {
+      "model": "BIRD",
+      "variant": "blue",
+      "scene": "sky",
+      "file": "2d/sky/bird-blue.webp",
+      "w": 512,
+      "h": 410,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 10864,
+      "parts": [
+        {
+          "model": "BIRD_WING",
+          "file": "2d/sky/bwing-blue.webp",
+          "w": 308,
+          "h": 185,
+          "ar": 0.6,
+          "anchor": [
+            0.15,
+            0.85
+          ],
+          "size": 0.6,
+          "at": [
+            -0.02,
+            -0.02
+          ],
+          "behind": true,
+          "bytes": 4560,
+          "rot": -0.15,
+          "moves": "flaps by sy"
+        }
+      ]
+    },
+    {
+      "model": "BIRD",
+      "variant": "red",
+      "scene": "sky",
+      "file": "2d/sky/bird-red.webp",
+      "w": 512,
+      "h": 410,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 11450,
+      "parts": [
+        {
+          "model": "BIRD_WING",
+          "file": "2d/sky/bwing-red.webp",
+          "w": 308,
+          "h": 185,
+          "ar": 0.6,
+          "anchor": [
+            0.15,
+            0.85
+          ],
+          "size": 0.6,
+          "at": [
+            -0.02,
+            -0.02
+          ],
+          "behind": true,
+          "bytes": 4776,
+          "rot": -0.15,
+          "moves": "flaps by sy"
+        }
+      ]
+    },
+    {
+      "model": "CLOUD",
+      "variant": "day-face",
+      "scene": "sky",
+      "file": "2d/sky/cloud-day-face.webp",
+      "w": 512,
+      "h": 317,
+      "ar": 0.62,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 9378
+    },
+    {
+      "model": "CLOUD",
+      "variant": "day",
+      "scene": "sky",
+      "file": "2d/sky/cloud-day.webp",
+      "w": 512,
+      "h": 317,
+      "ar": 0.62,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 7862
+    },
+    {
+      "model": "BALLOON_HOT",
+      "variant": null,
+      "scene": "sky",
+      "file": "2d/sky/hot-air.webp",
+      "w": 512,
+      "h": 717,
+      "ar": 1.4,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 19328
+    },
+    {
+      "model": "SUN_FACE",
+      "variant": null,
+      "scene": "sky",
+      "file": "2d/sky/sun-face.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 35386
+    },
+    {
+      "model": "SUN_RAYS",
+      "variant": null,
+      "scene": "sky",
+      "file": "2d/sky/sun-rays.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "front",
+      "bytes": 50160
+    },
+    {
+      "model": "TREE",
+      "variant": "deep",
+      "scene": "sky",
+      "file": "2d/sky/tree-deep.webp",
+      "w": 512,
+      "h": 640,
+      "ar": 1.25,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 11604
+    },
+    {
+      "model": "TREE",
+      "variant": "green",
+      "scene": "sky",
+      "file": "2d/sky/tree-green.webp",
+      "w": 512,
+      "h": 640,
+      "ar": 1.25,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "faces": "front",
+      "bytes": 14230
     }
   ],
   "3d": [
