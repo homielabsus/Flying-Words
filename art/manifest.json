@@ -2331,7 +2331,7 @@
           "loop": true
         }
       ],
-      "bytes": 20432
+      "bytes": 20060
     },
     {
       "world": "blocks3d",
@@ -2349,7 +2349,7 @@
           "loop": true
         }
       ],
-      "bytes": 56380
+      "bytes": 54064
     },
     {
       "world": "blocks3d",
@@ -2367,7 +2367,7 @@
           "loop": true
         }
       ],
-      "bytes": 78092
+      "bytes": 75100
     },
     {
       "world": "blocks3d",
@@ -2385,7 +2385,7 @@
           "loop": true
         }
       ],
-      "bytes": 63196
+      "bytes": 60204
     },
     {
       "world": "blocks3d",
@@ -2403,7 +2403,7 @@
           "loop": true
         }
       ],
-      "bytes": 57416
+      "bytes": 54420
     },
     {
       "world": "dino3d",
@@ -2421,7 +2421,7 @@
           "loop": true
         }
       ],
-      "bytes": 72424
+      "bytes": 73276
     },
     {
       "world": "dino3d",
@@ -2439,7 +2439,7 @@
           "loop": true
         }
       ],
-      "bytes": 186884
+      "bytes": 185740
     },
     {
       "world": "dino3d",
@@ -2457,7 +2457,7 @@
           "loop": true
         }
       ],
-      "bytes": 46336
+      "bytes": 46096
     },
     {
       "world": "dino3d",
@@ -2480,7 +2480,7 @@
           "loop": true
         }
       ],
-      "bytes": 188236
+      "bytes": 188480
     },
     {
       "world": "dino3d",
@@ -2521,7 +2521,7 @@
           "loop": true
         }
       ],
-      "bytes": 332504
+      "bytes": 331156
     },
     {
       "world": "neon3d",
@@ -2539,7 +2539,7 @@
           "loop": true
         }
       ],
-      "bytes": 88060
+      "bytes": 86336
     },
     {
       "world": "reef3d",
@@ -2745,7 +2745,7 @@
           "loop": true
         }
       ],
-      "bytes": 52724
+      "bytes": 51632
     },
     {
       "world": "space3d",
@@ -2763,29 +2763,29 @@
           "loop": true
         }
       ],
-      "bytes": 59864
+      "bytes": 59492
     }
   ],
   "posters": [
     {
       "world": "blocks3d",
       "file": "3d/blocks3d/poster.webp",
-      "bytes": 22288
+      "bytes": 22292
     },
     {
       "world": "dino3d",
       "file": "3d/dino3d/poster.webp",
-      "bytes": 31478
+      "bytes": 32580
     },
     {
       "world": "dragon3d",
       "file": "3d/dragon3d/poster.webp",
-      "bytes": 21390
+      "bytes": 21384
     },
     {
       "world": "neon3d",
       "file": "3d/neon3d/poster.webp",
-      "bytes": 22064
+      "bytes": 22054
     },
     {
       "world": "reef3d",
@@ -2800,7 +2800,7 @@
     {
       "world": "space3d",
       "file": "3d/space3d/poster.webp",
-      "bytes": 14898
+      "bytes": 14892
     }
   ],
   "looks": [

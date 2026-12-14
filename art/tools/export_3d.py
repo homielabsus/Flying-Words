@@ -102,6 +102,8 @@ def preview(root, spec, path, frame=0):
         from worlds3d import kit3d
         kit3d.show_clip(root, p['clip'], frame)
     mine = set(objects_of(root))
+    for name in p.get('hide', []):  # optional parts the page shows one at a time
+        mine -= set(objects_of(bpy.data.objects[name]))
     others = [o for o in sc.objects if o.type == 'MESH' and o not in mine and not o.hide_render]
     for o in others:  # only this character in its preview
         o.hide_render = True
