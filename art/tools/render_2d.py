@@ -12,6 +12,7 @@ manifest.json is updated for the scene."""
 import sys, os, json, importlib, tempfile, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 import fw
 
@@ -86,6 +87,9 @@ def build(scene, only):
                 w, h, out_px = sizes(s, None if item is s else item)
                 margin = (out_px * (1 + fw.INNER / fw.OUTLINE / 2) + 4) / w
                 item['fit_scale'] = round(fit(c, item['ar'], item['anchor'], margin), 4)
+                if 'joint' in item and item['fit_scale'] < .999:
+                    raise SystemExit(f"{item['name']}: too big for its box (fit {item['fit_scale']}); "
+                                     "scaling it would move the joint")
     meta = [strip(s) for s in specs]
     bpy.context.scene['fw_sprites'] = json.dumps(meta)
     bpy.context.scene['fw_scene'] = scene
@@ -109,8 +113,18 @@ def render_one(item, w, h, out_px, tmp):
     fw.studio(center=(0.5, 0, -ar / 2), scale=max(1.0, ar))
     fw.render_setup(w * SS, h * SS, samples=128, freestyle=True)
     fw.freestyle_lines(fw.INNER / fw.OUTLINE * out_px * SS)
-    img = fw.render_to(os.path.join(tmp, item['name'] + '.png'))
-    img = fw.outline(img, out_px * SS)
+    raw = fw.render_to(os.path.join(tmp, item['name'] + '.png'))
+    img = fw.outline(raw, out_px * SS)
+    j = item.get('joint')
+    if j:
+        # Open the outline where a part's root comes out from under the body,
+        # in a cone around the pivot, so body and part join without a seam.
+        hh, ww = raw.shape[:2]
+        yy, xx = np.mgrid[:hh, :ww] + .5
+        dx, dy = xx - j['at'][0] * ww, yy - j['at'][1] * hh
+        m = ((dx < 0) & (np.abs(dy) < -dx * math.tan(math.radians(j['cone'])))
+             & (np.hypot(dx, dy) < j['r'] * ww + 1.5 * out_px * SS))
+        img[m] = raw[m]
     img = fw.downsample(img, SS)
     edge = max(img[:2, :, 3].max(), img[-2:, :, 3].max(), img[:, :2, 3].max(), img[:, -2:, 3].max())
     path = os.path.join(fw.ART, item['file'])

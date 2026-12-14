@@ -34,6 +34,11 @@ page can use it.
   sprite's long side (a dilation pass on the alpha, so it is even all round).
   Inside, where parts overlap, thin 0.9 % Freestyle lines. A part sprite
   (a tail, a wing) gets the same outline in screen pixels as its body.
+- **Joints**: where a part swings, the body ends in a rounded stalk around
+  the part's pivot, and the part's root is the other half of that circle,
+  hidden under the body. The body's outline is left open over the root
+  (`joint` in the scene script), so body and part read as one piece at
+  every angle of the swing (the fish tail swings ±.35 rad).
 - **Colour**: Standard view transform, transparent film, no ground shadow.
   Main colours are kept from the code.
 - **3D**: the same materials, without outlines. Plain material colours (no

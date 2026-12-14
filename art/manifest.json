@@ -15,7 +15,7 @@
         0.5
       ],
       "faces": "right",
-      "bytes": 14980,
+      "bytes": 14490,
       "parts": [
         {
           "model": "FISH_TAIL",
@@ -33,7 +33,7 @@
             -0.01
           ],
           "behind": true,
-          "bytes": 3530
+          "bytes": 3778
         }
       ]
     },
@@ -50,7 +50,7 @@
         0.5
       ],
       "faces": "right",
-      "bytes": 13948,
+      "bytes": 13512,
       "parts": [
         {
           "model": "FISH_TAIL",
@@ -68,7 +68,7 @@
             -0.01
           ],
           "behind": true,
-          "bytes": 3350
+          "bytes": 3540
         }
       ]
     },
@@ -85,7 +85,7 @@
         0.5
       ],
       "faces": "right",
-      "bytes": 13428,
+      "bytes": 12994,
       "parts": [
         {
           "model": "FISH_TAIL",
@@ -103,7 +103,7 @@
             -0.01
           ],
           "behind": true,
-          "bytes": 3458
+          "bytes": 3648
         }
       ]
     },
@@ -120,7 +120,7 @@
         0.5
       ],
       "faces": "right",
-      "bytes": 14568,
+      "bytes": 14216,
       "parts": [
         {
           "model": "FISH_TAIL",
@@ -138,7 +138,7 @@
             -0.01
           ],
           "behind": true,
-          "bytes": 3720
+          "bytes": 4050
         }
       ]
     }
