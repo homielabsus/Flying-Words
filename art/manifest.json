@@ -1161,6 +1161,73 @@
       "bytes": 12222
     },
     {
+      "model": "CHEST",
+      "variant": null,
+      "scene": "pirate",
+      "file": "2d/pirate/chest.webp",
+      "w": 512,
+      "h": 435,
+      "ar": 0.85,
+      "anchor": [
+        0.5,
+        0.97
+      ],
+      "faces": "front",
+      "bytes": 12534
+    },
+    {
+      "model": "PARROT",
+      "variant": null,
+      "scene": "pirate",
+      "file": "2d/pirate/parrot.webp",
+      "w": 1024,
+      "h": 819,
+      "ar": 0.8,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "faces": "right",
+      "bytes": 26678,
+      "parts": [
+        {
+          "model": "PARROT_WING",
+          "file": "2d/pirate/parrot-wing.webp",
+          "w": 634,
+          "h": 444,
+          "ar": 0.7,
+          "anchor": [
+            0.15,
+            0.85
+          ],
+          "size": 0.62,
+          "at": [
+            -0.02,
+            -0.04
+          ],
+          "behind": true,
+          "bytes": 12648,
+          "rot": -0.15,
+          "moves": "flaps by sy"
+        }
+      ]
+    },
+    {
+      "model": "SHIP",
+      "variant": null,
+      "scene": "pirate",
+      "file": "2d/pirate/ship.webp",
+      "w": 1024,
+      "h": 1024,
+      "ar": 1,
+      "anchor": [
+        0.5,
+        0.84
+      ],
+      "faces": "right",
+      "bytes": 39356
+    },
+    {
       "model": "CLOUD",
       "variant": "pink-face",
       "scene": "rainbow",
