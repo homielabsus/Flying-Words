@@ -2316,6 +2316,24 @@
   ],
   "3d": [
     {
+      "world": "neon3d",
+      "name": "car",
+      "file": "3d/neon3d/car.glb",
+      "height": 2.04,
+      "origin": "ground",
+      "faces": "+z",
+      "tris": 4560,
+      "variants": [],
+      "clips": [
+        {
+          "name": "cruise",
+          "seconds": 2.0,
+          "loop": true
+        }
+      ],
+      "bytes": 88060
+    },
+    {
       "world": "robots3d",
       "name": "robot",
       "file": "3d/robots3d/robot.glb",
@@ -2375,6 +2393,11 @@
     }
   ],
   "posters": [
+    {
+      "world": "neon3d",
+      "file": "3d/neon3d/poster.webp",
+      "bytes": 22064
+    },
     {
       "world": "robots3d",
       "file": "3d/robots3d/poster.webp",
