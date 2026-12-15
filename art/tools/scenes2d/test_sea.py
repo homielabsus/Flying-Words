@@ -2,7 +2,7 @@
 that replace the device emoji visible on that screen. Not wired into index.html.
 
 Render: blender -b --factory-startup -P art/tools/render_2d.py -- test_sea
-Writes art/test/mascot.webp and art/test/icons/*.webp. render_2d.py also rewrites
+Writes art/ui/mascot.webp and art/ui/icons/*.webp. render_2d.py also rewrites
 art/manifest.json; restore it afterwards (git checkout -- art/manifest.json),
 because these test files are not part of the art set yet."""
 import math
@@ -54,7 +54,7 @@ def gloss(P, x, y, rx, ry, a=.45):
 
 def icon(key, build, **kw):
     s = sprite(SCENE, 'ICON', key, 1.0, build, px=128, **kw)
-    s['file'] = f'test/icons/{key}.webp'
+    s['file'] = f'ui/icons/{key}.webp'
     return s
 
 
@@ -387,7 +387,7 @@ def i_brick(coll):  # Chunky 3D's badge mark (was the brick emoji)
 
 
 def sprites():
-    out = [dict(sprite(SCENE, 'MASCOT', 'mascot', 1.0, mascot, px=512), file='test/mascot.webp')]
+    out = [dict(sprite(SCENE, 'MASCOT', 'mascot', 1.0, mascot, px=512), file='ui/mascot.webp')]
     for key, fn in (('dice', i_dice), ('rocket', i_rocket), ('ball', i_ball), ('magnifier', i_magnifier),
                     ('spiral', i_spiral), ('wand', i_wand), ('balloon', i_balloon), ('sprout', i_sprout),
                     ('sign', i_sign), ('keyboard', i_keyboard), ('rain', i_rain), ('kangaroo', i_kangaroo),

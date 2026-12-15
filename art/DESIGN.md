@@ -86,11 +86,17 @@ Each scene's backdrop is a calmer, less saturated version of its old code gradie
 - **So Under the Sea needs either:**
   - **(a) A restricted palette:** light hues only, for example lemon 56 (+23.0), lime 80 (+22.0) and green 90 (+20.3).
   - **(b) A deeper water band behind the word:** a word-zone median of about L\* 46 lets sun (+37) and tangerine (+21) pass. It changes the approved backdrop.
-- **The owner picks (a) or (b)** before Under the Sea is finished in batch. Until then, the test palette `[8, 26, 46, 334]` is marked failing.
+- **The owner chose (a)** on 2026-12-14: Under the Sea's word palette is lemon 56, lime 80 and green 90. The approved backdrop stays as it is.
+
+**How to run the check:** `blender -b --factory-startup -P art/tools/design_check.py`.
+- It reads `SCENE_HUES` from `index.html` and each scene's `art/2d/<scene>/backplate.webp`.
+- It measures both sizes and also prints the download budget (condition 3).
+- It exits 1 on any failure.
 
 | Scene | Word palette (hues) | Backdrop word-zone L\* | Gaps | Status |
 |---|---|---|---|---|
-| Under the Sea | test: 8, 26, 46, 334 | 68.6 | −12.4, −2.1, +14.0, −13.5 | fails; awaiting (a) or (b) |
+| Under the Sea | 56, 80, 90 | 68.6 (both sizes) | +23.0, +22.0, +20.3 | passes |
+| Under the Sea (approved test, replaced) | 8, 26, 46, 334 | 68.6 | −12.4, −2.1, +14.0, −13.5 | failed |
 | (other scenes) | set in batch | measured in batch | | |
 
 ---
@@ -129,7 +135,7 @@ These are the approved style frame's rules, as built by `tools/fw.py` and `tools
   - **Where the emoji sits inside text** (badge, hint): it is wrapped in `span.bpi[data-e]` > `span.eg`. The glyph is clipped away (`clip-path: inset(50%)`), so it keeps its space and stays readable by screen readers.
   - **States:** an alternate icon follows the state the control already reports (`aria-pressed`), never new logic.
 - **The test set:**
-  - 33 icons in `test/icons/` (see `previews/design-test/` and the review package's contact sheet);
+  - 33 icons in `ui/icons/` (see `previews/design-test/` and the review package's contact sheet);
   - the dice for Mix and surprise;
   - 14 move tiles;
   - 5 tabs;
@@ -218,13 +224,17 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
 - **Art loads per scene,** the first time that scene is shown, as the test does: a picture is requested the first time it is drawn, and until it arrives the old drawing stands in. UI icons and the logo load with the page.
 - **Track totals against the projection** at every batch step. Record the new figure here and flag it if a step would push past the budget.
 
-| Budget | Projection | Now (test) |
+| Budget | Projection | Now (step 1: Under the Sea and 33 icons wired in) |
 |---|---|---|
-| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 0.31 MB of test art |
-| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | Under the Sea test: about 1.1 MB (page 0.80, the 33 test icons and logo 0.10, scene 0.21) |
+| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 0.29 MB wired in; 6.30 MB of art made so far (2d, 3d, looks, ui) |
+| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.07 MB (page 0.78, `art/ui` 0.10, Under the Sea 0.20) |
 | One icon | about 2.6 KB | 2.6 KB on average |
 | One backplate and texture | about 15 KB | 14.5 KB |
 
 ## Change log
 
 - 2026-12-14: locked from the approved Under the Sea design test, with conditions 1–3. Condition 1 measured on Under the Sea: the test palette fails, and option (a) or (b) awaits the owner's choice.
+- 2026-12-14, batch step 1: option (a) chosen (Under the Sea hues 56, 80, 90).
+  - **Into the game:** the approved test went into `index.html` (`build_design_test.py --apply`).
+  - **Art moved:** icons and mascot to `art/ui/`, the sea backplate and sand to `art/2d/sea/`.
+  - **New check:** `tools/design_check.py` was added and passes.

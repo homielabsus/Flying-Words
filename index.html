@@ -1001,6 +1001,135 @@ html.short .em-mode .em-ml { display: none; }
   display: grid; place-items: center; font: 800 17px/1 var(--font); cursor: pointer; touch-action: none;
 }
 </style>
+<style>
+/* Toy Box: own icons in place of device emoji. Every emoji keeps its place, its size
+   and its text; it is only made invisible, and the icon is painted over the same box. */
+.tab[data-tab="styles"] .ti,
+.tab[data-tab="moves"] .ti,
+.tab[data-tab="scenes"] .ti,
+.tab[data-tab="emoji"] .ti,
+.tab[data-tab="show"] .ti,
+.tile[data-move="surprise"] .emo,
+.tile[data-look="mix"] .emo,
+.tile[data-move="flyin"] .emo,
+.tile[data-move="bounce"] .emo,
+.tile[data-move="zoom"] .emo,
+.tile[data-move="spinin"] .emo,
+.tile[data-move="wipe"] .emo,
+.tile[data-move="floatin"] .emo,
+.tile[data-move="growturn"] .emo,
+.tile[data-move="swivel"] .emo,
+.tile[data-move="typewriter"] .emo,
+.tile[data-move="rain"] .emo,
+.tile[data-move="hop"] .emo,
+.tile[data-move="tornado"] .emo,
+.tile[data-move="slither"] .emo,
+.tile[data-move="magnet"] .emo,
+#dice > span,
+#keepBtn > span,
+#stars .st,
+#fsPlay > span,
+#playBtn .ico,
+#shufBtn .ico,
+label[for="every"] .ico,
+#soundBtn .ico,
+#calmBtn .ico { position: relative; visibility: hidden; }
+.tab[data-tab="styles"] .ti::before,
+.tab[data-tab="moves"] .ti::before,
+.tab[data-tab="scenes"] .ti::before,
+.tab[data-tab="emoji"] .ti::before,
+.tab[data-tab="show"] .ti::before,
+.tile[data-move="surprise"] .emo::before,
+.tile[data-look="mix"] .emo::before,
+.tile[data-move="flyin"] .emo::before,
+.tile[data-move="bounce"] .emo::before,
+.tile[data-move="zoom"] .emo::before,
+.tile[data-move="spinin"] .emo::before,
+.tile[data-move="wipe"] .emo::before,
+.tile[data-move="floatin"] .emo::before,
+.tile[data-move="growturn"] .emo::before,
+.tile[data-move="swivel"] .emo::before,
+.tile[data-move="typewriter"] .emo::before,
+.tile[data-move="rain"] .emo::before,
+.tile[data-move="hop"] .emo::before,
+.tile[data-move="tornado"] .emo::before,
+.tile[data-move="slither"] .emo::before,
+.tile[data-move="magnet"] .emo::before,
+#dice > span::before,
+#keepBtn > span::before,
+#stars .st::before,
+#fsPlay > span::before,
+#playBtn .ico::before,
+#shufBtn .ico::before,
+label[for="every"] .ico::before,
+#soundBtn .ico::before,
+#calmBtn .ico::before { content: ""; position: absolute; inset: 0; visibility: visible; background: center / contain no-repeat; }
+.tab[data-tab="styles"] .ti::before { background-image: url(art/ui/icons/palette.webp); }
+.tab[data-tab="moves"] .ti::before { background-image: url(art/ui/icons/clapper.webp); }
+.tab[data-tab="scenes"] .ti::before { background-image: url(art/ui/icons/landscape.webp); }
+.tab[data-tab="emoji"] .ti::before { background-image: url(art/ui/icons/smiley.webp); }
+.tab[data-tab="show"] .ti::before { background-image: url(art/ui/icons/sliders.webp); }
+.tile[data-move="surprise"] .emo::before { background-image: url(art/ui/icons/dice.webp); }
+.tile[data-look="mix"] .emo::before { background-image: url(art/ui/icons/dice.webp); }
+.tile[data-move="flyin"] .emo::before { background-image: url(art/ui/icons/rocket.webp); }
+.tile[data-move="bounce"] .emo::before { background-image: url(art/ui/icons/ball.webp); }
+.tile[data-move="zoom"] .emo::before { background-image: url(art/ui/icons/magnifier.webp); }
+.tile[data-move="spinin"] .emo::before { background-image: url(art/ui/icons/spiral.webp); }
+.tile[data-move="wipe"] .emo::before { background-image: url(art/ui/icons/wand.webp); }
+.tile[data-move="floatin"] .emo::before { background-image: url(art/ui/icons/balloon.webp); }
+.tile[data-move="growturn"] .emo::before { background-image: url(art/ui/icons/sprout.webp); }
+.tile[data-move="swivel"] .emo::before { background-image: url(art/ui/icons/sign.webp); }
+.tile[data-move="typewriter"] .emo::before { background-image: url(art/ui/icons/keyboard.webp); }
+.tile[data-move="rain"] .emo::before { background-image: url(art/ui/icons/rain.webp); }
+.tile[data-move="hop"] .emo::before { background-image: url(art/ui/icons/kangaroo.webp); }
+.tile[data-move="tornado"] .emo::before { background-image: url(art/ui/icons/tornado.webp); }
+.tile[data-move="slither"] .emo::before { background-image: url(art/ui/icons/snake.webp); }
+.tile[data-move="magnet"] .emo::before { background-image: url(art/ui/icons/magnet.webp); }
+#dice > span::before { background-image: url(art/ui/icons/dice.webp); }
+#keepBtn > span::before { background-image: url(art/ui/icons/camera.webp); }
+#stars .st::before { background-image: url(art/ui/icons/star.webp); }
+#fsPlay > span::before { background-image: url(art/ui/icons/play.webp); }
+#fsPlay[aria-pressed="true"] > span::before { background-image: url(art/ui/icons/pause.webp); }
+#playBtn .ico::before { background-image: url(art/ui/icons/play.webp); }
+#playBtn[aria-pressed="true"] .ico::before { background-image: url(art/ui/icons/pause.webp); }
+#shufBtn .ico::before { background-image: url(art/ui/icons/shuffle.webp); }
+#shufBtn[aria-pressed="false"] .ico::before { background-image: url(art/ui/icons/arrow.webp); }
+label[for="every"] .ico::before { background-image: url(art/ui/icons/stopwatch.webp); }
+#soundBtn .ico::before { background-image: url(art/ui/icons/speaker-off.webp); }
+#soundBtn[aria-pressed="true"] .ico::before { background-image: url(art/ui/icons/speaker-on.webp); }
+#calmBtn .ico::before { background-image: url(art/ui/icons/turtle.webp); }
+@media (max-width: 480px) {
+  #stars .st::before { border-radius: 50%; background: url(art/ui/icons/star.webp) center / 64% no-repeat, radial-gradient(closest-side, #fff 70%, transparent 72%), conic-gradient(#ffb300 var(--p, 0%), #e6ddf5 0); }
+}
+/* badge and hint: the emoji sits in .bpi > .eg; with an icon, the glyph is clipped away (it keeps its
+   space and stays readable text) and the icon is painted over it */
+.bpi { position: relative; }
+.bpi::before { content: ""; position: absolute; inset: 0; background: center / contain no-repeat; }
+.bpi[data-e="✨"] > .eg { clip-path: inset(50%); } .bpi[data-e="✨"]::before { background-image: url(art/ui/icons/sparkle.webp); }
+.bpi[data-e="👇"] > .eg { clip-path: inset(50%); } .bpi[data-e="👇"]::before { background-image: url(art/ui/icons/point.webp); }
+.bpi[data-e="🚀"] > .eg { clip-path: inset(50%); } .bpi[data-e="🚀"]::before { background-image: url(art/ui/icons/rocket.webp); }
+.bpi[data-e="🏀"] > .eg { clip-path: inset(50%); } .bpi[data-e="🏀"]::before { background-image: url(art/ui/icons/ball.webp); }
+.bpi[data-e="🔍"] > .eg { clip-path: inset(50%); } .bpi[data-e="🔍"]::before { background-image: url(art/ui/icons/magnifier.webp); }
+.bpi[data-e="🌀"] > .eg { clip-path: inset(50%); } .bpi[data-e="🌀"]::before { background-image: url(art/ui/icons/spiral.webp); }
+.bpi[data-e="🪄"] > .eg { clip-path: inset(50%); } .bpi[data-e="🪄"]::before { background-image: url(art/ui/icons/wand.webp); }
+.bpi[data-e="🎈"] > .eg { clip-path: inset(50%); } .bpi[data-e="🎈"]::before { background-image: url(art/ui/icons/balloon.webp); }
+.bpi[data-e="🌱"] > .eg { clip-path: inset(50%); } .bpi[data-e="🌱"]::before { background-image: url(art/ui/icons/sprout.webp); }
+.bpi[data-e="🪧"] > .eg { clip-path: inset(50%); } .bpi[data-e="🪧"]::before { background-image: url(art/ui/icons/sign.webp); }
+.bpi[data-e="⌨️"] > .eg { clip-path: inset(50%); } .bpi[data-e="⌨️"]::before { background-image: url(art/ui/icons/keyboard.webp); }
+.bpi[data-e="🌧️"] > .eg { clip-path: inset(50%); } .bpi[data-e="🌧️"]::before { background-image: url(art/ui/icons/rain.webp); }
+.bpi[data-e="🦘"] > .eg { clip-path: inset(50%); } .bpi[data-e="🦘"]::before { background-image: url(art/ui/icons/kangaroo.webp); }
+.bpi[data-e="🌪️"] > .eg { clip-path: inset(50%); } .bpi[data-e="🌪️"]::before { background-image: url(art/ui/icons/tornado.webp); }
+.bpi[data-e="🐍"] > .eg { clip-path: inset(50%); } .bpi[data-e="🐍"]::before { background-image: url(art/ui/icons/snake.webp); }
+.bpi[data-e="🧲"] > .eg { clip-path: inset(50%); } .bpi[data-e="🧲"]::before { background-image: url(art/ui/icons/magnet.webp); }
+.bpi[data-e="🧱"] > .eg { clip-path: inset(50%); } .bpi[data-e="🧱"]::before { background-image: url(art/ui/icons/brick.webp); }
+/* the logo: the mascot as a mark, then the name in sun yellow with the house ink outline and drop */
+.tb-head .logo { display: inline-flex; align-items: center; gap: 4px; }
+.tb-head .logo::before { content: ""; flex: none; width: 54px; height: 54px; margin: -12px -2px -12px -6px; background: url(art/ui/mascot.webp) center / contain no-repeat; }
+.tb-head .logo .look-rainbow .g { filter: drop-shadow(0 3px 0 var(--ink)); }
+.tb-head .logo .look-rainbow .t { background: none; color: #ffc83d; -webkit-text-fill-color: #ffc83d; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; letter-spacing: .01em; }
+/* nothing in front of the word: confetti and the ring now pass behind the letters (same timing) */
+#host { z-index: 3; } #confetti { z-index: 2; } #ring { z-index: 1; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -1013,7 +1142,7 @@ html.short .em-mode .em-ml { display: none; }
       <canvas id="confetti" aria-hidden="true"></canvas>
       <div id="ring" aria-hidden="true"></div>
       <div id="flash" aria-hidden="true"></div>
-      <button id="badge" type="button" aria-label="Current trick, tap for a surprise">✨ Flying Words</button>
+      <button id="badge" type="button" aria-label="Current trick, tap for a surprise"><span class="bpi" data-e="✨"><span class="eg">✨</span></span> Flying Words</button>
       <button id="stars" type="button" aria-label="Tricks found"><span class="st" aria-hidden="true">⭐</span><span class="num" aria-hidden="true">0/70</span><span class="bar" aria-hidden="true"><i></i></span></button>
       <div id="toast" aria-hidden="true"></div>
       <button id="keepBtn" type="button" aria-label="Keep it! Save a picture or a video" title="Keep it!"><span aria-hidden="true">📸</span></button>
@@ -1043,7 +1172,7 @@ html.short .em-mode .em-ml { display: none; }
       <button id="fsPlay" type="button" aria-pressed="false" aria-label="Auto Play" title="Auto Play" hidden><span aria-hidden="true">▶️</span></button>
       <div id="announce" class="sr-only" aria-live="polite"></div>
     </div>
-    <div id="hint" hidden>👇 Type a word and press <b>GO!</b></div>
+    <div id="hint" hidden><span class="bpi" data-e="👇"><span class="eg">👇</span></span> Type a word and press <b>GO!</b></div>
     <form id="f" autocomplete="off">
       <input id="txt" type="text" maxlength="200" placeholder="Type a word…" dir="auto" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your word">
       <button id="dice" type="button" aria-label="Surprise me: a random style and move"><span aria-hidden="true">🎲</span></button>
@@ -2431,9 +2560,12 @@ function pickCombo(text, opts) {
 }
 
 /* ---------- build the DOM for one run ---------- */
+/* Toy Box: a scene with a palette gives the word one of its hues; the same random number picks it */
+const SCENE_HUES = { sea: [56, 80, 90] };
+const sceneHue = (h) => { const p = SCENE_HUES[state.scene]; return p ? p[Math.floor(h / 360 * p.length)] : h; };
 function build(text, combo) {
   const units = split(text), reduced = isReduced(), rng = mulberry32(combo.seed);
-  const h = Math.floor(rng() * 360);
+  const h = sceneHue(Math.floor(rng() * 360));
   const move = MOVES[combo.move] || MOVES.bounce;
   const look = LOOKS[combo.look] || LOOKS[rng.pick(LOOK_ORDER)];
   state.paletteIdx = (state.paletteIdx + 1) % PALETTES.length;
@@ -2537,7 +2669,10 @@ function teardown(keepConfetti) {
   stage.classList.remove('dark');
 }
 function badgePart(kind, emoji, name, fresh) {
-  const s = document.createElement('span'); s.className = fresh ? 'bp fresh' : 'bp'; s.dataset.k = kind; s.textContent = emoji + '\u00a0' + name; return s;
+  const s = document.createElement('span'); s.className = fresh ? 'bp fresh' : 'bp'; s.dataset.k = kind;
+  /* Toy Box: the emoji in its own wrapper, so an icon can stand in for it; the text is the same */
+  const i = document.createElement('span'), g = document.createElement('span'); i.className = 'bpi'; i.dataset.e = emoji; g.className = 'eg'; g.textContent = emoji; i.append(g);
+  s.append(i, '\u00a0' + name); return s;
 }
 /* "style · move" on one line; when the halves need two lines the dot would dangle, so it goes */
 function stackBadge() {
@@ -6153,26 +6288,57 @@ defScene({ id: 'space', name: 'Outer Space', emoji: '🚀',
     put(c, ROCKET, u * .1, 0, 0);
     c.restore();
   } });
+/* Toy Box: the approved toy-look pictures for Under the Sea. Each one keeps its code
+   model's box and anchor, so every put() and every bit of motion below is the same as before; until a
+   picture has arrived, the old drawing stands in. Pictures load the first time they are drawn; one whose
+   load was cut short is asked for again a second later. */
+const toyPic = (() => { const pics = {}; return (src) => pics[src] || (pics[src] = Object.assign(new Image(), { onload: () => { try { refreshScene(); } catch (e) { /* ignore */ } }, onerror: () => setTimeout(() => { delete pics[src]; }, 1000), src: 'art/' + src })); })();
+const toyReady = (im) => im.complete && im.naturalWidth > 0;
+function toyModel(M, src) {
+  return { get key() { return M.key + (toyReady(toyPic(src)) ? '~toy' : ''); }, ar: M.ar, ax: M.ax, ay: M.ay,
+    draw(g) { const im = toyPic(src); if (!toyReady(im)) return M.draw(g); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 1, M.ar); } };
+}
+const TOY = {
+  FISH: variants((v) => toyModel(FISH(v), '2d/sea/fish-' + v + '.webp')),
+  TAIL: variants((v) => toyModel(FISH_TAIL(v), '2d/sea/fish-' + v + '-tail.webp')),
+  CORAL: variants((v) => toyModel(CORAL(v), '2d/sea/coral-' + v + '.webp')),
+  STARFISH: variants((v) => toyModel(STARFISH(v), '2d/sea/starfish-' + v + '.webp')),
+  SHELL: toyModel(SHELL, '2d/sea/shell.webp'), CRAB: toyModel(CRAB, '2d/sea/crab.webp'),
+  JELLY: toyModel(JELLY, '2d/sea/jelly.webp'), BUBBLE: toyModel(BUBBLE, '2d/sea/bubble.webp'),
+};
+function toyFish(c, x, y, s, v, t, p, dir) {
+  c.save(); c.translate(x, y); c.scale(dir, 1); c.rotate(Math.sin(t * 2 + p) * .06);
+  put(c, TOY.TAIL(v), s * .32, -s * .4, -s * .01, { rot: Math.sin(t * 7 + p) * .35 });
+  put(c, TOY.FISH(v), s, 0, 0);
+  c.restore();
+}
+/* a picture drawn to cover the stage, its bottom edge on the stage's bottom edge */
+function coverBottom(c, im, w, h) { const k = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k; c.drawImage(im, (w - dw) / 2, h - dh, dw, dh); }
 defScene({ id: 'sea', name: 'Under the Sea', emoji: '🐠',
   init: (r) => ({
     bubbles: Array.from({ length: 30 }, () => ({ x: r(), y: r(), s: .006 + r() * .016, v: .05 + r() * .09, p: r() * TAU })),
-    weeds: Array.from({ length: 9 }, (_, k) => ({ x: (k + .3 + r() * .4) / 9, len: .16 + r() * .16, p: r() * TAU, col: r.pick([['#5fe08f', '#1f9e5a'], ['#8be06a', '#3f9e2a'], ['#3fd1a8', '#13806a']]) })),
+    weeds: Array.from({ length: 9 }, (_, k) => ({ x: (k + .3 + r() * .4) / 9, len: .16 + r() * .16, p: r() * TAU, col: r.pick([['#8fd9a4', '#3f9a6a'], ['#aed98a', '#5f9a45'], ['#7fd3bd', '#2f8a78']]) })),
     fish: [{ v: 'clown', y: .3, sp: .07, d: 1, x: .1, s: .15 }, { v: 'tang', y: .58, sp: .05, d: -1, x: .6, s: .16 }, { v: 'yellow', y: .45, sp: .04, d: 1, x: .55, s: .12 }, { v: 'pink', y: .18, sp: .03, d: -1, x: .3, s: .1 }] }),
   draw(c, w, h, t, D, u) {
-    still(c, 'sea:back', w, h, (c) => vfill(c, w, h, [[0, '#5fe6f4'], [.45, '#22a0da'], [1, '#124a8c']]));
+    const back = toyPic('2d/sea/backplate.webp');
+    still(c, 'sea:back' + (toyReady(back) ? '~toy' : ''), w, h, (c) => (toyReady(back) ? coverBottom(c, back, w, h) : vfill(c, w, h, [[0, '#5fe6f4'], [.45, '#22a0da'], [1, '#124a8c']])));
     /* five sun rays in one fill, fading out before the sand */
-    const rgr = c.createLinearGradient(0, 0, 0, h * .8); rgr.addColorStop(0, 'rgba(255, 255, 255, .22)'); rgr.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    const rgr = c.createLinearGradient(0, 0, 0, h * .8); rgr.addColorStop(0, 'rgba(255, 255, 255, .13)'); rgr.addColorStop(1, 'rgba(255, 255, 255, 0)');
     c.fillStyle = rgr; c.beginPath();
     for (let k = 0; k < 5; k++) { const x = w * (.08 + k * .22) + Math.sin(t * .3 + k) * w * .03; c.moveTo(x - w * .03, 0); c.lineTo(x + w * .05, 0); c.lineTo(x + w * .15, h * .8); c.lineTo(x - w * .01, h * .8); c.closePath(); }
     c.fill();
     const sand = hillEdge(w, h, .9, .025, 3, .5);
-    still(c, 'sea:floor', w, h, (c) => {
-      hill(c, w, h, .9, .025, 3, .5, '#ffe7b3', '#f0c784', 'rgba(255, 255, 255, .5)');
-      c.fillStyle = 'rgba(200, 150, 80, .25)'; for (let k = 0; k < 14; k++) { c.beginPath(); c.ellipse((k * .073 + .03) * w, h * (.94 + (k % 3) * .02), u * .02, u * .004, 0, 0, TAU); c.fill(); }
-      put(c, CORAL('pink'), u * .3, w * .1, edgeY(sand, w * .1) + u * .02); put(c, CORAL('orange'), u * .22, w * .2, edgeY(sand, w * .2) + u * .02);
-      put(c, CORAL('purple'), u * .26, w * .9, edgeY(sand, w * .9) + u * .02);
-      put(c, STARFISH('orange'), u * .09, w * .32, edgeY(sand, w * .32) + u * .03, { rot: .2 }); put(c, STARFISH('pink'), u * .07, w * .74, edgeY(sand, w * .74) + u * .035, { rot: -.3 });
-      put(c, SHELL, u * .06, w * .58, edgeY(sand, w * .58) + u * .03);
+    const grain = toyPic('2d/sea/sand-tile.webp'), floorReady = toyReady(grain) && ['coral-pink', 'coral-orange', 'coral-purple', 'starfish-orange', 'starfish-pink', 'shell'].every((n) => toyReady(toyPic('2d/sea/' + n + '.webp')));
+    still(c, 'sea:floor' + (floorReady ? '~toy' : ''), w, h, (c) => {
+      hill(c, w, h, .9, .025, 3, .5, '#f6e2b8', '#e2c48e', null);
+      if (toyReady(grain)) { const pat = c.createPattern(grain, 'repeat'), k = u * .4 / grain.naturalWidth; try { pat.setTransform(new DOMMatrix([k, 0, 0, k, 0, 0])); } catch (e) { /* ignore */ }
+        c.save(); c.beginPath(); c.moveTo(0, h); for (const p of sand) c.lineTo(p[0], p[1]); c.lineTo(w, h); c.closePath(); c.clip(); c.fillStyle = pat; c.fillRect(0, 0, w, h);
+        c.fillStyle = lg(c, 0, h * .87, 0, h, [[0, 'rgba(255, 255, 255, .18)'], [1, 'rgba(120, 80, 30, .16)']]); c.fillRect(0, 0, w, h); c.restore(); }
+      c.strokeStyle = 'rgba(27, 27, 58, .35)'; c.lineWidth = Math.max(1, u * .004); c.beginPath(); sand.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke();
+      put(c, TOY.CORAL('pink'), u * .3, w * .1, edgeY(sand, w * .1) + u * .02); put(c, TOY.CORAL('orange'), u * .22, w * .2, edgeY(sand, w * .2) + u * .02);
+      put(c, TOY.CORAL('purple'), u * .26, w * .9, edgeY(sand, w * .9) + u * .02);
+      put(c, TOY.STARFISH('orange'), u * .09, w * .32, edgeY(sand, w * .32) + u * .03, { rot: .2 }); put(c, TOY.STARFISH('pink'), u * .07, w * .74, edgeY(sand, w * .74) + u * .035, { rot: -.3 });
+      put(c, TOY.SHELL, u * .06, w * .58, edgeY(sand, w * .58) + u * .03);
     });
     c.lineCap = 'round';
     for (const s of D.weeds) {
@@ -6180,18 +6346,19 @@ defScene({ id: 'sea', name: 'Under the Sea', emoji: '🐠',
       c.fillStyle = lg(c, 0, base - L, 0, base, [[0, s.col[0]], [1, s.col[1]]]); c.beginPath();
       for (let k = 0; k <= n; k++) { const q = k / n, y = base - L * q, sw = Math.sin(t * 1.4 + s.p + q * 3) * u * .03 * q, wd = u * .014 * (1 - q * .7); c.lineTo(x + sw - wd, y); }
       for (let k = n; k >= 0; k--) { const q = k / n, y = base - L * q, sw = Math.sin(t * 1.4 + s.p + q * 3) * u * .03 * q, wd = u * .014 * (1 - q * .7); c.lineTo(x + sw + wd, y); }
-      c.fill();
+      c.closePath(); c.fill(); c.strokeStyle = 'rgba(27, 27, 58, .5)'; c.lineWidth = Math.max(1, u * .0035); c.lineJoin = 'round'; c.stroke();
     }
     const cx = w * (.5 + .16 * Math.sin(t * .35));
-    put(c, CRAB, u * .12, cx, edgeY(sand, cx) + u * .01 - Math.abs(Math.sin(t * 6)) * u * .006, { rot: Math.sin(t * 6) * .05 });
-    for (const f of D.fish) fish(c, loopX(f.x, f.sp * u * f.d, t, w, u * .12), f.y * h + Math.sin(t * 1.3 + f.x * 9) * u * .02, u * f.s, f.v, t, f.x * 7, f.d);
+    put(c, TOY.CRAB, u * .12, cx, edgeY(sand, cx) + u * .01 - Math.abs(Math.sin(t * 6)) * u * .006, { rot: Math.sin(t * 6) * .05 });
+    for (const f of D.fish) toyFish(c, loopX(f.x, f.sp * u * f.d, t, w, u * .12), f.y * h + Math.sin(t * 1.3 + f.x * 9) * u * .02, u * f.s, f.v, t, f.x * 7, f.d);
     const jy = loopY(.7, -u * .025, t, h, u * .25), jx = w * .76 + Math.sin(t * .6) * u * .03, pulse = 1 + .08 * Math.sin(t * 3);
-    c.strokeStyle = 'rgba(255, 170, 230, .7)'; c.lineWidth = Math.max(1, u * .006);
-    for (let k = 0; k < 5; k++) { const x0 = jx + (k - 2) * u * .022; c.beginPath(); c.moveTo(x0, jy + u * .03); for (let q = 1; q <= 6; q++) c.lineTo(x0 + Math.sin(t * 3 + q + k) * u * .01, jy + u * .03 + q * u * .022); c.stroke(); }
-    put(c, JELLY, u * .12, jx, jy, { sx: pulse, sy: 1 / pulse });
+    c.lineJoin = 'round';
+    for (const [col, lw] of [['rgba(27, 27, 58, .55)', u * .012], ['#f6b8dc', u * .0075]]) { c.strokeStyle = col; c.lineWidth = Math.max(1, lw);
+    for (let k = 0; k < 5; k++) { const x0 = jx + (k - 2) * u * .022; c.beginPath(); c.moveTo(x0, jy + u * .03); for (let q = 1; q <= 6; q++) c.lineTo(x0 + Math.sin(t * 3 + q + k) * u * .01, jy + u * .03 + q * u * .022); c.stroke(); } }
+    put(c, TOY.JELLY, u * .12, jx, jy, { sx: pulse, sy: 1 / pulse });
     for (const b of D.bubbles) {
       const x = b.x * w + Math.sin(t * 1.6 + b.p) * u * .012, y = loopY(b.y, -b.v * u, t, h, 20), r = b.s * u;
-      put(c, BUBBLE, r * 2, x, y);
+      put(c, TOY.BUBBLE, r * 2, x, y);
     }
   } });
 defScene({ id: 'rainbow', name: 'Rainbow', emoji: '🌈',

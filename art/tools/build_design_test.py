@@ -1,7 +1,9 @@
 """Design test (Toy Box, Under the Sea screen): writes design-test-sea.html, a copy of index.html with
-visual-only changes. index.html itself is never touched.
+visual-only changes.
 
-python art/tools/build_design_test.py
+python art/tools/build_design_test.py            the test page (needs the original index.html)
+python art/tools/build_design_test.py --apply    the same edits into index.html itself, with the sea's
+                                                 approved light word hues (done once, 2026-12-14)
 
 Every change is an exact, single-match replacement, so the script fails loudly if index.html moves on.
 What changes: how the sea scene is painted (toy sprites, calmer backplate and sand, softer rays,
@@ -15,7 +17,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC, DST = os.path.join(ROOT, 'index.html'), os.path.join(ROOT, 'design-test-sea.html')
 
-ICON = 'art/test/icons/'
+ICON = 'art/ui/icons/'
 ICONS = [  # (selector, icon)
     ('.tab[data-tab="styles"] .ti', 'palette'), ('.tab[data-tab="moves"] .ti', 'clapper'),
     ('.tab[data-tab="scenes"] .ti', 'landscape'), ('.tab[data-tab="emoji"] .ti', 'smiley'),
@@ -76,7 +78,7 @@ CSS_REST = (
        '/* the logo: the mascot as a mark, then the name in sun yellow with the house ink outline and drop */\n'
        '.tb-head .logo { display: inline-flex; align-items: center; gap: 4px; }\n'
        '.tb-head .logo::before { content: ""; flex: none; width: 54px; height: 54px; margin: -12px -2px -12px -6px; '
-       'background: url(art/test/mascot.webp) center / contain no-repeat; }\n'
+       'background: url(art/ui/mascot.webp) center / contain no-repeat; }\n'
        '.tb-head .logo .look-rainbow .g { filter: drop-shadow(0 3px 0 var(--ink)); }\n'
        '.tb-head .logo .look-rainbow .t { background: none; color: #ffc83d; -webkit-text-fill-color: #ffc83d; '
        '-webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; letter-spacing: .01em; }\n'
@@ -133,11 +135,11 @@ EDITS = [
     ("col: r.pick([['#5fe08f', '#1f9e5a'], ['#8be06a', '#3f9e2a'], ['#3fd1a8', '#13806a']]) })),",
      "col: r.pick([['#8fd9a4', '#3f9a6a'], ['#aed98a', '#5f9a45'], ['#7fd3bd', '#2f8a78']]) })),"),
     ("    still(c, 'sea:back', w, h, (c) => vfill(c, w, h, [[0, '#5fe6f4'], [.45, '#22a0da'], [1, '#124a8c']]));",
-     "    const back = toyPic('test/sea-backplate.webp');\n"
+     "    const back = toyPic('2d/sea/backplate.webp');\n"
      "    still(c, 'sea:back' + (toyReady(back) ? '~toy' : ''), w, h, (c) => (toyReady(back) ? coverBottom(c, back, w, h) : vfill(c, w, h, [[0, '#5fe6f4'], [.45, '#22a0da'], [1, '#124a8c']])));"),
     ("rgr.addColorStop(0, 'rgba(255, 255, 255, .22)');", "rgr.addColorStop(0, 'rgba(255, 255, 255, .13)');"),
     ("    still(c, 'sea:floor', w, h, (c) => {\n      hill(c, w, h, .9, .025, 3, .5, '#ffe7b3', '#f0c784', 'rgba(255, 255, 255, .5)');\n      c.fillStyle = 'rgba(200, 150, 80, .25)'; for (let k = 0; k < 14; k++) { c.beginPath(); c.ellipse((k * .073 + .03) * w, h * (.94 + (k % 3) * .02), u * .02, u * .004, 0, 0, TAU); c.fill(); }\n      put(c, CORAL('pink'), u * .3, w * .1, edgeY(sand, w * .1) + u * .02); put(c, CORAL('orange'), u * .22, w * .2, edgeY(sand, w * .2) + u * .02);\n      put(c, CORAL('purple'), u * .26, w * .9, edgeY(sand, w * .9) + u * .02);\n      put(c, STARFISH('orange'), u * .09, w * .32, edgeY(sand, w * .32) + u * .03, { rot: .2 }); put(c, STARFISH('pink'), u * .07, w * .74, edgeY(sand, w * .74) + u * .035, { rot: -.3 });\n      put(c, SHELL, u * .06, w * .58, edgeY(sand, w * .58) + u * .03);\n    });",
-     "    const grain = toyPic('test/sand-tile.webp'), floorReady = toyReady(grain) && ['coral-pink', 'coral-orange', 'coral-purple', 'starfish-orange', 'starfish-pink', 'shell'].every((n) => toyReady(toyPic('2d/sea/' + n + '.webp')));\n"
+     "    const grain = toyPic('2d/sea/sand-tile.webp'), floorReady = toyReady(grain) && ['coral-pink', 'coral-orange', 'coral-purple', 'starfish-orange', 'starfish-pink', 'shell'].every((n) => toyReady(toyPic('2d/sea/' + n + '.webp')));\n"
      "    still(c, 'sea:floor' + (floorReady ? '~toy' : ''), w, h, (c) => {\n"
      "      hill(c, w, h, .9, .025, 3, .5, '#f6e2b8', '#e2c48e', null);\n"
      "      if (toyReady(grain)) { const pat = c.createPattern(grain, 'repeat'), k = u * .4 / grain.naturalWidth; try { pat.setTransform(new DOMMatrix([k, 0, 0, k, 0, 0])); } catch (e) { /* ignore */ }\n"
@@ -174,8 +176,16 @@ def main():
         if n != 1:
             sys.exit(f'expected one match, found {n}: {old[:90]!r}')
         s = s.replace(old, new)
-    open(DST, 'w', encoding='utf-8', newline='').write(s)
-    print('wrote', DST, len(s.encode('utf-8')), 'bytes')
+    dst = DST
+    if '--apply' in sys.argv:  # the approved look into the game itself (once: afterwards index.html no longer matches)
+        old = 'const SCENE_HUES = { sea: [8, 26, 46, 334] };'
+        if s.count(old) != 1:
+            sys.exit('sea palette not found')
+        s = s.replace(old, 'const SCENE_HUES = { sea: [56, 80, 90] };')  # lemon, lime, green: DESIGN.md condition 1 (a)
+        s = s.replace('DESIGN TEST (Toy Box)', 'Toy Box').replace('DESIGN TEST', 'Toy Box')
+        dst = SRC
+    open(dst, 'w', encoding='utf-8', newline='').write(s)
+    print('wrote', dst, len(s.encode('utf-8')), 'bytes')
 
 
 main()

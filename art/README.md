@@ -1,9 +1,10 @@
 # Flying Words art
 
-New art for the characters of Flying Words, made in Blender. The page
-(`index.html`) is not changed here: this folder holds the files, the scripts
-that make them, and `manifest.json`, which describes every file exactly so the
-page can use it.
+New art for the characters of Flying Words, made in Blender. This folder holds
+the files, the scripts that make them, and `manifest.json`, which describes
+every file exactly so the page can use it. The page (`index.html`) uses the art
+step by step (see `DESIGN.md`): so far the UI icons and mascot in `ui/` and the
+Under the Sea scene.
 
 - Blender: **5.2.3 LTS**, Cycles (OptiX) for the 2D sprites, tiles and posters.
 - Everything is made by scripts in `tools/`. Nothing is drawn by hand, so any
@@ -75,6 +76,7 @@ one by one:
 | `tools/export_3d.py -- <world>` | builds `blender/3d-<world>.blend`, exports `3d/<world>/*.glb`, renders the poster and preview |
 | `tools/render_looks.py -- <look>` | renders `looks/<look>-tile.webp` or `-ramp.webp` and its 3×3 proof sheet |
 | `tools/check.py` | validates `manifest.json` against the files, `index.html` and the budgets, prints the budget table; exits 1 on a problem |
+| `tools/design_check.py` | `DESIGN.md` conditions 1 and 3: each scene's word hues against its backplate, and the download budget of the art `index.html` uses; exits 1 on a failure |
 | `tools/viewer.html` | loads any GLB with three@0.128.0 and plays its clips (`?f=3d/robot/robot.glb`) |
 
 (`blender -b --factory-startup -P <script> -- <args>`. `check.py` needs no

@@ -1,8 +1,8 @@
 """Design test (Under the Sea screen only): the calmer toy-look backplate and a sand tile.
 
 blender -b --factory-startup -P art/tools/test_sea_bg.py
-Writes art/test/sea-backplate.webp (1600x1000, drawn 'cover', bottom-aligned, under the
-code's animated rays, sand, seaweed and creatures) and art/test/sand-tile.webp (256 px,
+Writes art/2d/sea/backplate.webp (1600x1000, drawn 'cover', bottom-aligned, under the
+code's animated rays, sand, seaweed and creatures) and art/2d/sea/sand-tile.webp (256 px,
 seamless, used as the sand fill). Not wired into index.html."""
 import os
 import sys
@@ -17,7 +17,7 @@ from scenes2d.kit import blobs, tube, curve
 
 W, H = 1600, 1000
 AR = H / W
-OUT = os.path.join(fw.ART, 'test')
+OUT = os.path.join(fw.ART, '2d', 'sea')
 TMP = os.path.join(fw.ART, 'blender', '_tmp_bg.png')
 
 # calmer water: about half the saturation of the code's #5fe6f4 / #22a0da / #124a8c
@@ -90,7 +90,7 @@ def main():
     bg = fw.over(hazed(far_img, .55), bg)
     bg = fw.over(hazed(mid_img, .3), bg)
     bg[..., 3] = 1
-    fw.save_image(bg, os.path.join(OUT, 'sea-backplate.webp'), quality=80)
+    fw.save_image(bg, os.path.join(OUT, 'backplate.webp'), quality=80)
 
     # seamless sand tile: soft mottling from whole-period waves, plus a few speckles
     n = 256
