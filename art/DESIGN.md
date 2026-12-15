@@ -1,0 +1,230 @@
+# Flying Words design system: Toy Box (locked)
+
+This is the design reference for the whole game. It was approved on 2026-12-14, from the Under the Sea design test (`../design-test-sea.html`, commit `dfa840d`, review package `flying-words-design-test-review.zip`).
+
+- **Ground truth:** the test screen as shown in `previews/design-test/`, plus the approved style frame `previews/style-frame.png`. Every later screen, sprite, icon and background must match them.
+- **Changing a value:** only with the owner's approval, recorded here.
+- **How sprites are made:** `README.md` (this folder) explains the Blender pipeline. This note says what the result must look like.
+
+**Ground rule for all redesign work: design only.** Do not change:
+- elements, text or interactions;
+- timing, sounds or speech;
+- saving or export, or settings;
+- accessibility names.
+
+Every batch step lists the files it changed and confirms that no functional code path was altered, measured the way the design test was (`previews/design-test/`, and the review package's `04_no_functional_change.md`).
+
+---
+
+## 1. Palette
+
+### UI tokens (unchanged, from `index.html` `:root`)
+
+| Token | Hex | Role |
+|---|---|---|
+| `--ink` | `#1b1b3a` | Every outline (UI and art), offset shadows, text, the selected tab |
+| `--paper` | `#fff7ec` | Page background, with faint pink and blue dots |
+| `--sun` | `#ffd23f` | GO!, the badge, done stars, "on" state of Auto Play |
+| `--accent` | `#ff7ac6` | Accent pink |
+| (no token) | `#ffffff` | Buttons, tiles, tabs, pills |
+| (no token) | `#ff4fa3` | NEW tags, count bubbles |
+| (no token) | `#b6f36b` | "On" state (Shuffle, Sound, Calm) |
+| (no token) | `#6f6d90` | Secondary text |
+
+### Art palette (icons, mascot, props)
+
+The same family as the UI tokens, so art and UI read as one set:
+
+- Sun `#ffd23f`
+- Pink `#ff7ac6`
+- Purple `#8b5cf6`
+- Sky `#2fb8ff`
+- Leaf `#3ddc4c`
+- Red `#ff5a6e`
+- Orange `#ff8a3c`
+- White `#fbfaff`
+- Lilac `#d9d3f2`
+- Grey `#b9b6d6`
+- Ink `#1b1b3a`
+
+Characters keep the main colours of today's code drawings, as in the approved art set.
+
+### Scene backdrops
+
+Each scene's backdrop is a calmer, less saturated version of its old code gradient:
+- **Saturation:** about half of the old one. The backdrop's HSL saturation must stay at or under half of the word's (95%). Under the Sea measured 45%.
+- **Under the Sea, as approved:** water `#a9dde2` → `#66a9c4` (at 45%) → `#356f92`, with a pale surface glow at 35% strength.
+
+### Word colour rule
+
+- **Where the hue comes from:** the word's hue comes from its scene's palette, not from any random hue. The same random number that used to pick the hue now picks one entry of the scene's list (`sceneHue()` in the test page), so nothing else in a run shifts.
+- **Lightness:** the looks keep their own lightness, `hsl(h 95% 55–58%)`.
+- **Scenes without a palette** (Mix, photos) keep the random hue.
+- **Fixed-colour looks:** looks with their own fixed colours (Rainbow, Chrome, Neon and so on) keep them.
+
+### LOCKED CONDITION 1: word-hue value contrast, every scene
+
+**Every hue in a scene's word palette must pass a value-separation check against that scene's backdrop.** This applies to all scenes, 2D and 3D, before the scene ships.
+
+**The check:**
+1. **Word value:** the CIE L\* of the word's base colour `hsl(h, 95%, 56%)`.
+2. **Backdrop value:** the median L\* of the scene backdrop in the **word zone**. The zone is the middle 70% of the stage's width, from 20% to 70% of its height. It is measured at 1280×800 (stage 833×704) and on a phone (stage 686×1076). The backdrop means the backplate as drawn (cover, bottom-aligned) plus any light rays, without creatures. A 3D world is measured on its poster or a render of its empty set.
+3. **Pass:** |word L\* − backdrop L\*| ≥ **20** at both sizes. A hue must also not be the backdrop's own hue family (for example no blue word on blue water), so the word separates by hue as well as by value.
+4. **Result:** each scene's palette and its measured numbers are written into the table below. A failing hue is removed from the palette, or the backdrop's word-zone value is moved. The backdrop stays calm (section 4).
+
+**Measured on the approved Under the Sea test.** The word zone's median L\* is 68.6 at both sizes; the 10th to 90th percentile spans 59 to 79.
+
+| Hue | Name | Word L\* | Gap | Result |
+|---|---|---|---|---|
+| 8 | coral | 56.2 | −12.4 | **fails** |
+| 26 | tangerine | 66.5 | −2.1 | **fails** |
+| 46 | sun | 82.6 | +14.0 | **fails** |
+| 334 | pink | 55.1 | −13.5 | **fails** |
+
+- **Lightening coral and pink can't fix this backdrop.** Even at 85% lightness they reach only L\* 82.4 and 81.0, a gap of about 13.
+- **What does pass:** hues 54–92 (lemon to lime, L\* 89–95) are light enough. Hues 222–278 (blue to violet) are dark enough, but they share the water's hue family.
+- **So Under the Sea needs either:**
+  - **(a) A restricted palette:** light hues only, for example lemon 56 (+23.0), lime 80 (+22.0) and green 90 (+20.3).
+  - **(b) A deeper water band behind the word:** a word-zone median of about L\* 46 lets sun (+37) and tangerine (+21) pass. It changes the approved backdrop.
+- **The owner picks (a) or (b)** before Under the Sea is finished in batch. Until then, the test palette `[8, 26, 46, 334]` is marked failing.
+
+| Scene | Word palette (hues) | Backdrop word-zone L\* | Gaps | Status |
+|---|---|---|---|---|
+| Under the Sea | test: 8, 26, 46, 334 | 68.6 | −12.4, −2.1, +14.0, −13.5 | fails; awaiting (a) or (b) |
+| (other scenes) | set in batch | measured in batch | | |
+
+---
+
+## 2. Character template (2D sprites and 3D models)
+
+These are the approved style frame's rules, as built by `tools/fw.py` and `tools/render_2d.py`:
+
+- **Form:** each part of the old code drawing keeps its outline and is puffed up like a balloon. Forms are rounded, chunky and slightly squashed, like glossy vinyl toys. Silhouette, proportions, box (`ar`) and anchor stay exactly as in the code model, so a sprite replaces a drawing where it stands.
+- **Material:** Principled BSDF only. Satin vinyl, roughness 0.35–0.5, a light clear coat. No fur, scales, noise or textures on characters.
+- **Gloss:** a soft white highlight on the upper left of each main form, from the key light. Painted gloss decals on icons sit at 40–55% white, upper left.
+- **Light (identical in every render):** a soft key from the top, slightly left; a warm fill from the right; two gentle rims from behind; a pale ambient world for soft occlusion. Nearly frontal, because the page mirrors sprites.
+- **Outline (2D only):**
+  - outside: ink `#1b1b3a` at **2.25% of the sprite's long side**, even all round;
+  - inside, where parts overlap: **0.9%** lines;
+  - a part sprite (tail, wing) gets the same outline width in screen pixels as its body.
+- **3D:** the same materials, no outlines. Plain material colours exported as their hex values, so a GLB shows the same colour as the page's code colours. Emission only for lights, screens and eyes.
+- **Faces:**
+  - eyes are real spheres (ink iris, white catch-light);
+  - cheeks are soft pink blush ellipses;
+  - mouths are small and simple.
+  - No look-alikes of known characters.
+- **Joints:** a swinging part grows out of a rounded stalk on the body. Its root hides under the body, and the outline stays open over the root, so the two read as one piece at every angle.
+- **Files:**
+  - 2D sprites: WebP, 512 px master on the long side, quality 85, straight alpha, no ground shadow, Standard view transform;
+  - 3D: GLB.
+
+## 3. Icons (replacing every device emoji in the UI)
+
+- **Same pipeline and look as the characters.** Inflated toy shapes, the same light and material, the ink outline at 2.25% of the long side, and a gloss decal upper left. Colours come from the art palette (section 1).
+- **Size:** 128×128 px WebP, with the shape centred and a small margin, so an icon fills its box about as much as an emoji glyph.
+- **One idea per icon:** a bold silhouette that reads at 16 px and in greyscale. Use 1–3 colours plus ink, no text and no fine detail.
+- **How icons go on the page (design only):**
+  - **The emoji stays in the page:** the same element, the same text, the same box size.
+  - **Where an emoji has its own element** (tiles, tabs, buttons, stars): that element is made invisible (`visibility: hidden`) and the icon is painted over exactly its box (`::before`, `inset: 0`, `contain`).
+  - **Where the emoji sits inside text** (badge, hint): it is wrapped in `span.bpi[data-e]` > `span.eg`. The glyph is clipped away (`clip-path: inset(50%)`), so it keeps its space and stays readable by screen readers.
+  - **States:** an alternate icon follows the state the control already reports (`aria-pressed`), never new logic.
+- **The test set:**
+  - 33 icons in `test/icons/` (see `previews/design-test/` and the review package's contact sheet);
+  - the dice for Mix and surprise;
+  - 14 move tiles;
+  - 5 tabs;
+  - the camera and star;
+  - play/pause, shuffle/in-order, stopwatch, speaker off/on and turtle;
+  - sparkle and pointing hand;
+  - brick for Chunky 3D.
+
+### LOCKED CONDITION 2: complete the own-icon set
+
+**No device emoji anywhere in the UI by the end of batch work.** That covers:
+- the remaining 29 move tiles;
+- the style marks (25 more, besides Chunky 3D), used on the style tiles and in the badge;
+- the Party badge 🎆;
+- the scene emoji wherever the UI shows them (for example the keep panel);
+- any other UI emoji found in the batch audit.
+
+**Exempt:** the Emoji tab's picker, because that is content the child types, as are emoji inside the child's own word.
+
+## 4. Backgrounds: calmness and layering
+
+- **The word leads.** The backdrop must be calmer and less saturated than the word: at most half its saturation, and value-separated from it (condition 1).
+- **Layers, back to front:**
+  1. **Backplate.** One rendered WebP per scene, 1600×1000, quality 80, drawn to cover the stage, bottom-aligned. It holds the sky or water gradient and the distant set pieces.
+     - Distant pieces are toy-shaped, with no ink outline, and hazed toward the backdrop colour (far 55%, mid 30%).
+     - They stay in the **bottom 30% of the stage**. The word zone holds only the gradient and soft light.
+  2. **Light.** Rays and glows stay soft. Under the Sea's rays fade from white at 13% to nothing.
+  3. **Ground.** The code's ground shape, filled with a seamless 256 px texture tile at `u × 0.4` (u is the smaller side of the stage). It gets a soft light on top (white 18%), a soft shade below (brown 16%) and a thin ink edge (`rgba(27,27,58,.35)`, `u × 0.004`).
+  4. **Props and creatures.** Toy sprites with the full ink outline, at the code's sizes and anchors. Code-drawn soft shapes that remain (seaweed, tentacles) get a thin ink outline (alpha 0.5–0.55) and calmer colours.
+- **Static parts** (backplate, ground, props) are painted once per size into a still layer. An unchanged layer is never redrawn.
+
+## 5. Logo and mascot
+
+- **The mascot is an original round bird.** It has a sun-yellow ball body, purple scalloped wings spread sideways, a purple teardrop tuft, an orange beak and feet, sphere eyes and pink blush. The master is `test/mascot.webp`, 512 px.
+- **It is only the logo mark.** It appears beside the name in the title area, which exists at widths of 900 px and up. It never appears on the stage, never in front of the word, never as a new element or control, and never with an interaction. On phones there is no title area, so there is no mark.
+- **Logo lock-up:**
+  - **Mark:** 54 px box (about 46 px visible). It keeps the title row's height: margins −12 / −2 / −12 / −6 px.
+  - **Gap:** 4 px between mark and name.
+  - **Name:** "Flying Words" in Fredoka 700 at 30 px, fill `#ffc83d`, 7 px ink stroke painted under the fill, and a solid ink drop of 0 3 px.
+- **Smallest size:** 40 px for the mark. It must read at 40 px and in greyscale (checked in `previews/design-test/05_logo_mark_check.png`).
+
+## 6. UI styling (kept as is; icons and logo are the only changes)
+
+- **Font:** Fredoka 700, weights 800 and 900 for labels and counters.
+  - word: scaled to fit;
+  - input and GO!: 26 px (22 px on a phone);
+  - hint: 17 px;
+  - pills: 16 px;
+  - tabs: 15 px;
+  - tile labels: 12.5 px.
+- **Borders:** solid ink, 3 px (tabs, tiles, pills, badge, stars), 4 px (input, dice, GO!), 2 px (tags).
+- **Shadows, the signature:** solid, unblurred ink offsets.
+  - `0 3px 0`: tabs and pills;
+  - `0 4px 0`: tiles;
+  - `0 6px 0`: GO! and dice;
+  - `4px 4px 0`: badge and stars.
+  - A pressed control moves down 3–5 px, and its shadow shrinks to match.
+- **Shapes:** pills 999 px, tiles 18 px, tabs 14 px, round buttons 50%. The badge tilts −5°.
+- **States:** "on" is sun or `#b6f36b`, selected is an ink fill with white text, NEW tags are `#ff4fa3`, and focus is a visible 4 px outline.
+
+These values are the system as it ships. Batch work does not restyle the UI beyond icons and the logo.
+
+## 7. Composition
+
+- **The word is the hero:** centred on the stage and sized by the page's own fitting. **Nothing is drawn in front of the word.**
+  - The scene canvas sits below the word.
+  - Confetti and the ring effect pass behind the word (stacking order only; when they fire is unchanged).
+  - Badge, stars and buttons keep their corners.
+- **Stage furniture:**
+  - badge: top left;
+  - stars: top right;
+  - hint: bottom left;
+  - camera: bottom right.
+  - Art must not put important detail under them.
+- **Scene bands:**
+  - The ground and its props sit in the bottom band (the ground line at 90% of the height, props up to about 30% of the smaller side tall).
+  - Swimmers and fliers cross the middle and may pass behind the word.
+  - The word zone (section 1) stays visually quiet.
+- **Sizes** are relative to `u`, the smaller side of the stage, exactly as in the code models. Under the Sea: fish 0.10–0.16 u, crab and jelly 0.12 u, corals 0.22–0.30 u.
+- **Motion:** all timing, easing and motion formulas are unchanged (design only). Art swaps the drawing, never the movement.
+
+## 8. Loading and download budget
+
+### LOCKED CONDITION 3: per-scene lazy loading and a tracked budget
+
+- **Art loads per scene,** the first time that scene is shown, as the test does: a picture is requested the first time it is drawn, and until it arrives the old drawing stands in. UI icons and the logo load with the page.
+- **Track totals against the projection** at every batch step. Record the new figure here and flag it if a step would push past the budget.
+
+| Budget | Projection | Now (test) |
+|---|---|---|
+| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 0.31 MB of test art |
+| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | Under the Sea test: about 1.1 MB (page 0.80, the 33 test icons and logo 0.10, scene 0.21) |
+| One icon | about 2.6 KB | 2.6 KB on average |
+| One backplate and texture | about 15 KB | 14.5 KB |
+
+## Change log
+
+- 2026-12-14: locked from the approved Under the Sea design test, with conditions 1–3. Condition 1 measured on Under the Sea: the test palette fails, and option (a) or (b) awaits the owner's choice.

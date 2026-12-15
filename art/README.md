@@ -15,6 +15,9 @@ page can use it.
   `previews/looks/ramps.png` stacks the six ramps.
 - Folder names: 2D scenes and 3D worlds use the ids in `index.html`
   (`sea`, `robots3d`, ...), so `3d/robots3d/robot.glb`.
+- **Design reference: [`DESIGN.md`](DESIGN.md)** is the locked Toy Box design
+  system (palette and word-colour rule, character template, backgrounds,
+  icons, logo, UI, composition, loading budget). All batch work follows it.
 
 ## The style: "soft 3D toy"
 
