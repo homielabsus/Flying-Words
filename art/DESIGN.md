@@ -154,6 +154,20 @@ These are the approved style frame's rules, as built by `tools/fw.py` and `tools
 - any other UI emoji found in the batch audit.
 
 **Exempt:** the Emoji tab's picker, because that is content the child types, as are emoji inside the child's own word.
+Also exempt: the emoji stickers (the child picks them), the picker's group buttons, and the demo words the game types by itself.
+
+**Status after batch step 2: done everywhere it can be done visually.** 118 icons in `ui/icons/`:
+- **How:** a small script at the end of `index.html` wraps each emoji in the UI's text in `span.bpi[data-e]` > `span.eg` as the text appears or changes.
+  - The glyph is clipped away but keeps its box and stays text, and `tools/icon_rules.py` writes the CSS that paints its icon.
+  - It covers move tiles, the badge, the keep panel's summary, dialogs, booth and camera buttons, toasts and picker messages.
+- **Emoji drawn by CSS** (the 📌 pin, the photo-drop overlay, the cut-out badges): the icon is the `content`, with the emoji as its text alternative, in the emoji's measured box.
+- **The star:** it turns into the trophy at 70/70, as its text does.
+
+**Still device emoji, waiting for the owner's decision:** plain-text fields that can only show characters, not images.
+- the text box's placeholder (🦖🦖🦖 among its rotating hints, and "Type ANYTHING! 😄");
+- the browser tab's title ("✨ " + the word).
+
+Replacing those means changing text, which the design-only rule forbids.
 
 ## 4. Backgrounds: calmness and layering
 
@@ -224,11 +238,11 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
 - **Art loads per scene,** the first time that scene is shown, as the test does: a picture is requested the first time it is drawn, and until it arrives the old drawing stands in. UI icons and the logo load with the page.
 - **Track totals against the projection** at every batch step. Record the new figure here and flag it if a step would push past the budget.
 
-| Budget | Projection | Now (step 1: Under the Sea and 33 icons wired in) |
+| Budget | Projection | Now (step 2: Under the Sea and all 118 icons wired in) |
 |---|---|---|
-| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 0.29 MB wired in; 6.30 MB of art made so far (2d, 3d, looks, ui) |
-| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.07 MB (page 0.78, `art/ui` 0.10, Under the Sea 0.20) |
-| One icon | about 2.6 KB | 2.6 KB on average |
+| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 0.53 MB wired in; 6.53 MB of art made so far (2d, 3d, looks, ui) |
+| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.33 MB at most (page 0.80, `art/ui` 0.33, Under the Sea 0.20). An icon downloads only when it is shown, so a real first screen loads less. |
+| One icon | about 2.6 KB | 2.8 KB on average (118 icons, 325 KB, plus the 17 KB mascot) |
 | One backplate and texture | about 15 KB | 14.5 KB |
 
 ## Change log
@@ -238,3 +252,7 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
   - **Into the game:** the approved test went into `index.html` (`build_design_test.py --apply`).
   - **Art moved:** icons and mascot to `art/ui/`, the sea backplate and sand to `art/2d/sea/`.
   - **New check:** `tools/design_check.py` was added and passes.
+- 2026-12-14, batch step 2: the own-icon set completed (condition 2).
+  - **New icons:** 85 more, made by `tools/scenes2d/ui_icons.py`.
+  - **Wiring:** the emoji wrapper and `tools/icon_rules.py` CSS put them in place.
+  - **Left as device emoji:** the placeholder and tab title stay, awaiting the owner.
