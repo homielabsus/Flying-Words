@@ -9,6 +9,7 @@ outlined seaweed and tentacles), the word's hue picked from the scene palette, o
 device emoji in the toy box and buttons, the logo's look, and the confetti/ring layered behind the word.
 What does not: any timing, motion maths, random-number use, event, state, sound, text or element."""
 import os
+import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -35,20 +36,46 @@ ICONS = [  # (selector, icon)
     ('#soundBtn .ico', 'speaker-off'), ('#soundBtn[aria-pressed="true"] .ico', 'speaker-on'),
     ('#calmBtn .ico', 'turtle'),
 ]
-boxes = sorted({s for s, _ in ICONS if '[aria-pressed' not in s})
-CSS = ('<style>\n/* DESIGN TEST (Toy Box): own icons in place of device emoji. The emoji text stays in the page '
-       '(same elements, same text); it is only pushed out of sight and the picture shown in its place. */\n'
-       + ',\n'.join(boxes) + ' {\n'
-       '  display: inline-block; width: 1.25em; height: 1.25em; overflow: hidden; white-space: nowrap; '
-       'text-indent: -99em; vertical-align: middle; color: transparent;\n}\n'
-       + ''.join(f'{s} {{ background: url({ICON}{i}.webp) center / contain no-repeat; }}\n' for s, i in ICONS)
-       + '@media (max-width: 480px) {\n'
-       '  #stars .st { width: 32px; height: 32px; background: url(' + ICON + 'star.webp) center / 64% no-repeat, '
-       'radial-gradient(closest-side, #fff 70%, transparent 72%), conic-gradient(#ffb300 var(--p, 0%), #e6ddf5 0); }\n'
-       '}\n'
+# badge and hint: the emoji each icon stands for, read from index.html's own definitions (exact text)
+BADGE = {('Move', m): i for m, i in (('flyin', 'rocket'), ('bounce', 'ball'), ('zoom', 'magnifier'), ('spinin', 'spiral'),
+                                      ('wipe', 'wand'), ('floatin', 'balloon'), ('growturn', 'sprout'), ('swivel', 'sign'),
+                                      ('typewriter', 'keyboard'), ('rain', 'rain'), ('hop', 'kangaroo'), ('tornado', 'tornado'),
+                                      ('slither', 'snake'), ('magnet', 'magnet'))}
+BADGE[('Look', 'chunky3d')] = 'brick'
+FIXED = {'\u2728': 'sparkle', '\U0001F447': 'point'}  # the badge's resting sparkles, the hint's pointing hand
+
+
+def css(src):
+    """The emoji stays where it is, the same size and still in the page's text: it is only made
+    invisible, and the icon is painted over exactly that box."""
+    emo = dict(FIXED)
+    for (kind, ident), ico in BADGE.items():
+        m = re.search(r"def%s\(\{ id: '%s', name: '[^']*', emoji: '([^']*)'" % (kind, ident), src)
+        emo[m.group(1)] = ico
+    states = [sel for sel, _ in ICONS if '[aria-pressed' not in sel]
+    out = ['<style>', '/* DESIGN TEST (Toy Box): own icons in place of device emoji. Every emoji keeps its place, its size',
+           '   and its text; it is only made invisible, and the icon is painted over the same box. */',
+           ',\n'.join(states) + ' { position: relative; visibility: hidden; }',
+           ',\n'.join(s + '::before' for s in states) + ' { content: ""; position: absolute; inset: 0; visibility: visible; '
+           'background: center / contain no-repeat; }']
+    out += [f'{sel}::before {{ background-image: url({ICON}{i}.webp); }}' for sel, i in ICONS]
+    out += ['@media (max-width: 480px) {',
+            '  #stars .st::before { border-radius: 50%; background: url(' + ICON + 'star.webp) center / 64% no-repeat, '
+            'radial-gradient(closest-side, #fff 70%, transparent 72%), conic-gradient(#ffb300 var(--p, 0%), #e6ddf5 0); }',
+            '}',
+            '/* badge and hint: the emoji sits in .bpi > .eg; with an icon, the glyph is clipped away (it keeps its',
+            '   space and stays readable text) and the icon is painted over it */',
+            '.bpi { position: relative; }',
+            '.bpi::before { content: ""; position: absolute; inset: 0; background: center / contain no-repeat; }']
+    out += [f'.bpi[data-e="{e}"] > .eg {{ clip-path: inset(50%); }} .bpi[data-e="{e}"]::before {{ background-image: url({ICON}{i}.webp); }}'
+            for e, i in emo.items()]
+    return '\n'.join(out) + '\n' + CSS_REST
+
+
+CSS_REST = (
        '/* the logo: the mascot as a mark, then the name in sun yellow with the house ink outline and drop */\n'
        '.tb-head .logo { display: inline-flex; align-items: center; gap: 4px; }\n'
-       '.tb-head .logo::before { content: ""; flex: none; width: 54px; height: 54px; margin: -10px -2px -8px -6px; '
+       '.tb-head .logo::before { content: ""; flex: none; width: 54px; height: 54px; margin: -12px -2px -12px -6px; '
        'background: url(art/test/mascot.webp) center / contain no-repeat; }\n'
        '.tb-head .logo .look-rainbow .g { filter: drop-shadow(0 3px 0 var(--ink)); }\n'
        '.tb-head .logo .look-rainbow .t { background: none; color: #ffc83d; -webkit-text-fill-color: #ffc83d; '
@@ -86,6 +113,15 @@ function coverBottom(c, im, w, h) { const k = Math.max(w / im.naturalWidth, h / 
 """
 
 EDITS = [
+    # ---- badge and hint: the emoji gets a wrapper so an icon can stand in for it (same text, same element)
+    ('<button id="badge" type="button" aria-label="Current trick, tap for a surprise">\u2728 Flying Words</button>',
+     '<button id="badge" type="button" aria-label="Current trick, tap for a surprise"><span class="bpi" data-e="\u2728"><span class="eg">\u2728</span></span> Flying Words</button>'),
+    ('<div id="hint" hidden>\U0001F447 Type a word and press <b>GO!</b></div>',
+     '<div id="hint" hidden><span class="bpi" data-e="\U0001F447"><span class="eg">\U0001F447</span></span> Type a word and press <b>GO!</b></div>'),
+    ("s.dataset.k = kind; s.textContent = emoji + '\\u00a0' + name; return s;",
+     "s.dataset.k = kind;\n  /* DESIGN TEST: the emoji in its own wrapper, so an icon can stand in for it; the text is the same */\n"
+     "  const i = document.createElement('span'), g = document.createElement('span'); i.className = 'bpi'; i.dataset.e = emoji; g.className = 'eg'; g.textContent = emoji; i.append(g);\n"
+     "  s.append(i, '\\u00a0' + name); return s;"),
     # ---- the word's hue comes from the scene's palette (same random number drawn, so nothing else shifts)
     ("function build(text, combo) {\n  const units = split(text), reduced = isReduced(), rng = mulberry32(combo.seed);\n  const h = Math.floor(rng() * 360);",
      "/* DESIGN TEST: a scene with a palette gives the word one of its hues; the same random number picks it */\n"
@@ -131,7 +167,7 @@ def main():
     s = open(SRC, encoding='utf-8', newline='').read()
     assert s.count('</head>') == 1
     nl = '\r\n' if '\r\n' in s else '\n'  # keep the file's own line endings
-    s = s.replace('</head>', CSS.replace('\n', nl), 1)  # the icon, logo and layering styles, last in the head
+    s = s.replace('</head>', css(s).replace('\n', nl), 1)  # the icon, logo and layering styles, last in the head
     for old, new in EDITS:
         old, new = old.replace('\n', nl), new.replace('\n', nl)
         n = s.count(old)

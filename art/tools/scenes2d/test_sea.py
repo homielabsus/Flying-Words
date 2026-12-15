@@ -358,6 +358,34 @@ def i_star(coll):
     piece('star', poly(star_pts(.5, .54, .44, .2)), SUN, coll, puff=.55, decal=P.image('star-d'))
 
 
+def i_sparkle(coll):  # the badge's resting mark (was the sparkles emoji)
+    for name, (cx, cy, R, col, lay) in {'big': (.42, .5, .36, SUN, 0), 'small1': (.78, .24, .15, PINK, .02),
+                                        'small2': (.8, .76, .12, SKY, .02)}.items():
+        piece('spark-' + name, poly(star_pts(cx, cy, R, R * .3, n=4)), col, coll, layer=lay, puff=.5)
+
+
+def i_point(coll):  # a hand pointing down (was the pointing-down emoji in the hint)
+    HAND = '#ffc83d'
+    P = Paint(512, 1.0, bg=HAND)
+    gloss(P, .36, .2, .07, .06, .4)
+    piece('palm', rrect(.24, .06, .8, .52, .2), HAND, coll, layer=.03, puff=.45, decal=P.image('palm-d'))
+    for k, x in enumerate((.56, .67, .77)):  # the three curled fingers' knuckles
+        piece(f'knuckle{k}', Path().ellipse(x, .52, .065, .075), HAND, coll, layer=.015, puff=.45)
+    piece('thumb', Path().ellipse(.22, .32, .075, .13), HAND, coll, layer=.01, puff=.45)
+    piece('finger', tube([(.42, .4), (.42, .86)], .15), HAND, coll, puff=.5)
+
+
+def i_brick(coll):  # Chunky 3D's badge mark (was the brick emoji)
+    BR = '#e8643c'
+    P = Paint(512, 1.0, bg=BR)
+    for y in (.38, .56):
+        P.stroke(Path().M(.12, y).L(.88, y), .028, '#f6dcc8', 1, closed=False)
+    for x, y0, y1 in ((.5, .2, .38), (.32, .38, .56), (.68, .38, .56), (.5, .56, .74)):
+        P.stroke(Path().M(x, y0).L(x, y1), .028, '#f6dcc8', 1, closed=False)
+    gloss(P, .26, .27, .07, .04, .4)
+    piece('brick', rrect(.1, .2, .9, .78, .08), BR, coll, puff=.35, decal=P.image('brick-d'))
+
+
 def sprites():
     out = [dict(sprite(SCENE, 'MASCOT', 'mascot', 1.0, mascot, px=512), file='test/mascot.webp')]
     for key, fn in (('dice', i_dice), ('rocket', i_rocket), ('ball', i_ball), ('magnifier', i_magnifier),
@@ -367,6 +395,6 @@ def sprites():
                     ('clapper', i_clapper), ('landscape', i_landscape), ('smiley', i_smiley),
                     ('sliders', i_sliders), ('camera', i_camera), ('play', i_play), ('pause', i_pause), ('arrow', i_arrow), ('shuffle', i_shuffle),
                     ('stopwatch', i_stopwatch), ('speaker-off', i_speaker_off), ('speaker-on', i_speaker_on), ('turtle', i_turtle),
-                    ('star', i_star)):
+                    ('star', i_star), ('sparkle', i_sparkle), ('point', i_point), ('brick', i_brick)):
         out.append(icon(key, fn))
     return out
