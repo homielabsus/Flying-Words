@@ -639,6 +639,25 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 .tile.scene .sw { padding: 0; background: #fff; }
 .tile.scene .scv { width: 100%; height: 100%; display: block; object-fit: cover; }
 .tile.scene.demo { animation: tileWiggle 450ms ease-in-out 1; }
+/* the 2D scenes' tiles: a small picture of the scene as it looks now, over the tile's own drawing (fetched when the Scenes tab is open) */
+.tile.scene .sw { position: relative; }
+.tile.scene .sw::before { position: absolute; inset: 0; background: center / cover no-repeat; }
+.tile.scene[data-scene="sky"] .sw::before { content: ''; background-image: url(art/ui/tiles/sky.webp); }
+.tile.scene[data-scene="space"] .sw::before { content: ''; background-image: url(art/ui/tiles/space.webp); }
+.tile.scene[data-scene="sea"] .sw::before { content: ''; background-image: url(art/ui/tiles/sea.webp); }
+.tile.scene[data-scene="rainbow"] .sw::before { content: ''; background-image: url(art/ui/tiles/rainbow.webp); }
+.tile.scene[data-scene="sunset"] .sw::before { content: ''; background-image: url(art/ui/tiles/sunset.webp); }
+.tile.scene[data-scene="snow"] .sw::before { content: ''; background-image: url(art/ui/tiles/snow.webp); }
+.tile.scene[data-scene="garden"] .sw::before { content: ''; background-image: url(art/ui/tiles/garden.webp); }
+.tile.scene[data-scene="dino"] .sw::before { content: ''; background-image: url(art/ui/tiles/dino.webp); }
+.tile.scene[data-scene="candy"] .sw::before { content: ''; background-image: url(art/ui/tiles/candy.webp); }
+.tile.scene[data-scene="party"] .sw::before { content: ''; background-image: url(art/ui/tiles/party.webp); }
+.tile.scene[data-scene="magic"] .sw::before { content: ''; background-image: url(art/ui/tiles/magic.webp); }
+.tile.scene[data-scene="pirate"] .sw::before { content: ''; background-image: url(art/ui/tiles/pirate.webp); }
+.tile.scene[data-scene="safari"] .sw::before { content: ''; background-image: url(art/ui/tiles/safari.webp); }
+.tile.scene[data-scene="spooky"] .sw::before { content: ''; background-image: url(art/ui/tiles/spooky.webp); }
+.tile.scene[data-scene="cinema"] .sw::before { content: ''; background-image: url(art/ui/tiles/cinema.webp); }
+.tile.scene[data-scene="train"] .sw::before { content: ''; background-image: url(art/ui/tiles/train.webp); }
 /* a 3D scene says so in the corner of its tile */
 .tile.scene.three .sw { position: relative; }
 .tile.scene.three .sw::after {
@@ -2706,7 +2725,9 @@ function pickCombo(text, opts) {
 
 /* ---------- build the DOM for one run ---------- */
 /* Toy Box: a scene with a palette gives the word one of its hues; the same random number picks it */
-const SCENE_HUES = { sea: [56, 80, 90] };
+const SCENE_HUES = { sea: [56, 80, 90], sky: [350, 325, 280, 15], rainbow: [345, 325, 215, 300], candy: [265, 235, 0, 220], garden: [330, 275, 0, 300],
+  dino: [230, 270, 320], safari: [235, 280, 340], snow: [345, 320, 280, 10], train: [355, 325, 265, 10], space: [55, 90, 165, 35, 325], spooky: [35, 85, 150, 55],
+  sunset: [55, 65, 80], party: [55, 85, 165, 45], pirate: [350, 325, 285, 10], magic: [50, 65, 85, 165], cinema: [55, 90, 170, 25] };
 const sceneHue = (h) => { const p = SCENE_HUES[state.scene]; return p ? p[Math.floor(h / 360 * p.length)] : h; };
 function build(text, combo) {
   const units = split(text), reduced = isReduced(), rng = mulberry32(combo.seed);
@@ -5587,6 +5608,7 @@ const model = (key, ar, draw, ax, ay) => ({ key, ar, draw, ax: ax == null ? .5 :
 const variants = (make) => { const memo = {}; return (v) => memo[v] || (memo[v] = make(v)); };
 function put(c, M, size, x, y, o) {
   if (!(size > .5)) return;
+  if (TOY_DIR[M.key]) M = toyOf(M);
   const k = pxScale(c), pw = Math.max(2, Math.ceil(size * k / 2) * 2), ph = Math.max(2, Math.round(pw * M.ar)), id = M.key + '@' + pw;
   let cv = SPRITES.get(id);
   if (cv) { SPRITES.delete(id); SPRITES.set(id, cv); } /* most recently used last, so the oldest unused one goes first */
@@ -5656,7 +5678,7 @@ const LAYERS = new Map();
 function still(c, key, w, h, paint) {
   const k = pxScale(c), W = Math.round(w * k), H = Math.round(h * k);
   if (W * H < 120000) { paint(c); return; }
-  const id = key + '@' + W + 'x' + H;
+  const id = key + '@' + W + 'x' + H + '#' + toyTick; /* painted again when a picture it uses has arrived */
   let cv = LAYERS.get(id);
   if (cv) { LAYERS.delete(id); LAYERS.set(id, cv); }
   else {
@@ -5824,8 +5846,8 @@ const PETAL = model('petal', .6, (g) => {
 function fence(c, w, h, y, ph) {
   const pw = ph * .3, gap = ph * .16;
   c.fillStyle = 'rgba(120, 140, 170, .25)'; c.fillRect(0, y - ph * .5 + ph * .06, w, ph * .1); c.fillRect(0, y - ph * .15 + ph * .06, w, ph * .1);
-  c.fillStyle = '#fffaf2'; c.strokeStyle = '#d8cbb8'; c.lineWidth = Math.max(1, ph * .03);
-  c.fillRect(0, y - ph * .55, w, ph * .1); c.fillRect(0, y - ph * .2, w, ph * .1);
+  c.fillStyle = '#fffaf2'; c.strokeStyle = 'rgba(27, 27, 58, .55)'; c.lineWidth = Math.max(1, ph * .035);
+  for (const q of [.55, .2]) { c.fillRect(0, y - ph * q, w, ph * .1); c.strokeRect(-9, y - ph * q, w + 18, ph * .1); }
   for (let x = gap / 2; x < w; x += pw + gap) {
     c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - ph * .82); c.lineTo(x + pw / 2, y - ph); c.lineTo(x + pw, y - ph * .82); c.lineTo(x + pw, y); c.closePath();
     c.fillStyle = lg(c, x, 0, x + pw, 0, [[0, '#ffffff'], [1, '#efe6d8']]); c.fill(); c.stroke();
@@ -5835,7 +5857,7 @@ function grassFringe(c, pts, w, h, u, col, t) {
   c.fillStyle = col; c.beginPath(); c.moveTo(0, h);
   const step = u * .018;
   for (let x = 0; x <= w + step; x += step) { const y = edgeY(pts, x), k = Math.round(x / step), tall = u * (.018 + (k * 7 % 5) * .004); c.lineTo(x - step * .25, y + u * .004); c.lineTo(x + Math.sin(t * 1.5 + k) * u * .003, y - tall); }
-  c.lineTo(w, h); c.closePath(); c.fill();
+  c.lineTo(w, h); c.closePath(); c.fill(); c.strokeStyle = 'rgba(27, 27, 58, .16)'; c.lineWidth = Math.max(1, u * .002); c.stroke();
 }
 /* ---------- sky models ---------- */
 const SUN_RAYS = model('sun-rays', 1, (g) => {
@@ -6387,17 +6409,17 @@ defScene({ id: 'sky', name: 'Sunny Sky', emoji: '☀️',
     dots: Array.from({ length: 24 }, () => ({ x: r(), y: r.range(.9, .99), col: r.pick(['#ffffff', '#ffe14d', '#ff8cc6']) })) }),
   draw(c, w, h, t, D, u) {
     const sx = w * .84, sy = h * .2, sr = u * .2;
-    still(c, 'sky:back', w, h, (c) => { vfill(c, w, h, [[0, '#3fa9ff'], [.6, '#9edcff'], [1, '#e2f6ff']]); glow(c, sx, sy, sr * 2.6, '255, 236, 150', .55); });
+    still(c, 'sky:back', w, h, (c) => { backdrop(c, 'sky', w, h, [[0, '#3fa9ff'], [.6, '#9edcff'], [1, '#e2f6ff']]); glow(c, sx, sy, sr * 2.2, '255, 240, 190', .45); });
     put(c, SUN_RAYS, sr * 1.7, sx, sy, { rot: t * .12 }); put(c, SUN_FACE, sr, sx, sy, { rot: Math.sin(t * .8) * .06 });
     for (const k of D.clouds) put(c, CLOUD(k.f ? 'day-face' : 'day'), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u * .6), k.y * h);
     put(c, BALLOON_HOT, u * .19, loopX(.3, u * .016, t, w, u * .12), h * .3 + Math.sin(t * .7) * u * .025, { rot: Math.sin(t * .5) * .04 });
     bird(c, loopX(.6, u * .05, t, w, u * .08), h * .14 + Math.sin(t * 1.6) * u * .02, u * .085, 'blue', t, 0);
     bird(c, loopX(.52, u * .05, t, w, u * .08), h * .19 + Math.sin(t * 1.6 + 1) * u * .02, u * .07, 'red', t, 1.7);
     still(c, 'sky:front', w, h, (c) => {
-      const back = hill(c, w, h, .84, .05, 1.3, 0, '#a8ec7a', '#6fcf4f', 'rgba(255, 255, 255, .5)');
+      const back = hill(c, w, h, .84, .05, 1.3, 0, '#a9d795', '#7dbb68', 'rgba(255, 255, 255, .35)');
       for (const k of D.trees) put(c, TREE(k.v), k.s * u, k.x * w, edgeY(back, k.x * w) + u * .02);
-      const front = hill(c, w, h, .92, .035, 2.1, 1.7, '#7fdc5f', '#3fae3a');
-      grassFringe(c, front, w, h, u, '#6ad154', 0);
+      const front = hill(c, w, h, .92, .035, 2.1, 1.7, '#7cc65c', '#57a83f');
+      grassFringe(c, front, w, h, u, '#86cc66', 0); turf(c, 'sky/ground-tile', front, w, h, u, false);
       for (const d of D.dots) { c.fillStyle = d.col; c.beginPath(); c.arc(d.x * w, d.y * h, u * .006, 0, TAU); c.fill(); }
     });
   } });
@@ -6405,8 +6427,8 @@ defScene({ id: 'space', name: 'Outer Space', emoji: '🚀',
   init: (r) => ({ stars: Array.from({ length: 120 }, () => ({ x: r(), y: r(), s: r() < .12 ? 2.6 : .5 + r() * 1.3, p: r() * TAU, v: .8 + r() * 2.2, col: r.pick(['#ffffff', '#ffffff', '#fff3c4', '#cfe6ff', '#ffd6f5']) })) }),
   draw(c, w, h, t, D, u) {
     still(c, 'space:back', w, h, (c) => {
-      ellipseFill(c, w, h, w * .5, h * .3, w * 1.1, h * 1.1, [[0, '#2c1a7a'], [1, '#090722']]);
-      glow(c, w * .18, h * .22, u * .7, '255, 90, 200', .22); glow(c, w * .85, h * .75, u * .75, '60, 200, 255', .18); glow(c, w * .55, h * .5, u * .6, '150, 90, 255', .15);
+      backdrop(c, 'space', w, h, [[0, '#2c1a7a'], [1, '#090722']]);
+      glow(c, w * .18, h * .22, u * .7, '220, 120, 190', .14); glow(c, w * .85, h * .75, u * .75, '110, 180, 215', .12);
     });
     const z = u / 500;
     for (const s of D.stars) {
@@ -6433,16 +6455,40 @@ defScene({ id: 'space', name: 'Outer Space', emoji: '🚀',
     put(c, ROCKET, u * .1, 0, 0);
     c.restore();
   } });
-/* Toy Box: the approved toy-look pictures for Under the Sea. Each one keeps its code
+/* Toy Box: the toy-look pictures (art/DESIGN.md). Each one keeps its code
    model's box and anchor, so every put() and every bit of motion below is the same as before; until a
    picture has arrived, the old drawing stands in. Pictures load the first time they are drawn; one whose
-   load was cut short is asked for again a second later. */
-const toyPic = (() => { const pics = {}; return (src) => pics[src] || (pics[src] = Object.assign(new Image(), { onload: () => { try { refreshScene(); } catch (e) { /* ignore */ } }, onerror: () => setTimeout(() => { delete pics[src]; }, 1000), src: 'art/' + src })); })();
+   load was cut short is asked for again a second later. While toyHold is on (the scene tiles are being
+   drawn) nothing new is asked for, so a scene's pictures wait until the scene itself is shown. */
+let toyTick = 0, toyHold = false;
+/* A browser won't save a canvas that holds image files read straight from disk. So on a page opened from disk (file://)
+   a scene's pictures come as data, in one script per folder (art/tools/disk_packs.py); a served page loads the files. */
+window.toyPack = {};
+const toyLoad = (() => { const packs = {}; return (im, src) => {
+  if (location.protocol !== 'file:') { im.src = 'art/' + src; return; }
+  const dir = src.slice(0, src.lastIndexOf('/')), use = () => { if (window.toyPack[src]) im.src = window.toyPack[src]; else im.onerror(); };
+  (packs[dir] || (packs[dir] = new Promise((done) => { const s = document.createElement('script'); s.src = 'art/' + dir + '/pictures.js'; s.onload = s.onerror = () => { s.remove(); delete packs[dir]; done(); }; document.head.append(s); }))).then(use);
+}; })();
+const toyPic = (() => { const pics = {}, none = new Image(); return (src) => pics[src] || (toyHold ? none : (toyLoad(pics[src] = Object.assign(new Image(), { onload: () => { toyTick++; try { refreshScene(); } catch (e) { /* ignore */ } }, onerror: () => setTimeout(() => { delete pics[src]; toyTick++; }, 1000) }), src), pics[src])); })();
 const toyReady = (im) => im.complete && im.naturalWidth > 0;
 function toyModel(M, src) {
   return { get key() { return M.key + (toyReady(toyPic(src)) ? '~toy' : ''); }, ar: M.ar, ax: M.ax, ay: M.ay,
     draw(g) { const im = toyPic(src); if (!toyReady(im)) return M.draw(g); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, 1, M.ar); } };
 }
+/* the scenes' pictures: art/2d/<folder>/<model key>.webp. put() swaps them in, so a scene's own code stays as it is */
+const TOY_DIR = {};
+for (const [dir, keys] of Object.entries({
+  sky: 'bird-blue bird-red bwing-blue bwing-red cloud-day-face cloud-day hot-air sun-face sun-rays tree-deep tree-green',
+  space: 'moonlet planet rocket ufo', rainbow: 'cloud-pink-face cloud-pink heart-pink heart-purple heart-red', sunset: 'boat cloud-dusk palm-dark',
+  snow: 'cabin flake penguin pine-far pine-near snowman',
+  garden: 'bee-wing bee bfly-body cosmos-coral cosmos-lilac cosmos-pink daisy fmn-blue fmn-pink fmn-white leaf petal sunflower tulip-pink tulip-purple tulip-red tulip-yellow wing-blue wing-orange wing-pink',
+  dino: 'bronto egg-blue egg-mint egg-pink fern palm ptero-wing ptero tricera volcano',
+  candy: 'cane cloud-candy cupcake donut gum-green gum-orange gum-purple gum-red icecream lolli-mint lolli-pink lolli-rainbow wrap-blue wrap-pink wrap-yellow',
+  party: 'balloon-blue balloon-green balloon-orange balloon-pink balloon-purple balloon-red balloon-yellow flag-blue flag-green flag-pink flag-red flag-white flag-yellow gift-blue gift-green gift-pink gift-purple',
+  magic: 'castle fairy-wing fairy moon', pirate: 'chest parrot-wing parrot ship', safari: 'acacia elephant giraffe lion monkey',
+  spooky: 'bat bat-wing cat cloud-night ghost-boo ghost-smile haunt pumpkin spooky-tree', cinema: 'clap-arm clap popcorn', train: 'engine wagon-green wagon-purple wagon-yellow wheel',
+})) for (const k of keys.split(' ')) TOY_DIR[k] = dir;
+const toyOf = (() => { const memo = {}; return (M) => memo[M.key] || (memo[M.key] = toyModel(M, '2d/' + TOY_DIR[M.key] + '/' + M.key + '.webp')); })();
 const TOY = {
   FISH: variants((v) => toyModel(FISH(v), '2d/sea/fish-' + v + '.webp')),
   TAIL: variants((v) => toyModel(FISH_TAIL(v), '2d/sea/fish-' + v + '-tail.webp')),
@@ -6459,6 +6505,20 @@ function toyFish(c, x, y, s, v, t, p, dir) {
 }
 /* a picture drawn to cover the stage, its bottom edge on the stage's bottom edge */
 function coverBottom(c, im, w, h) { const k = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * k, dh = im.naturalHeight * k; c.drawImage(im, (w - dw) / 2, h - dh, dw, dh); }
+/* a pale model tinted by the night, so a light word stands out in front of it */
+const dusk = (() => { const memo = {}; return (M) => memo[M.key] || (memo[M.key] = { get key() { return toyOf(M).key + '-dusk'; }, ar: M.ar, ax: M.ax, ay: M.ay,
+  draw(g) { toyOf(M).draw(g); g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(64, 50, 116, .5)'; g.fillRect(0, 0, 1, M.ar); } }); })();
+/* a scene's calm backdrop picture, or its old sky colours (stops) until the picture arrives; says which */
+function backdrop(c, id, w, h, stops) { const im = toyPic('2d/' + id + '/backplate.webp'), on = toyReady(im); if (on) coverBottom(c, im, w, h); else vfill(c, w, h, stops); return on; }
+/* the ground's texture tile laid over a hill, with a soft light on top, a soft shade below and (unless edge is false) a thin ink edge */
+function turf(c, src, pts, w, h, u, edge) {
+  const im = toyPic('2d/' + src + '.webp'), top = Math.min(...pts.map((p) => p[1]));
+  c.save(); c.beginPath(); c.moveTo(0, h); for (const p of pts) c.lineTo(p[0], p[1]); c.lineTo(w, h); c.closePath(); c.clip();
+  if (toyReady(im)) { const pat = c.createPattern(im, 'repeat'), k = u * .4 / im.naturalWidth; try { pat.setTransform(new DOMMatrix([k, 0, 0, k, 0, 0])); } catch (e) { /* ignore */ } c.fillStyle = pat; c.fillRect(0, 0, w, h); }
+  c.fillStyle = lg(c, 0, top, 0, h, [[0, 'rgba(255, 255, 255, .18)'], [1, 'rgba(30, 30, 70, .16)']]); c.fillRect(0, 0, w, h); c.restore();
+  if (edge !== false) inkEdge(c, pts, u);
+}
+function inkEdge(c, pts, u) { c.strokeStyle = 'rgba(27, 27, 58, .35)'; c.lineWidth = Math.max(1, u * .004); c.lineJoin = 'round'; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.stroke(); }
 defScene({ id: 'sea', name: 'Under the Sea', emoji: '🐠',
   init: (r) => ({
     bubbles: Array.from({ length: 30 }, () => ({ x: r(), y: r(), s: .006 + r() * .016, v: .05 + r() * .09, p: r() * TAU })),
@@ -6512,14 +6572,14 @@ defScene({ id: 'rainbow', name: 'Rainbow', emoji: '🌈',
   draw(c, w, h, t, D, u) {
     const cx = w / 2, cy = h * 1.02, R0 = h * .74, band = u * .055;
     still(c, 'rainbow:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#ffe9f6'], [.5, '#f6f0ff'], [1, '#dff1ff']]);
-      glow(c, w * .5, h * .25, u * .8, '255, 255, 255', .9);
-      glow(c, cx, cy, R0 * 1.25, '255, 200, 240', .25);
-      ['#ff4d6d', '#ff9f1c', '#ffd60a', '#4cd964', '#3cb4ff', '#5b6cff', '#b45cff'].forEach((col, k) => {
+      backdrop(c, 'rainbow', w, h, [[0, '#ffe9f6'], [.5, '#f6f0ff'], [1, '#dff1ff']]);
+      glow(c, w * .5, h * .25, u * .8, '255, 255, 255', .4);
+      ['#efbac3', '#f2cfae', '#f3e6b2', '#b9dfbd', '#b4d6ea', '#c2c6ec', '#d9c5ec'].forEach((col, k) => {
         c.strokeStyle = col; c.lineWidth = band + 1; c.beginPath(); c.arc(cx, cy, R0 - k * band, Math.PI, TAU); c.stroke();
       });
-      c.strokeStyle = 'rgba(255, 255, 255, .35)'; c.lineWidth = band * .22;
+      c.strokeStyle = 'rgba(255, 255, 255, .4)'; c.lineWidth = band * .22;
       for (let k = 0; k < 7; k++) { c.beginPath(); c.arc(cx, cy, R0 - k * band + band * .25, Math.PI * 1.06, Math.PI * 1.45); c.stroke(); }
+      c.strokeStyle = 'rgba(27, 27, 58, .3)'; c.lineWidth = Math.max(1, u * .004); for (const q of [-.5, 6.5]) { c.beginPath(); c.arc(cx, cy, R0 - q * band, Math.PI, TAU); c.stroke(); }
     });
     for (const s of D.sparks) twinkle(c, s.x * w, s.y * h, s.s * u, s.col, .45 + .55 * (.5 + .5 * Math.sin(t * 2 + s.p)));
     for (const k of D.hearts) put(c, HEART(k.k), k.s * u, k.x * w + Math.sin(t * .9 + k.p) * u * .03, loopY(k.y, -k.v * u, t, h, k.s * u), { rot: Math.sin(t * 1.3 + k.p) * .25 });
@@ -6533,13 +6593,13 @@ defScene({ id: 'sunset', name: 'Sunset', emoji: '🌅',
   draw(c, w, h, t, D, u) {
     const sea = h * .68, sx = w * .5, sy = sea - u * .04, R = u * .2;
     still(c, 'sunset:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#3b1d78'], [.32, '#a13d8f'], [.55, '#ff6f7d'], [.68, '#ffb35c'], [1, '#ffb35c']]);
-      glow(c, sx, sy, R * 3, '255, 210, 120', .55);
+      backdrop(c, 'sunset', w, h, [[0, '#3b1d78'], [.32, '#a13d8f'], [.55, '#ff6f7d'], [.68, '#ffb35c'], [1, '#ffb35c']]);
+      glow(c, sx, sy, R * 2, '240, 190, 150', .35);
       c.save(); c.beginPath(); c.rect(0, 0, w, sea); c.clip();
-      c.fillStyle = lg(c, 0, sy - R, 0, sy + R, [[0, '#fff7c2'], [.6, '#ffc35c'], [1, '#ff7a3c']]); c.beginPath(); c.arc(sx, sy, R, 0, TAU); c.fill();
+      c.fillStyle = lg(c, 0, sy - R, 0, sy + R, [[0, '#d8a080'], [.6, '#cf9478'], [1, '#c48672']]); c.beginPath(); c.arc(sx, sy, R, 0, TAU); c.fill();
       c.restore();
-      c.fillStyle = lg(c, 0, sea, 0, h, [[0, '#ff8a6a'], [.3, '#a2457f'], [1, '#2e1650']]); c.fillRect(0, sea, w, h - sea);
-      c.fillStyle = '#3a1550'; c.beginPath(); c.moveTo(0, sea + u * .02); c.quadraticCurveTo(w * .12, sea - u * .07, w * .26, sea + u * .02); c.closePath(); c.fill();
+      c.fillStyle = lg(c, 0, sea, 0, h, [[0, '#b5827c'], [.3, '#7a5278'], [1, '#3a2b54']]); c.fillRect(0, sea, w, h - sea);
+      c.fillStyle = '#47335f'; c.beginPath(); c.moveTo(0, sea + u * .02); c.quadraticCurveTo(w * .12, sea - u * .07, w * .26, sea + u * .02); c.closePath(); c.fill(); c.strokeStyle = 'rgba(27, 27, 58, .55)'; c.lineWidth = Math.max(1, u * .004); c.stroke();
     });
     for (const k of D.clouds) put(c, CLOUD('dusk'), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u), k.y * h);
     c.lineCap = 'round'; c.lineWidth = Math.max(1, u * .006);
@@ -6550,7 +6610,7 @@ defScene({ id: 'sunset', name: 'Sunset', emoji: '🌅',
     }
     put(c, PALM_DARK, u * .3, w * .1, sea + u * .01, { rot: Math.sin(t * .8) * .02 }); put(c, PALM_DARK, u * .22, w * .18, sea + u * .01, { rot: Math.sin(t * .8 + 1) * .025, sx: -1 });
     put(c, BOAT, u * .14, loopX(.7, u * .012, t, w, u * .1), sea + u * .06 + Math.sin(t * 1.2) * u * .004, { rot: Math.sin(t * 1.2) * .04 });
-    c.strokeStyle = '#3a1550'; c.lineJoin = 'round'; c.lineWidth = Math.max(1.2, u * .008); c.beginPath();
+    c.strokeStyle = '#2b2148'; c.lineJoin = 'round'; c.lineWidth = Math.max(1.2, u * .008); c.beginPath();
     for (const b of D.birds) {
       const x = loopX(b.x, b.v * u, t, w, u * .05), y = b.y * h, s = b.s * u, f = Math.sin(t * 6 + b.p) * s * .5;
       c.moveTo(x - s, y - f); c.quadraticCurveTo(x - s * .4, y - s * .25, x, y); c.quadraticCurveTo(x + s * .4, y - s * .25, x + s, y - f);
@@ -6563,15 +6623,15 @@ defScene({ id: 'snow', name: 'Snow Day', emoji: '⛄',
   draw(c, w, h, t, D, u) {
     const back = hillEdge(w, h, .78, .05, 1.4, .3), front = hillEdge(w, h, .88, .035, 2.2, 1.9), cx = w * .2, cy = edgeY(back, cx) + u * .03;
     still(c, 'snow:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#6aa6ff'], [.55, '#b8dbff'], [1, '#eef7ff']]);
-      glow(c, w * .82, h * .12, u * .5, '255, 255, 230', .7);
+      backdrop(c, 'snow', w, h, [[0, '#6aa6ff'], [.55, '#b8dbff'], [1, '#eef7ff']]);
+      glow(c, w * .82, h * .12, u * .5, '255, 255, 240', .45);
       hill(c, w, h, .78, .05, 1.4, .3, '#f4f9ff', '#d3e5fb', 'rgba(255, 255, 255, .9)');
       for (const [x, s] of [[.32, .13], [.4, .1], [.62, .11], [.7, .14]]) put(c, PINE('far'), s * u, x * w, edgeY(back, x * w) + u * .01);
     });
     for (let k = 0; k < 4; k++) { const q = ((t * .25 + k / 4) % 1); c.fillStyle = 'rgba(235, 240, 250, ' + (.55 * (1 - q)) + ')'; c.beginPath(); c.arc(cx + u * .05 + Math.sin(q * 5 + k) * u * .025, cy - u * .21 - q * u * .22, u * (.012 + q * .03), 0, TAU); c.fill(); }
     still(c, 'snow:front', w, h, (c) => {
       put(c, CABIN, u * .26, cx, cy);
-      hill(c, w, h, .88, .035, 2.2, 1.9, '#ffffff', '#dceaff', 'rgba(170, 200, 240, .8)');
+      turf(c, 'snow/ground-tile', hill(c, w, h, .88, .035, 2.2, 1.9, '#ffffff', '#dceaff'), w, h, u);
       put(c, PINE('near'), u * .3, w * .05, edgeY(front, w * .05) + u * .03); put(c, PINE('near'), u * .22, w * .12, edgeY(front, w * .12) + u * .03);
       put(c, PINE('near'), u * .26, w * .97, edgeY(front, w * .97) + u * .03);
     });
@@ -6596,18 +6656,18 @@ defScene({ id: 'garden', name: 'Flower Garden', emoji: '🌷',
   },
   draw(c, w, h, t, D, u) {
     still(c, 'garden:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#86d3ff'], [.55, '#dcf4ff'], [1, '#fff1f8']]);
-      glow(c, w * .9, h * .06, u * .55, '255, 244, 190', .85);
-      hill(c, w, h, .79, .035, 1.6, .6, '#c4f09a', '#95d76e', 'rgba(255, 255, 255, .6)');
+      backdrop(c, 'garden', w, h, [[0, '#86d3ff'], [.55, '#dcf4ff'], [1, '#fff1f8']]);
+      glow(c, w * .9, h * .06, u * .5, '255, 246, 214', .5);
+      hill(c, w, h, .79, .035, 1.6, .6, '#bfe0a6', '#94c680', 'rgba(255, 255, 255, .4)');
       fence(c, w, h, h * .84, u * .1);
-      const front = hill(c, w, h, .875, .018, 2.4, 1.3, '#86e063', '#46b33d');
-      grassFringe(c, front, w, h, u, '#6ad154', 0);
+      const front = hill(c, w, h, .875, .018, 2.4, 1.3, '#7cc65c', '#57a83f');
+      grassFringe(c, front, w, h, u, '#86cc66', 0); turf(c, 'garden/ground-tile', front, w, h, u, false);
     });
     for (const k of D.clouds) put(c, CLOUD('day'), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u), k.y * h);
     for (const f of D.flowers) {
       const x = f.x * w, base = h * 1.03, sway = Math.sin(t * 1.1 + f.p) * u * .014, hx = x + sway, hy = h * f.top, size = u * .12 * f.s, lean = sway / (u * .2);
-      c.strokeStyle = lg(c, 0, hy, 0, base, [[0, '#5fcf62'], [1, '#2a8a3c']]); c.lineWidth = Math.max(1.5, u * .013); c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x, base); c.quadraticCurveTo(x, (hy + base) / 2, hx, hy); c.stroke();
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(x, base); c.quadraticCurveTo(x, (hy + base) / 2, hx, hy);
+      c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(2.5, u * .02); c.stroke(); c.strokeStyle = lg(c, 0, hy, 0, base, [[0, '#5fcf62'], [1, '#2a8a3c']]); c.lineWidth = Math.max(1.5, u * .012); c.stroke();
       const ly = hy + (base - hy) * .5, lx = x + sway * .5;
       put(c, LEAF, size * .62, lx, ly, { rot: f.side > 0 ? -.55 : .55, sx: f.side });
       const [kind, v] = f.k.split(':');
@@ -6629,12 +6689,12 @@ defScene({ id: 'dino', name: 'Dino Land', emoji: '🦕',
   draw(c, w, h, t, D, u) {
     const vx = w * .78, vb = h * .82, vw = u * .62, back = hillEdge(w, h, .82, .03, 1.8, .6), front = hillEdge(w, h, .9, .025, 2.7, 2);
     still(c, 'dino:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#ffc874'], [.55, '#ffe9b8'], [1, '#e2f6c4']]);
-      glow(c, w * .2, h * .15, u * .5, '255, 250, 210', .7);
-      c.fillStyle = 'rgba(190, 140, 190, .45)'; c.beginPath(); c.moveTo(0, h * .7);
-      for (let k = 0; k <= 10; k++) c.lineTo(w * k / 10, h * (.62 - (k % 2 ? .1 : .02) - Math.sin(k) * .03)); c.lineTo(w, h * .8); c.lineTo(0, h * .8); c.fill();
+      const plate = backdrop(c, 'dino', w, h, [[0, '#ffc874'], [.55, '#ffe9b8'], [1, '#e2f6c4']]);
+      glow(c, w * .2, h * .15, u * .5, '255, 250, 225', .45);
+      if (!plate) { c.fillStyle = 'rgba(190, 140, 190, .45)'; c.beginPath(); c.moveTo(0, h * .7);
+      for (let k = 0; k <= 10; k++) c.lineTo(w * k / 10, h * (.62 - (k % 2 ? .1 : .02) - Math.sin(k) * .03)); c.lineTo(w, h * .8); c.lineTo(0, h * .8); c.fill(); }
       put(c, VOLCANO, vw, vx, vb);
-      hill(c, w, h, .82, .03, 1.8, .6, '#a6e07a', '#74c450', 'rgba(255, 255, 255, .5)');
+      hill(c, w, h, .82, .03, 1.8, .6, '#b0d493', '#86ba68', 'rgba(255, 255, 255, .35)');
     });
     for (let k = 0; k < 6; k++) {
       const q = ((t * .2 + k / 6) % 1), r = u * (.03 + q * .07);
@@ -6648,7 +6708,7 @@ defScene({ id: 'dino', name: 'Dino Land', emoji: '🦕',
     put(c, PTERO_WING, u * .16, u * .02, -u * .012, { sx: -1, rot: -.75 + .7 * Math.sin(t * 5 - .3), a: .75 });
     put(c, PTERO, u * .2, 0, 0); put(c, PTERO_WING, u * .19, -u * .005, -u * .004, { sx: -1, rot: -.7 + .7 * sw }); c.restore();
     still(c, 'dino:front', w, h, (c) => {
-      hill(c, w, h, .9, .025, 2.7, 2, '#8fd86a', '#4fae3a');
+      turf(c, 'dino/ground-tile', hill(c, w, h, .9, .025, 2.7, 2, '#86c064', '#5fa046'), w, h, u);
       put(c, FERN, u * .13, w * .93, edgeY(front, w * .93) + u * .02);
       put(c, EGG('blue'), u * .055, w * .3, edgeY(front, w * .3) + u * .015); put(c, EGG('pink'), u * .048, w * .335, edgeY(front, w * .335) + u * .018, { rot: .25 });
       put(c, EGG('mint'), u * .05, w * .28, edgeY(front, w * .28) + u * .03, { rot: -.2 });
@@ -6662,9 +6722,9 @@ defScene({ id: 'candy', name: 'Candyland', emoji: '🍭',
   init: (r) => ({ sweets: Array.from({ length: 8 }, (_, k) => ({ m: ['wrap:pink', 'donut', 'cupcake', 'wrap:blue', 'icecream', 'wrap:yellow', 'donut', 'lolli:rainbow'][k], x: .08 + r() * .84, y: .06 + r() * .5, p: r() * TAU, s: .09 + r() * .04 })),
     clouds: [{ x: .2, y: .1, s: .26, v: .01 }, { x: .7, y: .2, s: .2, v: .014 }] }),
   draw(c, w, h, t, D, u) {
-    still(c, 'candy:back', w, h, (c) => vfill(c, w, h, [[0, '#ffd3ef'], [.6, '#efd8ff'], [1, '#dccbff']]));
+    still(c, 'candy:back', w, h, (c) => backdrop(c, 'candy', w, h, [[0, '#ffd3ef'], [.6, '#efd8ff'], [1, '#dccbff']]));
     /* the drifting polka dots: one fill per colour */
-    const gap = u * .12, dr = u * .014, off = (t * u * .01) % gap, cols = ['rgba(255,255,255,.55)', 'rgba(255,150,210,.35)', 'rgba(150,200,255,.35)'];
+    const gap = u * .12, dr = u * .014, off = (t * u * .01) % gap, cols = ['rgba(255,255,255,.4)', 'rgba(240,170,210,.28)', 'rgba(170,200,235,.28)'];
     for (let ci = 0; ci < 3; ci++) {
       c.fillStyle = cols[ci]; c.beginPath();
       for (let y = -gap, row = 0; y < h + gap; y += gap, row++) for (let x = -gap + (row % 2) * gap / 2, k = 0; x < w + gap; x += gap, k++) if ((row + k) % 3 === ci) { c.moveTo(x + off + dr, y + off); c.arc(x + off, y + off, dr, 0, TAU); }
@@ -6672,15 +6732,15 @@ defScene({ id: 'candy', name: 'Candyland', emoji: '🍭',
     }
     for (const k of D.clouds) put(c, CLOUD('candy'), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u), k.y * h);
     still(c, 'candy:hills', w, h, (c) => {
-      const hill2 = hill(c, w, h, .8, .04, 1.5, 1, '#c9f2e0', '#8fdcc0');
+      const hill2 = hill(c, w, h, .8, .04, 1.5, 1, '#c6e4d8', '#97cdb9'); inkEdge(c, hill2, u);
       put(c, CANE, u * .12, w * .2, edgeY(hill2, w * .2) + u * .04); put(c, CANE, u * .1, w * .76, edgeY(hill2, w * .76) + u * .04, { sx: -1 });
-      const front = hill(c, w, h, .88, .03, 2.2, .3, '#ffd1ea', '#ff9ac8');
+      const front = hill(c, w, h, .88, .03, 2.2, .3, '#f3b3d0', '#d98bb2'); turf(c, 'candy/ground-tile', front, w, h, u, false);
       c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(0, edgeY(front, 0));
       for (let x = 0; x <= w; x += u * .04) { const y = edgeY(front, x), d = (Math.sin(x * 9.1 / u) + 1) * u * .02 + u * .008; c.lineTo(x, y); c.quadraticCurveTo(x + u * .01, y + d * 1.3, x + u * .02, y + u * .004); }
-      c.lineTo(w, edgeY(front, w) - u * .012); c.lineTo(0, edgeY(front, 0) - u * .012); c.closePath(); c.fill();
+      c.lineTo(w, edgeY(front, w) - u * .012); c.lineTo(0, edgeY(front, 0) - u * .012); c.closePath(); c.fill(); c.strokeStyle = 'rgba(27, 27, 58, .22)'; c.lineWidth = Math.max(1, u * .003); c.stroke();
       for (const [x, v] of [[.32, 'red'], [.4, 'green'], [.6, 'purple'], [.67, 'orange']]) put(c, GUMDROP(v), u * .09, x * w, edgeY(front, x * w) + u * .02);
       for (const [x, y] of [[.1, .74], [.9, .72]]) {
-        c.fillStyle = '#fff'; c.strokeStyle = 'rgba(200, 120, 170, .6)'; c.lineWidth = Math.max(1, u * .004);
+        c.fillStyle = '#fff'; c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(1, u * .007);
         c.beginPath(); c.rect(x * w - u * .008, y * h, u * .016, h); c.fill(); c.stroke();
       }
     });
@@ -6696,12 +6756,12 @@ defScene({ id: 'party', name: 'Party Time', emoji: '🎉',
     balloons: Array.from({ length: 9 }, () => ({ x: r(), y: r(), v: .03 + r() * .04, s: .08 + r() * .05, p: r() * TAU, col: r.pick(['red', 'yellow', 'blue', 'green', 'orange', 'pink', 'purple']) })),
     bits: Array.from({ length: 50 }, () => ({ x: r(), y: r(), v: .03 + r() * .05, rot: r() * TAU, vr: r.range(-3, 3), s: .01 + r() * .012, k: r.int(3), p: r() * TAU, col: r.pick(['#ffffff', '#ffd23f', '#3ddc4c', '#2fb8ff', '#ff5fa2', '#b45cff']) })) }),
   draw(c, w, h, t, D, u) {
-    still(c, 'party:back', w, h, (c) => vfill(c, w, h, [[0, '#6a35d8'], [.55, '#b23fc0'], [1, '#ff5fa2']]));
+    still(c, 'party:back', w, h, (c) => backdrop(c, 'party', w, h, [[0, '#6a35d8'], [.55, '#b23fc0'], [1, '#ff5fa2']]));
     /* four disco beams sweeping from the top, fading out before the floor */
     for (let k = 0; k < 4; k++) {
       const a = Math.sin(t * .5 + k * 1.7) * .5 + (k - 1.5) * .35, x0 = w * (.2 + k * .2), L = h * .85;
       c.save(); c.translate(x0, -u * .05); c.rotate(a);
-      const bg = c.createLinearGradient(0, 0, 0, L); bg.addColorStop(0, ['rgba(255,240,120,.28)', 'rgba(120,220,255,.25)', 'rgba(255,140,220,.25)', 'rgba(150,255,170,.22)'][k]); bg.addColorStop(1, 'rgba(255,255,255,0)');
+      const bg = c.createLinearGradient(0, 0, 0, L); bg.addColorStop(0, ['rgba(255,240,180,.13)', 'rgba(170,220,255,.13)', 'rgba(255,180,220,.13)', 'rgba(180,255,200,.12)'][k]); bg.addColorStop(1, 'rgba(255,255,255,0)');
       c.fillStyle = bg; c.beginPath(); c.moveTo(-u * .02, 0); c.lineTo(u * .02, 0); c.lineTo(u * .15, L); c.lineTo(-u * .15, L); c.fill(); c.restore();
     }
     /* confetti: every piece of one colour goes into one path (pieces turned by hand, no save/restore each) */
@@ -6740,10 +6800,10 @@ defScene({ id: 'magic', name: 'Magic Castle', emoji: '🏰',
   draw(c, w, h, t, D, u) {
     const mx = w * .15, my = h * .2, mr = u * .2;
     still(c, 'magic:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#1c1452'], [.5, '#4a2a8f'], [1, '#8a4fc0']]);
-      glow(c, w * .5, h * .95, u * .9, '255, 160, 230', .35);
+      backdrop(c, 'magic', w, h, [[0, '#1c1452'], [.5, '#4a2a8f'], [1, '#8a4fc0']]);
+      glow(c, w * .5, h * .95, u * .8, '230, 180, 225', .2);
     });
-    c.save(); c.globalAlpha = .35;
+    c.save(); c.globalAlpha = .16;
     for (let k = 0; k < 3; k++) { c.fillStyle = ['rgba(120, 255, 200, .5)', 'rgba(150, 180, 255, .5)', 'rgba(255, 150, 230, .45)'][k]; c.beginPath(); c.moveTo(0, h * (.2 + k * .06));
       for (let x = 0; x <= w; x += w / 20) c.lineTo(x, h * (.2 + k * .06) + Math.sin(x / w * 6 + t * .4 + k) * h * .04); for (let x = w; x >= 0; x -= w / 20) c.lineTo(x, h * (.26 + k * .06) + Math.sin(x / w * 6 + t * .4 + k + .5) * h * .05); c.fill(); }
     c.restore();
@@ -6754,8 +6814,8 @@ defScene({ id: 'magic', name: 'Magic Castle', emoji: '🏰',
     const q = (t % 7) / 1;
     if (q < 1) { const sx = w * (.55 + .35 * q), sy = h * (.05 + .15 * q), tl = u * .18; const sg = c.createLinearGradient(sx, sy, sx - tl, sy - tl * .45); sg.addColorStop(0, 'rgba(255,255,255,.95)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); c.strokeStyle = sg; c.lineWidth = u * .007; c.lineCap = 'round'; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx - tl, sy - tl * .45); c.stroke(); }
     still(c, 'magic:castle', w, h, (c) => {
-      const hl = hill(c, w, h, .9, .05, 1, 0, '#6a4fc0', '#3a2580', 'rgba(255, 200, 255, .5)');
-      put(c, CASTLE, u * .72, w * .5, edgeY(hl, w * .5) + u * .02);
+      const hl = hill(c, w, h, .9, .05, 1, 0, '#5b4a98', '#453780'); turf(c, 'magic/ground-tile', hl, w, h, u);
+      put(c, dusk(CASTLE), u * .72, w * .5, edgeY(hl, w * .5) + u * .02);
     });
     for (const s of D.sparks) twinkle(c, s.x * w, loopY(s.y, -s.v * u, t, h, 10), s.s * u, s.col, .3 + .7 * (.5 + .5 * Math.sin(t * 2.2 + s.p)));
     const fx = (.5 + .36 * Math.sin(t * .4)) * w, fy = (.3 + .1 * Math.sin(t * .8)) * h, dir = Math.cos(t * .4) >= 0 ? 1 : -1;
@@ -6831,24 +6891,24 @@ defScene({ id: 'pirate', name: 'Pirate Cove', emoji: '🏴‍☠️',
   draw(c, w, h, t, D, u) {
     const sea = h * .62;
     still(c, 'pirate:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#2aa9e6'], [.4, '#8fdcf2'], [.62, '#ffeec2'], [1, '#ffeec2']]);
-      glow(c, w * .8, h * .18, u * .5, '255, 250, 200', .9);
-      c.fillStyle = '#fff7c2'; c.beginPath(); c.arc(w * .8, h * .18, u * .07, 0, TAU); c.fill();
+      backdrop(c, 'pirate', w, h, [[0, '#2aa9e6'], [.4, '#8fdcf2'], [.62, '#ffeec2'], [1, '#ffeec2']]);
+      glow(c, w * .8, h * .18, u * .5, '255, 250, 220', .5);
+      c.fillStyle = '#fbf0c8'; c.beginPath(); c.arc(w * .8, h * .18, u * .07, 0, TAU); c.fill();
       /* a far island with its palms */
-      c.fillStyle = '#4aa89a'; c.beginPath(); c.moveTo(w * .62, sea + 2); c.quadraticCurveTo(w * .72, sea - u * .14, w * .84, sea - u * .05); c.quadraticCurveTo(w * .92, sea - u * .02, w * .97, sea + 2); c.closePath(); c.fill();
-      c.globalAlpha = .55; put(c, PALM_DARK, u * .14, w * .72, sea - u * .07); put(c, PALM_DARK, u * .1, w * .78, sea - u * .065, { sx: -1 }); c.globalAlpha = 1;
-      c.fillStyle = lg(c, 0, sea, 0, h, [[0, '#35c3d6'], [.5, '#1d86c4'], [1, '#155a9e']]); c.fillRect(0, sea, w, h - sea);
+      c.fillStyle = '#9cc0b4'; c.beginPath(); c.moveTo(w * .62, sea + 2); c.quadraticCurveTo(w * .72, sea - u * .14, w * .84, sea - u * .05); c.quadraticCurveTo(w * .92, sea - u * .02, w * .97, sea + 2); c.closePath(); c.fill();
+      c.globalAlpha = .4; put(c, PALM_DARK, u * .14, w * .72, sea - u * .07); put(c, PALM_DARK, u * .1, w * .78, sea - u * .065, { sx: -1 }); c.globalAlpha = 1;
+      c.fillStyle = lg(c, 0, sea, 0, h, [[0, '#93c6cf'], [.5, '#5c9ab8'], [1, '#3f7098']]); c.fillRect(0, sea, w, h - sea);
     });
     for (const k of D.clouds) put(c, CLOUD('day'), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u), k.y * h);
     for (const b of D.gulls) bird(c, loopX(b.x, b.v * u, t, w, u * .1), b.y * h + Math.sin(t * 1.3 + b.p) * u * .01, b.s * u, 'blue', t, b.p);
-    waves(c, w, h, sea + u * .03, u * .008, u * .22, t * 1.1, 'rgba(46, 170, 214, .9)', 'rgba(255, 255, 255, .55)');
+    waves(c, w, h, sea + u * .03, u * .008, u * .22, t * 1.1, 'rgba(124, 184, 200, .92)', 'rgba(255, 255, 255, .5)');
     const bob = Math.sin(t * 1.3);
     put(c, SHIP, u * .36, loopX(.2, u * .018, t, w, u * .3), sea + u * .1 + bob * u * .006, { rot: bob * .035 });
-    waves(c, w, h, sea + u * .1, u * .011, u * .3, -t * 1.3 + 1, 'rgba(29, 134, 196, .92)', 'rgba(255, 255, 255, .6)');
+    waves(c, w, h, sea + u * .1, u * .011, u * .3, -t * 1.3 + 1, 'rgba(92, 154, 184, .94)', 'rgba(255, 255, 255, .5)');
     /* a shark keeps an eye on the treasure */
     const fx = w * (.6 + .22 * Math.sin(t * .35)), fy = sea + u * .19, fd = Math.cos(t * .35) >= 0 ? 1 : -1, fs = u * .05;
-    c.fillStyle = '#5b6f8f'; c.beginPath(); c.moveTo(fx - fd * fs * .7, fy + fs * .2); c.quadraticCurveTo(fx - fd * fs * .1, fy - fs * .6, fx + fd * fs * .25, fy - fs * 1.1); c.quadraticCurveTo(fx + fd * fs * .3, fy - fs * .3, fx + fd * fs * .7, fy + fs * .2); c.closePath(); c.fill();
-    waves(c, w, h, sea + u * .2, u * .013, u * .38, t * 1.5 + 2, 'rgba(24, 104, 176, .95)', 'rgba(255, 255, 255, .5)');
+    c.fillStyle = '#5b6f8f'; c.beginPath(); c.moveTo(fx - fd * fs * .7, fy + fs * .2); c.quadraticCurveTo(fx - fd * fs * .1, fy - fs * .6, fx + fd * fs * .25, fy - fs * 1.1); c.quadraticCurveTo(fx + fd * fs * .3, fy - fs * .3, fx + fd * fs * .7, fy + fs * .2); c.closePath(); c.fill(); c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(1, u * .005); c.lineJoin = 'round'; c.stroke();
+    waves(c, w, h, sea + u * .2, u * .013, u * .38, t * 1.5 + 2, 'rgba(68, 122, 160, .96)', 'rgba(255, 255, 255, .45)');
     c.lineCap = 'round'; c.lineWidth = Math.max(1, u * .005);
     for (const s of D.glints) {
       const y = sea + (h - sea) * (.08 + .8 * s.y), x = s.x * w + Math.sin(t + s.p) * u * .01;
@@ -6857,13 +6917,15 @@ defScene({ id: 'pirate', name: 'Pirate Cove', emoji: '🏴‍☠️',
     /* the beach in the corner, with the treasure */
     still(c, 'pirate:front', w, h, (c) => {
       c.beginPath(); c.moveTo(0, h * .84); c.bezierCurveTo(w * .14, h * .8, w * .26, h * .9, w * .4, h + 2); c.lineTo(0, h + 2); c.closePath();
-      c.fillStyle = lg(c, 0, h * .8, 0, h, [[0, '#ffe9a8'], [1, '#f2c66b']]); c.fill(); c.strokeStyle = 'rgba(255, 255, 255, .7)'; c.lineWidth = Math.max(1, u * .008); c.stroke();
+      c.fillStyle = lg(c, 0, h * .8, 0, h, [[0, '#f6e2b8'], [1, '#e2c48e']]); c.fill(); const grain = toyPic('2d/pirate/ground-tile.webp');
+      if (toyReady(grain)) { const pat = c.createPattern(grain, 'repeat'), k = u * .4 / grain.naturalWidth; try { pat.setTransform(new DOMMatrix([k, 0, 0, k, 0, 0])); } catch (e) { /* ignore */ } c.fillStyle = pat; c.fill(); }
+      c.strokeStyle = 'rgba(27, 27, 58, .35)'; c.lineWidth = Math.max(1, u * .005); c.stroke();
       put(c, CHEST, u * .2, w * .1, h * .965, { rot: -.05 });
     });
     glow(c, w * .1, h * .88, u * .14, '255, 220, 90', .35 + .15 * Math.sin(t * 3));
     for (let k = 0; k < 3; k++) twinkle(c, w * .1 + (k - 1) * u * .055, h * .86 - (k % 2) * u * .03, u * .016, '#fff', .5 + .5 * Math.sin(t * 4 + k * 2.1));
     const cx = w * (.24 + .05 * Math.sin(t * .7));
-    put(c, CRAB, u * .08, cx, h * .955, { rot: Math.sin(t * 9) * .08 });
+    put(c, TOY.CRAB, u * .08, cx, h * .955, { rot: Math.sin(t * 9) * .08 });
     /* the parrot crosses the sky */
     const px = loopX(.7, -u * .07, t, w, u * .15), py = h * .3 + Math.sin(t * 1.1) * u * .03, ps = u * .1;
     c.save(); c.translate(px, py); c.scale(-1, 1);
@@ -6957,24 +7019,24 @@ defScene({ id: 'safari', name: 'Safari', emoji: '🦁',
   draw(c, w, h, t, D, u) {
     const back = hillEdge(w, h, .72, .04, 1.2, .8), front = hillEdge(w, h, .88, .03, 1.8, 2.4);
     still(c, 'safari:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#ff8f3d'], [.4, '#ffc15c'], [.72, '#fff0b0'], [1, '#fff0b0']]);
-      const sx = w * .62, sy = h * .5; glow(c, sx, sy, u * .65, '255, 250, 210', .9);
-      c.fillStyle = '#fffbe0'; c.beginPath(); c.arc(sx, sy, u * .15, 0, TAU); c.fill();
-      hill(c, w, h, .64, .05, 2.4, 1.1, '#d18f9c', '#e8b08f');
-      hill(c, w, h, .72, .04, 1.2, .8, '#e9c75c', '#d9a83e', 'rgba(255, 240, 180, .8)');
+      backdrop(c, 'safari', w, h, [[0, '#ff8f3d'], [.4, '#ffc15c'], [.72, '#fff0b0'], [1, '#fff0b0']]);
+      const sx = w * .62, sy = h * .5; glow(c, sx, sy, u * .5, '255, 250, 225', .5);
+      c.fillStyle = '#fbf3dc'; c.beginPath(); c.arc(sx, sy, u * .15, 0, TAU); c.fill();
+      hill(c, w, h, .64, .05, 2.4, 1.1, '#dcc0b0', '#e2c8a8');
+      hill(c, w, h, .72, .04, 1.2, .8, '#e3cf94', '#cbb06c', 'rgba(255, 246, 214, .5)');
       for (const [x, s] of [[.08, .3], [.46, .2], [.94, .36]]) put(c, ACACIA, s * u, x * w, edgeY(back, x * w) + u * .02);
     });
     for (const b of D.birds) bird(c, loopX(b.x, b.v * u, t, w, u * .1), b.y * h + Math.sin(t * 1.2 + b.p) * u * .012, b.s * u, 'red', t, b.p);
     const ex = w * .24, gx = w * .8;
     put(c, ELEPHANT, u * .3, ex, edgeY(back, ex) + u * .09, { rot: Math.sin(t * .9) * .02 });
     put(c, GIRAFFE, u * .27, gx, edgeY(back, gx) + u * .1, { rot: Math.sin(t * .7 + 1) * .025 });
-    grassFringe(c, front, w, h, u, '#a9c244', t);
-    still(c, 'safari:front', w, h, (c) => hill(c, w, h, .88, .03, 1.8, 2.4, '#b9cf52', '#86a52e'));
+    grassFringe(c, front, w, h, u, '#c6c06a', t);
+    still(c, 'safari:front', w, h, (c) => turf(c, 'safari/ground-tile', hill(c, w, h, .88, .03, 1.8, 2.4, '#bdb75c', '#97913f'), w, h, u, false));
     const lx = w * (.5 + .3 * Math.sin(t * .13));
     put(c, LION, u * .2, lx, edgeY(front, lx) + u * .05, { rot: Math.sin(t * 5) * .03, sx: Math.cos(t * .13) >= 0 ? 1 : -1 });
     /* the monkey swings on a vine */
     const vx = w * .1, a = Math.sin(t * 1.5) * .38, L = h * .2, hx = vx + Math.sin(a) * L, hy = Math.cos(a) * L;
-    c.strokeStyle = '#4a8a2a'; c.lineWidth = Math.max(1.5, u * .008); c.lineCap = 'round'; c.beginPath(); c.moveTo(vx, -2); c.lineTo(hx, hy); c.stroke();
+    c.lineCap = 'round'; c.beginPath(); c.moveTo(vx, -2); c.lineTo(hx, hy); c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(2.5, u * .015); c.stroke(); c.strokeStyle = '#4a8a2a'; c.lineWidth = Math.max(1.5, u * .008); c.stroke();
     put(c, MONKEY, u * .17, hx, hy, { rot: -a });
     c.fillStyle = 'rgba(255, 250, 210, .7)'; c.beginPath();
     for (const m of D.motes) blob(c, m.x * w + Math.sin(t * .5 + m.p) * u * .04, m.y * h + Math.cos(t * .4 + m.p) * u * .03, m.s * u);
@@ -7025,8 +7087,15 @@ function spookyTree(c, x, y, s) {
   const br = (x0, y0, x1, y1, lw) => { c.lineWidth = lw * s; c.beginPath(); c.moveTo(x + x0 * s, y + y0 * s); c.quadraticCurveTo(x + ((x0 + x1) / 2 + .04) * s, y + (y0 + y1) / 2 * s, x + x1 * s, y + y1 * s); c.stroke(); };
   br(0, 0, .02, -.5, .09); br(.02, -.5, -.22, -.82, .05); br(.02, -.5, .26, -.8, .05); br(-.1, -.66, -.3, -.64, .025); br(.14, -.66, .2, -.98, .025); br(-.22, -.82, -.2, -1.02, .02); br(.26, -.8, .42, -.86, .02); br(.01, -.3, .2, -.42, .03);
 }
+const SPOOKY_TREE = model('spooky-tree', 1.05, (g) => spookyTree(g, .5, 1.05, 1), .5, 1);
 /* a bat, drawn afresh every frame so its wings can beat (f runs from -1 to 1) */
+const BAT = model('bat', 1.2, () => {}), BAT_WING = model('bat-wing', .85, () => {}, .02, .235);
 function bat(c, x, y, s, f) {
+  if (toyReady(toyPic('2d/spooky/bat.webp')) && toyReady(toyPic('2d/spooky/bat-wing.webp'))) {
+    const p = s * .56;
+    for (const d of [-1, 1]) put(c, BAT_WING, p * 1.6, x + d * p * .2, y - p * .08, { sx: d, rot: -d * f * .45 });
+    put(c, BAT, p, x, y); return;
+  }
   const wy = f * s * .5;
   c.beginPath();
   for (const d of [-1, 1]) {
@@ -7048,16 +7117,16 @@ defScene({ id: 'spooky', name: 'Spooky Night', emoji: '👻',
   draw(c, w, h, t, D, u) {
     const back = hillEdge(w, h, .76, .06, 1.3, 2.2), front = hillEdge(w, h, .9, .03, 2.1, .6), hx = w * .24, hy = edgeY(back, hx) + u * .02;
     still(c, 'spooky:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#150b3a'], [.45, '#3d1f78'], [.78, '#8a3f95'], [1, '#8a3f95']]);
-      glow(c, w * .8, h * .2, u * .5, '255, 240, 180', .5);
+      backdrop(c, 'spooky', w, h, [[0, '#150b3a'], [.45, '#3d1f78'], [.78, '#8a3f95'], [1, '#8a3f95']]);
+      glow(c, w * .8, h * .2, u * .42, '255, 240, 190', .3);
       put(c, MOON, u * .26, w * .8, h * .2);
     });
     for (const s of D.stars) twinkle(c, s.x * w, s.y * h, s.s * u, '#fff', .3 + .7 * (.5 + .5 * Math.sin(t * 2 + s.p)));
     for (const k of D.clouds) put(c, CLOUD('night'), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u), k.y * h, { a: .85 });
     still(c, 'spooky:mid', w, h, (c) => {
-      hill(c, w, h, .76, .06, 1.3, 2.2, '#2b1757', '#1d0f3d', 'rgba(150, 110, 220, .5)');
+      hill(c, w, h, .76, .06, 1.3, 2.2, '#3a2c60', '#251b42', 'rgba(150, 125, 200, .35)');
       put(c, HAUNT, u * .3, hx, hy);
-      spookyTree(c, w * .9, edgeY(back, w * .9) + u * .02, u * .3);
+      put(c, SPOOKY_TREE, u * .3, w * .9, edgeY(back, w * .9) + u * .02);
     });
     glow(c, hx, hy - u * .1, u * .22, '255, 200, 80', .16 + .08 * Math.sin(t * 5) * Math.sin(t * 1.7));
     c.fillStyle = '#120a24';
@@ -7073,7 +7142,7 @@ defScene({ id: 'spooky', name: 'Spooky Night', emoji: '👻',
     for (let k = 0; k < 4; k++) for (const d of [-1, 1]) { const a = (k - 1.5) * .45; c.moveTo(spx, spy); c.quadraticCurveTo(spx + d * sr * 1.8, spy + Math.sin(a) * sr * 2 - sr, spx + d * sr * 2.4, spy + Math.sin(a) * sr * 2.6 + sr * .6); }
     c.stroke(); c.fillStyle = '#120a24'; c.beginPath(); c.arc(spx, spy, sr, 0, TAU); c.fill();
     still(c, 'spooky:front', w, h, (c) => {
-      hill(c, w, h, .9, .03, 2.1, .6, '#1f1142', '#0f0722', 'rgba(150, 110, 220, .45)');
+      turf(c, 'spooky/ground-tile', hill(c, w, h, .9, .03, 2.1, .6, '#2f2450', '#1f1738'), w, h, u);
       for (const [x, s] of [[.08, .13], [.17, .09], [.6, .1]]) put(c, PUMPKIN, s * u, x * w, edgeY(front, x * w) + u * .035);
     });
     for (const [x, s, p] of [[.08, .13, 0], [.17, .09, 2], [.6, .1, 4]]) glow(c, x * w, edgeY(front, x * w) - s * u * .25, s * u * .9, '255, 190, 60', .2 + .12 * Math.sin(t * 6 + p) * Math.sin(t * 2.3 + p));
@@ -7111,44 +7180,44 @@ defScene({ id: 'cinema', name: 'Movie Night', emoji: '🎬',
     pops: Array.from({ length: 7 }, () => ({ x: r(), p: r(), s: .014 + r() * .01 })) }),
   draw(c, w, h, t, D, u) {
     const cw = Math.min(w * .2, u * .3), floor = h * .9;
-    still(c, 'cinema:back', w, h, (c) => ellipseFill(c, w, h, w * .5, h * .45, w * .7, h * .8, [[0, '#3a2a8a'], [.6, '#1c1450'], [1, '#0c0828']]));
+    still(c, 'cinema:back', w, h, (c) => backdrop(c, 'cinema', w, h, [[0, '#1c1450'], [.45, '#3a2a8a'], [1, '#0c0828']]));
     for (const s of D.stars) twinkle(c, s.x * w, s.y * h, s.s * u, s.col, .25 + .75 * (.5 + .5 * Math.sin(t * 2.2 + s.p)));
     /* searchlights cross behind the curtains */
     for (let k = 0; k < 4; k++) {
       const left = k < 2, a = (left ? 1 : -1) * (.5 + .28 * Math.sin(t * .6 + k * 1.9) + (k % 2 ? .3 : 0)), L = h * 1.15;
       c.save(); c.translate(left ? cw * .8 : w - cw * .8, floor); c.rotate(a);
-      const bg = c.createLinearGradient(0, 0, 0, -L); bg.addColorStop(0, 'rgba(255, 244, 200, .36)'); bg.addColorStop(1, 'rgba(255, 244, 200, 0)');
+      const bg = c.createLinearGradient(0, 0, 0, -L); bg.addColorStop(0, 'rgba(255, 244, 214, .15)'); bg.addColorStop(1, 'rgba(255, 244, 200, 0)');
       c.fillStyle = bg; c.beginPath(); c.moveTo(-u * .012, 0); c.lineTo(u * .012, 0); c.lineTo(u * .13, -L); c.lineTo(-u * .13, -L); c.fill(); c.restore();
     }
     still(c, 'cinema:front', w, h, (c) => {
       /* the stage, and its row of footlights */
-      c.fillStyle = lg(c, 0, floor, 0, h, [[0, '#a8632c'], [1, '#5a2f12']]); c.fillRect(0, floor, w, h - floor);
+      c.fillStyle = lg(c, 0, floor, 0, h, [[0, '#a56c42'], [1, '#835030']]); c.fillRect(0, floor, w, h - floor); turf(c, 'cinema/ground-tile', [[0, floor], [w, floor]], w, h, u);
       c.fillStyle = '#ffd23f'; c.fillRect(0, floor, w, Math.max(1.5, u * .008));
       const n = Math.max(5, Math.round(w / (u * .16)));
       for (let k = 0; k < n; k++) { const x = (k + .5) * w / n; glow(c, x, floor, u * .07, '255, 230, 140', .55); c.fillStyle = '#fff6c2'; c.beginPath(); c.arc(x, floor, u * .012, Math.PI, 0); c.fill(); }
       /* the curtains, tied back */
-      const folds = [[0, '#6b0c1a'], [.15, '#d9303f'], [.3, '#8a1424'], [.5, '#e03a4a'], [.68, '#8f1626'], [.85, '#d22a3c'], [1, '#7a0f1e']];
+      const folds = [[0, '#6e2430'], [.15, '#bd4450'], [.3, '#81303c'], [.5, '#c44e5a'], [.68, '#84323e'], [.85, '#b8424e'], [1, '#6e2430']];
       for (const d of [1, -1]) {
         const x0 = d > 0 ? 0 : w, X = (q) => x0 + d * cw * q;
         c.beginPath(); c.moveTo(x0, -2); c.lineTo(X(1), -2); c.bezierCurveTo(X(1.06), h * .3, X(.9), h * .5, X(.34), h * .62); c.bezierCurveTo(X(.5), h * .75, X(.62), h * .9, X(.56), h + 2); c.lineTo(x0, h + 2); c.closePath();
-        c.fillStyle = lg(c, x0, 0, X(1), 0, folds); c.fill(); c.strokeStyle = 'rgba(60, 5, 15, .6)'; c.lineWidth = Math.max(1, u * .005); c.stroke();
-        c.fillStyle = '#ffd23f'; c.strokeStyle = '#a87a00'; c.lineWidth = Math.max(1, u * .004); c.beginPath(); c.ellipse(X(.2), h * .625, cw * .2, u * .014, d * .12, 0, TAU); c.fill(); c.stroke();
+        c.fillStyle = lg(c, x0, 0, X(1), 0, folds); c.fill(); c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(1, u * .008); c.stroke();
+        c.fillStyle = '#ffd23f'; c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(1, u * .006); c.beginPath(); c.ellipse(X(.2), h * .625, cw * .2, u * .014, d * .12, 0, TAU); c.fill(); c.stroke();
         c.beginPath(); c.moveTo(X(.3), h * .63); c.lineTo(X(.26), h * .72); c.lineTo(X(.36), h * .72); c.closePath(); c.fill(); c.stroke();
       }
       /* the scalloped top */
       const m = Math.max(4, Math.round(w / (u * .26))), sw = w / m, sh = u * .1;
       for (let k = 0; k < m; k++) {
         c.beginPath(); c.moveTo(k * sw, -2); c.lineTo(k * sw, sh * .5); c.quadraticCurveTo((k + .5) * sw, sh * 1.5, (k + 1) * sw, sh * .5); c.lineTo((k + 1) * sw, -2); c.closePath();
-        c.fillStyle = lg(c, k * sw, 0, (k + 1) * sw, 0, [[0, '#8a1424'], [.5, '#e03a4a'], [1, '#8a1424']]); c.fill();
+        c.fillStyle = lg(c, k * sw, 0, (k + 1) * sw, 0, [[0, '#81303c'], [.5, '#c44e5a'], [1, '#81303c']]); c.fill(); c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(2.5, u * .019); c.stroke();
         c.strokeStyle = '#ffd23f'; c.lineWidth = Math.max(1.5, u * .009); c.beginPath(); c.moveTo(k * sw, sh * .5); c.quadraticCurveTo((k + .5) * sw, sh * 1.5, (k + 1) * sw, sh * .5); c.stroke();
       }
     });
     /* popcorn pops out of the happy tub; the clapperboard claps */
     const px = cw + u * .12, ps = u * .19, hop = Math.abs(Math.sin(t * 3)) * u * .012;
-    c.fillStyle = '#fffdf0'; c.strokeStyle = '#d9a441'; c.lineWidth = Math.max(1, u * .003);
+    c.fillStyle = '#fffdf0'; c.strokeStyle = '#1b1b3a'; c.lineWidth = Math.max(2, u * .008);
     for (const p of D.pops) {
       const q = (t * .6 + p.p) % 1, x = px + (p.x - .5) * u * .34 * q, y = h * .99 - ps * 1.05 - Math.sin(q * Math.PI) * u * .2 + q * u * .1, r = p.s * u;
-      c.globalAlpha = 1 - q * q; c.beginPath(); blob(c, x, y, r); blob(c, x + r * .9, y + r * .3, r * .8); blob(c, x - r * .7, y + r * .5, r * .75); c.fill(); c.stroke();
+      c.globalAlpha = 1 - q * q; c.beginPath(); blob(c, x, y, r); blob(c, x + r * .9, y + r * .3, r * .8); blob(c, x - r * .7, y + r * .5, r * .75); c.stroke(); c.fill();
     }
     c.globalAlpha = 1;
     put(c, POPCORN, ps, px, h * .99 - hop, { rot: Math.sin(t * 3) * .03 });
@@ -7201,24 +7270,24 @@ defScene({ id: 'train', name: 'Choo-Choo Train', emoji: '🚂',
     const back = hillEdge(w, h, .66, .06, 1.5, .4), mid = hillEdge(w, h, .76, .045, 2.2, 2), track = hillEdge(w, h, .88, .022, 1.6, 1.1);
     const mx = w * .74, my = edgeY(back, mx) + u * .02, mh = u * .2;
     still(c, 'train:back', w, h, (c) => {
-      vfill(c, w, h, [[0, '#4fb4ff'], [.5, '#a8e0ff'], [.8, '#e8f8ff'], [1, '#e8f8ff']]);
-      glow(c, w * .14, h * .16, u * .42, '255, 250, 200', .9); c.fillStyle = '#ffe27a'; c.beginPath(); c.arc(w * .14, h * .16, u * .075, 0, TAU); c.fill();
-      hill(c, w, h, .66, .06, 1.5, .4, '#9be0c0', '#6cc79e', 'rgba(255, 255, 255, .6)');
+      backdrop(c, 'train', w, h, [[0, '#4fb4ff'], [.5, '#a8e0ff'], [.8, '#e8f8ff'], [1, '#e8f8ff']]);
+      glow(c, w * .14, h * .16, u * .42, '255, 250, 220', .5); c.fillStyle = '#fbeab0'; c.beginPath(); c.arc(w * .14, h * .16, u * .075, 0, TAU); c.fill();
+      hill(c, w, h, .66, .06, 1.5, .4, '#b9d9c6', '#97c4aa', 'rgba(255, 255, 255, .4)');
       /* the windmill's tower */
-      c.beginPath(); c.moveTo(mx - mh * .2, my); c.lineTo(mx - mh * .12, my - mh); c.lineTo(mx + mh * .12, my - mh); c.lineTo(mx + mh * .2, my); c.closePath(); c.fillStyle = lg(c, mx - mh * .2, 0, mx + mh * .2, 0, [[0, '#fffaf0'], [1, '#e6d8c0']]); c.fill(); c.strokeStyle = '#b89a66'; c.lineWidth = Math.max(1, u * .004); c.stroke();
-      c.beginPath(); c.moveTo(mx - mh * .16, my - mh); c.lineTo(mx, my - mh * 1.25); c.lineTo(mx + mh * .16, my - mh); c.closePath(); c.fillStyle = '#e63950'; c.fill();
+      c.beginPath(); c.moveTo(mx - mh * .2, my); c.lineTo(mx - mh * .12, my - mh); c.lineTo(mx + mh * .12, my - mh); c.lineTo(mx + mh * .2, my); c.closePath(); c.fillStyle = lg(c, mx - mh * .2, 0, mx + mh * .2, 0, [[0, '#fffaf0'], [1, '#e6d8c0']]); c.fill(); c.strokeStyle = 'rgba(27, 27, 58, .7)'; c.lineWidth = Math.max(1, u * .005); c.stroke();
+      c.beginPath(); c.moveTo(mx - mh * .16, my - mh); c.lineTo(mx, my - mh * 1.25); c.lineTo(mx + mh * .16, my - mh); c.closePath(); c.fillStyle = '#d9606e'; c.fill(); c.stroke();
       c.fillStyle = '#7a4a2a'; c.fillRect(mx - mh * .05, my - mh * .22, mh * .1, mh * .22);
-      hill(c, w, h, .76, .045, 2.2, 2, '#8fdc6a', '#57b84a', 'rgba(220, 255, 190, .8)');
+      hill(c, w, h, .76, .045, 2.2, 2, '#a9d795', '#7dbb68', 'rgba(240, 255, 225, .4)');
       for (const [x, s, v] of [[.08, .17, 'deep'], [.3, .12, 'green'], [.95, .19, 'green']]) put(c, TREE(v), s * u, x * w, edgeY(mid, x * w) + u * .015);
     });
     /* the sails go round */
     c.save(); c.translate(mx, my - mh * .95); c.rotate(t * .9);
-    for (let k = 0; k < 4; k++) { c.rotate(Math.PI / 2); c.fillStyle = '#fffdf5'; c.strokeStyle = '#b89a66'; c.lineWidth = Math.max(1, u * .003); c.beginPath(); c.rect(mh * .06, -mh * .07, mh * .5, mh * .14); c.fill(); c.stroke(); c.fillStyle = '#7a4a2a'; c.fillRect(0, -mh * .012, mh * .56, mh * .024); }
+    for (let k = 0; k < 4; k++) { c.rotate(Math.PI / 2); c.fillStyle = '#fffdf5'; c.strokeStyle = 'rgba(27, 27, 58, .7)'; c.lineWidth = Math.max(1, u * .004); c.beginPath(); c.rect(mh * .06, -mh * .07, mh * .5, mh * .14); c.fill(); c.stroke(); c.fillStyle = '#7a4a2a'; c.fillRect(0, -mh * .012, mh * .56, mh * .024); }
     c.restore(); c.fillStyle = '#e63950'; c.beginPath(); c.arc(mx, my - mh * .95, mh * .045, 0, TAU); c.fill();
     for (const k of D.clouds) put(c, CLOUD(k.k), k.s * u, loopX(k.x, k.v * u, t, w, k.s * u), k.y * h);
     for (const b of D.birds) bird(c, loopX(b.x, b.v * u, t, w, u * .1), b.y * h + Math.sin(t * 1.3 + b.p) * u * .01, b.s * u, 'blue', t, b.p);
     still(c, 'train:front', w, h, (c) => {
-      hill(c, w, h, .88, .022, 1.6, 1.1, '#7fd45a', '#4aa63c');
+      turf(c, 'train/ground-tile', hill(c, w, h, .88, .022, 1.6, 1.1, '#7cc65c', '#57a83f'), w, h, u);
       for (const f of D.flowers) { const x = f.x * w, y = edgeY(track, x) + (h - edgeY(track, x)) * f.d; c.fillStyle = f.col; c.beginPath(); blob(c, x, y, u * .009); c.fill(); c.fillStyle = '#ffd23f'; c.beginPath(); blob(c, x, y, u * .004); c.fill(); }
       /* sleepers, then the rail on top */
       const line = (dy) => { c.beginPath(); track.forEach((p, i) => (i ? c.lineTo(p[0], p[1] + dy) : c.moveTo(p[0], p[1] + dy))); c.stroke(); };
@@ -9544,6 +9613,7 @@ function want3D(say) {
   });
 }
 function buildSceneTiles() {
+  toyHold = true;
   SCENE_ORDER.forEach((id, k) => {
     const S = SCENES[id], mix = id === 'mix';
     const b = mkTile('scene' + (mix ? ' mix' : '') + (S.three ? ' three' : ''), mix ? 'Mix: new colors every time' : S.name); b.dataset.scene = id; b.style.setProperty('--c', tint(k + 6));
@@ -9555,6 +9625,7 @@ function buildSceneTiles() {
     }
     b.append(sw, tileName(mix ? 'Mix' : S.name)); scenesEl.append(b);
   });
+  toyHold = false;
 }
 scenesEl.addEventListener('click', (e) => {
   const del = e.target.closest('.tile-del'); if (del) { removePhoto(del.dataset.del); return; }

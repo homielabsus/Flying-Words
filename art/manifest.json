@@ -519,60 +519,60 @@
       "variant": "coral",
       "scene": "garden",
       "file": "2d/garden/cosmos-coral.webp",
-      "w": 1024,
-      "h": 1024,
+      "w": 512,
+      "h": 512,
       "ar": 1,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "front",
-      "bytes": 45934
+      "bytes": 20704
     },
     {
       "model": "COSMOS",
       "variant": "lilac",
       "scene": "garden",
       "file": "2d/garden/cosmos-lilac.webp",
-      "w": 1024,
-      "h": 1024,
+      "w": 512,
+      "h": 512,
       "ar": 1,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "front",
-      "bytes": 42082
+      "bytes": 19088
     },
     {
       "model": "COSMOS",
       "variant": "pink",
       "scene": "garden",
       "file": "2d/garden/cosmos-pink.webp",
-      "w": 1024,
-      "h": 1024,
+      "w": 512,
+      "h": 512,
       "ar": 1,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "front",
-      "bytes": 41540
+      "bytes": 19108
     },
     {
       "model": "DAISY",
       "variant": null,
       "scene": "garden",
       "file": "2d/garden/daisy.webp",
-      "w": 1024,
-      "h": 1024,
+      "w": 512,
+      "h": 512,
       "ar": 1,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "front",
-      "bytes": 40106
+      "bytes": 18228
     },
     {
       "model": "FORGETMENOT",
@@ -624,15 +624,15 @@
       "variant": null,
       "scene": "garden",
       "file": "2d/garden/leaf.webp",
-      "w": 1024,
-      "h": 430,
+      "w": 512,
+      "h": 215,
       "ar": 0.42,
       "anchor": [
         0,
         0.5
       ],
       "faces": "front",
-      "bytes": 18786
+      "bytes": 8728
     },
     {
       "model": "PETAL",
@@ -654,75 +654,75 @@
       "variant": null,
       "scene": "garden",
       "file": "2d/garden/sunflower.webp",
-      "w": 1024,
-      "h": 1024,
+      "w": 512,
+      "h": 512,
       "ar": 1,
       "anchor": [
         0.5,
         0.5
       ],
       "faces": "front",
-      "bytes": 54290
+      "bytes": 23554
     },
     {
       "model": "TULIP",
       "variant": "pink",
       "scene": "garden",
       "file": "2d/garden/tulip-pink.webp",
-      "w": 975,
-      "h": 1024,
+      "w": 487,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 30644
+      "bytes": 13840
     },
     {
       "model": "TULIP",
       "variant": "purple",
       "scene": "garden",
       "file": "2d/garden/tulip-purple.webp",
-      "w": 975,
-      "h": 1024,
+      "w": 487,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 29806
+      "bytes": 13314
     },
     {
       "model": "TULIP",
       "variant": "red",
       "scene": "garden",
       "file": "2d/garden/tulip-red.webp",
-      "w": 975,
-      "h": 1024,
+      "w": 487,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 31136
+      "bytes": 13838
     },
     {
       "model": "TULIP",
       "variant": "yellow",
       "scene": "garden",
       "file": "2d/garden/tulip-yellow.webp",
-      "w": 975,
-      "h": 1024,
+      "w": 487,
+      "h": 512,
       "ar": 1.05,
       "anchor": [
         0.5,
         1
       ],
       "faces": "front",
-      "bytes": 34704
+      "bytes": 15792
     },
     {
       "model": "WING",

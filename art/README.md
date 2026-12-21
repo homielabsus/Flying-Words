@@ -76,7 +76,9 @@ one by one:
 | `tools/export_3d.py -- <world>` | builds `blender/3d-<world>.blend`, exports `3d/<world>/*.glb`, renders the poster and preview |
 | `tools/render_looks.py -- <look>` | renders `looks/<look>-tile.webp` or `-ramp.webp` and its 3×3 proof sheet |
 | `tools/check.py` | validates `manifest.json` against the files, `index.html` and the budgets, prints the budget table; exits 1 on a problem |
-| `tools/render_2d.py -- ui_icons [names]` | renders the UI icons in `ui/icons/` (`scenes2d/ui_icons.py`; the first 33 and the mascot are in `scenes2d/test_sea.py`); restore `manifest.json` afterwards |
+| `tools/render_2d.py -- ui_icons` (and `ui_icons_looks`, `ui_icons_more`) | renders the UI icons in `ui/icons/`, drawn in `scenes2d/ui_icons.py` in three groups, one `.blend` each (the first 33 and the mascot are in `scenes2d/test_sea.py`); restore `manifest.json` afterwards |
+| `tools/backplates.py [scenes]` (in Blender) | each 2D scene's calm `backplate.webp` and `ground-tile.webp` (Under the Sea's are made by `test_sea_bg.py`) |
+| `tools/disk_packs.py` | `2d/<scene>/pictures.js`, the scene's pictures as data for a page opened from disk; run it after changing a picture in `2d/` |
 | `tools/icon_rules.py [skip...]` | prints the CSS that maps each UI emoji to its icon, for the Toy Box style block in `index.html` |
 | `tools/design_check.py` | `DESIGN.md` conditions 1 and 3: each scene's word hues against its backplate, and the download budget of the art `index.html` uses; exits 1 on a failure |
 | `tools/viewer.html` | loads any GLB with three@0.128.0 and plays its clips (`?f=3d/robot/robot.glb`) |

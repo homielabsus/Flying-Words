@@ -239,13 +239,13 @@ def wing_parts(v):
 
 
 def sprites():
-    out = [sprite(SCENE, 'DAISY', 'daisy', 1, daisy, px=1024),
-           sprite(SCENE, 'SUNFLOWER', 'sunflower', 1, sunflower, px=1024)]
-    out += [sprite(SCENE, 'TULIP', f'tulip-{v}', 1.05, lambda c, v=v: tulip(v, c), anchor=(.5, 1), px=1024, variant=v,
+    out = [sprite(SCENE, 'DAISY', 'daisy', 1, daisy, px=512),
+           sprite(SCENE, 'SUNFLOWER', 'sunflower', 1, sunflower, px=512)]
+    out += [sprite(SCENE, 'TULIP', f'tulip-{v}', 1.05, lambda c, v=v: tulip(v, c), anchor=(.5, 1), px=512, variant=v,
                    ground=True) for v in TULIP]
-    out += [sprite(SCENE, 'COSMOS', f'cosmos-{v}', 1, lambda c, v=v: cosmos(v, c), px=1024, variant=v) for v in COSMOS]
+    out += [sprite(SCENE, 'COSMOS', f'cosmos-{v}', 1, lambda c, v=v: cosmos(v, c), px=512, variant=v) for v in COSMOS]
     out += [sprite(SCENE, 'FORGETMENOT', f'fmn-{v}', 1, lambda c, v=v: fmn(v, c), px=256, variant=v) for v in FMN]
-    out += [sprite(SCENE, 'LEAF', 'leaf', .42, leaf, anchor=(0, .5), px=1024),
+    out += [sprite(SCENE, 'LEAF', 'leaf', .42, leaf, anchor=(0, .5), px=512),
             sprite(SCENE, 'PETAL', 'petal', .6, petal, px=256, lines=False),
             sprite(SCENE, 'BEE', 'bee', .8, bee, faces='left', parts=bee_parts())]
     out += [sprite(SCENE, 'WING', f'wing-{v}', 1.05, lambda c, v=v: wing(v, c), anchor=(0, .5), variant=v,

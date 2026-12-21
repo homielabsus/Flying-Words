@@ -97,7 +97,23 @@ Each scene's backdrop is a calmer, less saturated version of its old code gradie
 |---|---|---|---|---|
 | Under the Sea | 56, 80, 90 | 68.6 (both sizes) | +23.0, +22.0, +20.3 | passes |
 | Under the Sea (approved test, replaced) | 8, 26, 46, 334 | 68.6 | −12.4, −2.1, +14.0, −13.5 | failed |
-| (other scenes) | set in batch | measured in batch | | |
+| Sunny Sky | 350, 325, 280, 15 | 84.5 | −30.5, −28.4, −35.5, −25.0 | passes |
+| Rainbow | 345, 325, 215, 300 | 91.8 | −37.6, −35.7, −37.9, −31.6 | passes |
+| Candyland | 265, 235, 0, 220 | 87.3 | −45.3, −49.7, −33.7, −38.1 | passes |
+| Flower Garden | 330, 275, 0, 300 | 87.0 | −31.4, −40.4, −33.4, −26.8 | passes |
+| Dino Land | 230, 270, 320 | 86.7 | −45.7, −42.5, −29.9 | passes |
+| Safari | 235, 280, 340 | 82.8 | −45.1, −33.7, −28.1 | passes |
+| Snow Day | 345, 320, 280, 10 | 85.6 | −31.3, −28.8, −36.5, −28.6 | passes |
+| Choo-Choo Train | 355, 325, 265, 10 | 85.7 | −32.0, −29.6, −43.7, −28.7 | passes |
+| Outer Space | 55, 90, 165, 35, 325 | 15.3 | +75.4, +73.6, +72.9, +58.0, +40.8 | passes |
+| Spooky Night | 35, 85, 150, 55 | 21.7 | +51.6, +68.0, +65.4, +69.0 | passes |
+| Sunset | 55, 65, 80 | 42.1 | +48.6, +51.8, +48.5 | passes |
+| Party Time | 55, 85, 165, 45 | 36.9 | +53.8, +52.8, +51.2, +44.8 | passes |
+| Pirate Cove | 350, 325, 285, 10 | 88.1 | −34.2, −32.0, −36.4, −31.1 | passes |
+| Magic Castle | 50, 65, 85, 165 | 26.0 | +60.2, +68.0, +63.7, +62.2 | passes |
+| Movie Night | 55, 90, 170, 25 | 18.0 | +72.7, +70.9, +70.5, +47.7 | passes |
+
+The figures are the same at both sizes (within 0.1). **The rule for the rest:** day scenes get a pale backdrop (word zone L\* 83–92) and dark word hues (red, pink, purple, blue away from the sky's hue). Night scenes get a dark one (L\* 15–42) and light word hues (lemon, lime, mint, gold). A large pale prop that sits behind the word at night (the Magic Castle) is tinted by the night (`dusk()` in `index.html`) so light words stay clear in front of it.
 
 ---
 
@@ -156,18 +172,18 @@ These are the approved style frame's rules, as built by `tools/fw.py` and `tools
 **Exempt:** the Emoji tab's picker, because that is content the child types, as are emoji inside the child's own word.
 Also exempt: the emoji stickers (the child picks them), the picker's group buttons, and the demo words the game types by itself.
 
-**Status after batch step 2: done everywhere it can be done visually.** 118 icons in `ui/icons/`:
+**Status after batch step 2: done.** 118 icons in `ui/icons/`:
 - **How:** a small script at the end of `index.html` wraps each emoji in the UI's text in `span.bpi[data-e]` > `span.eg` as the text appears or changes.
   - The glyph is clipped away but keeps its box and stays text, and `tools/icon_rules.py` writes the CSS that paints its icon.
   - It covers move tiles, the badge, the keep panel's summary, dialogs, booth and camera buttons, toasts and picker messages.
 - **Emoji drawn by CSS** (the 📌 pin, the photo-drop overlay, the cut-out badges): the icon is the `content`, with the emoji as its text alternative, in the emoji's measured box.
 - **The star:** it turns into the trophy at 70/70, as its text does.
 
-**Still device emoji, waiting for the owner's decision:** plain-text fields that can only show characters, not images.
+**Kept as device emoji by the owner's decision (2026-12-21):** plain-text fields that can only show characters, not images.
 - the text box's placeholder (🦖🦖🦖 among its rotating hints, and "Type ANYTHING! 😄");
 - the browser tab's title ("✨ " + the word).
 
-Replacing those means changing text, which the design-only rule forbids.
+Replacing those would mean changing text, so they stay.
 
 ## 4. Backgrounds: calmness and layering
 
@@ -238,12 +254,14 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
 - **Art loads per scene,** the first time that scene is shown, as the test does: a picture is requested the first time it is drawn, and until it arrives the old drawing stands in. UI icons and the logo load with the page.
 - **Track totals against the projection** at every batch step. Record the new figure here and flag it if a step would push past the budget.
 
-| Budget | Projection | Now (step 2: Under the Sea and all 118 icons wired in) |
+| Budget | Projection | Now (step 3: all 16 2D scenes, 118 icons and 16 scene tiles wired in) |
 |---|---|---|
-| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 0.53 MB wired in; 6.53 MB of art made so far (2d, 3d, looks, ui) |
-| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.33 MB at most (page 0.80, `art/ui` 0.33, Under the Sea 0.20). An icon downloads only when it is shown, so a real first screen loads less. |
+| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 2.31 MB wired in; 6.57 MB of art made so far (2d, 3d, looks, ui) |
+| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.41 MB at most, with the heaviest scene (page 0.81, `art/ui` 0.33, Flower Garden 0.27). Measured in a browser, a first visit loads the page and 61 KB of icons, then the scene's art the first time it is shown (Garden 273 KB, Under the Sea 202 KB): about 1.1 MB. The 16 scene tiles (88 KB) load with the Scenes tab. |
 | One icon | about 2.6 KB | 2.8 KB on average (118 icons, 325 KB, plus the 17 KB mascot) |
-| One backplate and texture | about 15 KB | 14.5 KB |
+| One backplate and texture | about 15 KB | 5–15 KB a backplate, about 1 KB a ground tile |
+
+**Opened from disk** (`file://`), a browser won't save a canvas holding image files. So there each scene's pictures come from `art/2d/<scene>/pictures.js` (the same pictures as data, made by `tools/disk_packs.py`). A served page never requests these files, so they are not in the budget. `design_check.py` fails if one is out of date.
 
 ## Change log
 
@@ -256,3 +274,12 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
   - **New icons:** 85 more, made by `tools/scenes2d/ui_icons.py`.
   - **Wiring:** the emoji wrapper and `tools/icon_rules.py` CSS put them in place.
   - **Left as device emoji:** the placeholder and tab title stay, awaiting the owner.
+- 2026-12-21: the owner keeps the emoji in the placeholder and tab title (plain-text fields), so condition 2 is complete.
+- 2026-12-21, batch step 3: the other 15 2D scenes.
+  - **Sprites:** `put()` swaps in each model's picture by its key (`TOY_DIR`), so no scene's motion changed.
+  - **Backdrops:** a calm backplate and a ground tile per scene (`tools/backplates.py`), and calmer code-drawn colours with thin ink edges.
+  - **Word hues:** each scene's palette passes condition 1 (table above).
+  - **Scene tiles:** pictures of each scene, loaded with the Scenes tab. While the tiles are drawn, no scene art is requested.
+  - **Loading and saving:** art loads per scene on first show (condition 3). Pictures and GIFs save from a served page and from disk (the step 1 sea pictures had stopped saving from disk; fixed here).
+  - **Smaller files:** Garden's flowers are now 512 px, half their old size and enough for a 4K save.
+  - **Icons' .blend files:** split in three, each under 25 MB.

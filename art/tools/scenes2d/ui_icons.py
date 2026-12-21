@@ -1075,5 +1075,9 @@ SPRITES = {
 }
 
 
-def sprites():
-    return [icon(k, fn) for k, fn in SPRITES.items()]
+# three groups, one .blend each (render_2d writes one per module), so no file passes check.py's 25 MB
+GROUPS = {'moves': list(SPRITES)[:29], 'looks': list(SPRITES)[29:50], 'more': list(SPRITES)[50:]}
+
+
+def sprites(group='moves'):
+    return [icon(k, SPRITES[k]) for k in GROUPS[group]]
