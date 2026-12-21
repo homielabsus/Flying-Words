@@ -68,7 +68,7 @@ Each scene's backdrop is a calmer, less saturated version of its old code gradie
 
 **The check:**
 1. **Word value:** the CIE L\* of the word's base colour `hsl(h, 95%, 56%)`.
-2. **Backdrop value:** the median L\* of the scene backdrop in the **word zone**. The zone is the middle 70% of the stage's width, from 20% to 70% of its height. It is measured at 1280×800 (stage 833×704) and on a phone (stage 686×1076). The backdrop means the backplate as drawn (cover, bottom-aligned) plus any light rays, without creatures. A 3D world is measured on its poster or a render of its empty set.
+2. **Backdrop value:** the median L\* of the scene backdrop in the **word zone**. The zone is the middle 70% of the stage's width, from 20% to 70% of its height. It is measured at 1280×800 (stage 833×704) and on a phone (stage 686×1076). The backdrop means the backplate as drawn (cover, bottom-aligned) plus any light rays, without creatures. A 3D world is measured on its stage as the game draws it, models on and word hidden, at a fixed moment of its film (`tools/stage3d.js` photographs it into `previews/stage3d/`).
 3. **Pass:** |word L\* − backdrop L\*| ≥ **20** at both sizes. A hue must also not be the backdrop's own hue family (for example no blue word on blue water), so the word separates by hue as well as by value.
 4. **Result:** each scene's palette and its measured numbers are written into the table below. A failing hue is removed from the palette, or the backdrop's word-zone value is moved. The backdrop stays calm (section 4).
 
@@ -112,8 +112,19 @@ Each scene's backdrop is a calmer, less saturated version of its old code gradie
 | Pirate Cove | 350, 325, 285, 10 | 88.1 | −34.2, −32.0, −36.4, −31.1 | passes |
 | Magic Castle | 50, 65, 85, 165 | 26.0 | +60.2, +68.0, +63.7, +62.2 | passes |
 | Movie Night | 55, 90, 170, 25 | 18.0 | +72.7, +70.9, +70.5, +47.7 | passes |
+| Space Ride 3D | 55, 90, 165, 35, 325 | 15.5 / 15.7 | +75.2, +73.4, +72.7, +57.9, +40.7 | passes |
+| Neon Sunset 3D | 55, 90, 170, 25 | 28.0 / 22.3 | +62.7, +60.9, +60.5, +37.7 | passes |
+| Block World 3D | 235, 255, 265 | 69.4 / 84.2 | −31.8, −31.0, −27.4 | passes |
+| Robot Disco 3D | 55, 90, 165, 25 | 38.1 / 34.3 | +52.6, +50.8, +50.0, +27.7 | passes |
+| Dragon Sky 3D | 230, 250, 270 | 81.5 / 74.3 | −40.5, −44.6, −37.3 | passes |
+| Dino Valley 3D | 235, 270, 330 | 78.2 / 79.1 | −40.5, −34.0, −22.6 | passes |
+| Coral Reef 3D | 60, 85, 130 | 55.5 / 58.2 | +39.8, +34.2, +30.9 | passes |
+| Penguin Party 3D | 250, 260, 270 | 81.0 / 71.8 | −44.0, −40.9, −36.8 | passes |
+| Moon Buddies 3D | 55, 90, 165, 30 | 36.5 / 23.5 | +54.2, +52.4, +51.6, +32.9 | passes |
+| Unicorn Land 3D | 330, 300, 265, 225, 10 | 88.4 / 87.3 | −32.9, −28.2, −46.4, −43.5, −31.4 | passes |
+| Bug Garden 3D | 330, 275, 0, 300 | 83.0 / 86.1 | −27.4, −36.4, −29.4, −22.8 | passes |
 
-The figures are the same at both sizes (within 0.1). **The rule for the rest:** day scenes get a pale backdrop (word zone L\* 83–92) and dark word hues (red, pink, purple, blue away from the sky's hue). Night scenes get a dark one (L\* 15–42) and light word hues (lemon, lime, mint, gold). A large pale prop that sits behind the word at night (the Magic Castle) is tinted by the night (`dusk()` in `index.html`) so light words stay clear in front of it.
+The 2D figures are the same at both sizes (within 0.1). A 3D world sees more sky and floor on a phone, so its two figures (1280×800 / phone) differ; the gaps shown are at 1280×800, and both sizes pass. **The rule for the rest:** day scenes get a pale backdrop (word zone L\* 83–92) and dark word hues (red, pink, purple, blue away from the sky's hue). Night scenes get a dark one (L\* 15–42) and light word hues (lemon, lime, mint, gold). A large pale prop that sits behind the word at night (the Magic Castle) is tinted by the night (`dusk()` in `index.html`) so light words stay clear in front of it.
 
 ---
 
@@ -254,14 +265,14 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
 - **Art loads per scene,** the first time that scene is shown, as the test does: a picture is requested the first time it is drawn, and until it arrives the old drawing stands in. UI icons and the logo load with the page.
 - **Track totals against the projection** at every batch step. Record the new figure here and flag it if a step would push past the budget.
 
-| Budget | Projection | Now (step 3: all 16 2D scenes, 118 icons and 16 scene tiles wired in) |
+| Budget | Projection | Now (step 4: all 16 2D scenes, all 11 3D worlds, 118 icons and 27 scene tiles wired in) |
 |---|---|---|
-| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 2.31 MB wired in; 6.57 MB of art made so far (2d, 3d, looks, ui) |
-| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.41 MB at most, with the heaviest scene (page 0.81, `art/ui` 0.33, Flower Garden 0.27). Measured in a browser, a first visit loads the page and 61 KB of icons, then the scene's art the first time it is shown (Garden 273 KB, Under the Sea 202 KB): about 1.1 MB. The 16 scene tiles (88 KB) load with the Scenes tab. |
+| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 6.54 MB wired in; 6.64 MB of art made so far (2d, 3d, looks, ui) |
+| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.42 MB at most, with the heaviest 2D scene (page 0.82, `art/ui` 0.33, Flower Garden 0.27). Measured in a browser, a first visit loads the page and 61 KB of icons, then the scene's art the first time it is shown (Garden 273 KB, Under the Sea 202 KB): about 1.1 MB. The 27 scene tiles (160 KB) load with the Scenes tab. A 3D world's models load the first time the world is shown (Coral Reef 921 KB is the heaviest, Neon Sunset 106 KB the lightest), after three.js itself. |
 | One icon | about 2.6 KB | 2.8 KB on average (118 icons, 325 KB, plus the 17 KB mascot) |
 | One backplate and texture | about 15 KB | 5–15 KB a backplate, about 1 KB a ground tile |
 
-**Opened from disk** (`file://`), a browser won't save a canvas holding image files. So there each scene's pictures come from `art/2d/<scene>/pictures.js` (the same pictures as data, made by `tools/disk_packs.py`). A served page never requests these files, so they are not in the budget. `design_check.py` fails if one is out of date.
+**Opened from disk** (`file://`), a browser won't save a canvas holding image files. Nor will it fetch a file from disk. So there each scene's pictures come from `art/2d/<scene>/pictures.js` and each 3D world's models from `art/3d/<world>/models.js` (the same files as data, made by `tools/disk_packs.py`). A served page never requests these files, so they are not in the budget. `design_check.py` fails if one is out of date.
 
 ## Change log
 
@@ -283,3 +294,10 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
   - **Loading and saving:** art loads per scene on first show (condition 3). Pictures and GIFs save from a served page and from disk (the step 1 sea pictures had stopped saving from disk; fixed here).
   - **Smaller files:** Garden's flowers are now 512 px, half their old size and enough for a 4K save.
   - **Icons' .blend files:** split in three, each under 25 MB.
+- 2026-12-21, batch step 4: the 11 3D worlds.
+  - **Models:** each world puts on its GLB characters (`GLB` in `index.html`). A model part is matched to the page shape of the same place, size and colour, then hung on that shape, which is hidden. So the code's motion carries the model, and every shape moves exactly as before (checked frame by frame in all 11 worlds). A model part takes its twin's colour each frame, so flashing LEDs, glows and fades still play.
+  - **Loading:** a world's models load the first time it is shown, never for a Scenes-tab tile; until they arrive, the page's own shapes stand in.
+  - **Backdrops:** Coral Reef's water and Dragon Sky's sunset are calmer (saturation at most half the word's in the word zone); the other nine already were.
+  - **Word hues:** each world's palette passes condition 1, measured on its stage (`tools/stage3d.js`).
+  - **Scene tiles:** pictures of the 11 worlds, as for the 2D scenes.
+  - **Saving:** pictures and GIFs save from a served page and from disk (`models.js` packs).

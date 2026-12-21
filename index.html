@@ -639,7 +639,7 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 .tile.scene .sw { padding: 0; background: #fff; }
 .tile.scene .scv { width: 100%; height: 100%; display: block; object-fit: cover; }
 .tile.scene.demo { animation: tileWiggle 450ms ease-in-out 1; }
-/* the 2D scenes' tiles: a small picture of the scene as it looks now, over the tile's own drawing (fetched when the Scenes tab is open) */
+/* the scenes' tiles (3D worlds too): a small picture of the scene as it looks now, over the tile's own drawing (fetched when the Scenes tab is open) */
 .tile.scene .sw { position: relative; }
 .tile.scene .sw::before { position: absolute; inset: 0; background: center / cover no-repeat; }
 .tile.scene[data-scene="sky"] .sw::before { content: ''; background-image: url(art/ui/tiles/sky.webp); }
@@ -658,6 +658,17 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 .tile.scene[data-scene="spooky"] .sw::before { content: ''; background-image: url(art/ui/tiles/spooky.webp); }
 .tile.scene[data-scene="cinema"] .sw::before { content: ''; background-image: url(art/ui/tiles/cinema.webp); }
 .tile.scene[data-scene="train"] .sw::before { content: ''; background-image: url(art/ui/tiles/train.webp); }
+.tile.scene[data-scene="space3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/space3d.webp); }
+.tile.scene[data-scene="neon3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/neon3d.webp); }
+.tile.scene[data-scene="blocks3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/blocks3d.webp); }
+.tile.scene[data-scene="robots3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/robots3d.webp); }
+.tile.scene[data-scene="dragon3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/dragon3d.webp); }
+.tile.scene[data-scene="dino3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/dino3d.webp); }
+.tile.scene[data-scene="reef3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/reef3d.webp); }
+.tile.scene[data-scene="snow3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/snow3d.webp); }
+.tile.scene[data-scene="moon3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/moon3d.webp); }
+.tile.scene[data-scene="unicorn3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/unicorn3d.webp); }
+.tile.scene[data-scene="garden3d"] .sw::before { content: ''; background-image: url(art/ui/tiles/garden3d.webp); }
 /* a 3D scene says so in the corner of its tile */
 .tile.scene.three .sw { position: relative; }
 .tile.scene.three .sw::after {
@@ -2727,7 +2738,9 @@ function pickCombo(text, opts) {
 /* Toy Box: a scene with a palette gives the word one of its hues; the same random number picks it */
 const SCENE_HUES = { sea: [56, 80, 90], sky: [350, 325, 280, 15], rainbow: [345, 325, 215, 300], candy: [265, 235, 0, 220], garden: [330, 275, 0, 300],
   dino: [230, 270, 320], safari: [235, 280, 340], snow: [345, 320, 280, 10], train: [355, 325, 265, 10], space: [55, 90, 165, 35, 325], spooky: [35, 85, 150, 55],
-  sunset: [55, 65, 80], party: [55, 85, 165, 45], pirate: [350, 325, 285, 10], magic: [50, 65, 85, 165], cinema: [55, 90, 170, 25] };
+  sunset: [55, 65, 80], party: [55, 85, 165, 45], pirate: [350, 325, 285, 10], magic: [50, 65, 85, 165], cinema: [55, 90, 170, 25],
+  space3d: [55, 90, 165, 35, 325], neon3d: [55, 90, 170, 25], blocks3d: [235, 255, 265], robots3d: [55, 90, 165, 25], dragon3d: [230, 250, 270],
+  dino3d: [235, 270, 330], reef3d: [60, 85, 130], snow3d: [250, 260, 270], moon3d: [55, 90, 165, 30], unicorn3d: [330, 300, 265, 225, 10], garden3d: [330, 275, 0, 300] };
 const sceneHue = (h) => { const p = SCENE_HUES[state.scene]; return p ? p[Math.floor(h / 360 * p.length)] : h; };
 function build(text, combo) {
   const units = split(text), reduced = isReduced(), rng = mulberry32(combo.seed);
@@ -6464,11 +6477,12 @@ let toyTick = 0, toyHold = false;
 /* A browser won't save a canvas that holds image files read straight from disk. So on a page opened from disk (file://)
    a scene's pictures come as data, in one script per folder (art/tools/disk_packs.py); a served page loads the files. */
 window.toyPack = {};
-const toyLoad = (() => { const packs = {}; return (im, src) => {
+const toyPackIn = (() => { const packs = {}; return (dir, file) => packs[dir + '/' + file] || (packs[dir + '/' + file] = new Promise((done) => {
+  const s = document.createElement('script'); s.src = 'art/' + dir + '/' + file; s.onload = s.onerror = () => { s.remove(); delete packs[dir + '/' + file]; done(); }; document.head.append(s); })); })();
+const toyLoad = (im, src) => {
   if (location.protocol !== 'file:') { im.src = 'art/' + src; return; }
-  const dir = src.slice(0, src.lastIndexOf('/')), use = () => { if (window.toyPack[src]) im.src = window.toyPack[src]; else im.onerror(); };
-  (packs[dir] || (packs[dir] = new Promise((done) => { const s = document.createElement('script'); s.src = 'art/' + dir + '/pictures.js'; s.onload = s.onerror = () => { s.remove(); delete packs[dir]; done(); }; document.head.append(s); }))).then(use);
-}; })();
+  toyPackIn(src.slice(0, src.lastIndexOf('/')), 'pictures.js').then(() => { if (window.toyPack[src]) im.src = window.toyPack[src]; else im.onerror(); });
+};
 const toyPic = (() => { const pics = {}, none = new Image(); return (src) => pics[src] || (toyHold ? none : (toyLoad(pics[src] = Object.assign(new Image(), { onload: () => { toyTick++; try { refreshScene(); } catch (e) { /* ignore */ } }, onerror: () => setTimeout(() => { delete pics[src]; toyTick++; }, 1000) }), src), pics[src])); })();
 const toyReady = (im) => im.complete && im.naturalWidth > 0;
 function toyModel(M, src) {
@@ -7344,7 +7358,8 @@ function load3D() {
 /* one frame of a 3D world, as a canvas the 2D scene layer can copy. `t` is in seconds and is the only clock,
    so the stage and the exporter draw the same film. A live frame is capped in size, a kept one is not. */
 function draw3D(id, wpx, hpx, t, full) {
-  const W = G3.worlds[id] || (G3.worlds[id] = G3.defs[id](window.THREE, G3.kit));
+  let W = G3.worlds[id]; if (!W) { W = G3.worlds[id] = G3.defs[id](window.THREE, G3.kit); GLB.rest(W); }
+  GLB.wear(id, W);
   const k = Math.min(1, G3.max / Math.max(wpx, hpx), full ? 1 : Math.sqrt(G3.live / (wpx * hpx)));
   wpx = Math.max(2, Math.round(wpx * k)); hpx = Math.max(2, Math.round(hpx * k));
   if (G3.w !== wpx || G3.h !== hpx) { G3.r.setSize(wpx, hpx, false); G3.w = wpx; G3.h = hpx; }
@@ -7353,7 +7368,7 @@ function draw3D(id, wpx, hpx, t, full) {
   cam.aspect = a;
   cam.fov = a >= 1.3 ? base : 2 * Math.atan(Math.tan(base * Math.PI / 360) * Math.min(2.3, 1.3 / a)) * 180 / Math.PI;
   cam.updateProjectionMatrix();
-  W.step(t, a);
+  W.step(t, a); GLB.follow(W);
   G3.r.render(W.scene, cam);
   return G3.cv;
 }
@@ -7369,6 +7384,138 @@ function drop3D(id) {
     if (o.shadow && o.shadow.dispose) o.shadow.dispose();
   });
 }
+/* ---------- Toy Box 3D: the worlds' characters as made in Blender (art/3d/<world>/<name>.glb) ----------
+   Each model was built from the page's own shapes, sizes, colours and pivots, so each of its parts rests where a
+   page part rests. A model part is hung under that page part, which keeps every move the page gives it, through
+   its groups or itself: the motion stays the page's own. The page part then stops drawing (it moves to a layer the
+   camera does not see; its children still draw), and the model part follows its colour each frame, so a colour the
+   page sets (a robot's paint, a flashing light) still shows. */
+const GLB = (() => {
+  /* a .glb file: its node tree (each node's turn and stretch both as exported and, where the model's own clips move
+     them, at rest), meshes and plain colours */
+  function read(buf, T) {
+    const dv = new DataView(buf), jl = dv.getUint32(12, true), J = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl))), bin = 20 + jl + 8;
+    const acc = (i) => { const a = J.accessors[i], v = J.bufferViews[a.bufferView], n = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }[a.type], C = { 5126: Float32Array, 5125: Uint32Array, 5123: Uint16Array, 5121: Uint8Array }[a.componentType];
+      const off = bin + (v.byteOffset || 0) + (a.byteOffset || 0), w = n * C.BYTES_PER_ELEMENT, st = v.byteStride || w, out = new C(a.count * n);
+      for (let k = 0; k < a.count; k++) out.set(new C(buf.slice(off + k * st, off + k * st + w)), k * n);
+      return new T.BufferAttribute(out, n); };
+    const mats = (J.materials || []).map((m) => { const p = m.pbrMetallicRoughness || {}, c = p.baseColorFactor || [1, 1, 1, 1], e = m.emissiveFactor || [0, 0, 0];
+      return { color: new T.Color(c[0], c[1], c[2]), alpha: c[3], emissive: new T.Color(e[0], e[1], e[2]) }; });
+    const plain = { color: new T.Color(1, 1, 1), alpha: 1, emissive: new T.Color(0, 0, 0) };
+    const meshes = (J.meshes || []).map((me) => me.primitives.map((p) => { const g = new T.BufferGeometry(); g.setAttribute('position', acc(p.attributes.POSITION));
+      if (p.attributes.NORMAL !== undefined) g.setAttribute('normal', acc(p.attributes.NORMAL)); if (p.indices !== undefined) g.setIndex(acc(p.indices));
+      if (p.attributes.NORMAL === undefined) g.computeVertexNormals(); g.computeBoundingBox(); return { geo: g, mat: mats[p.material] || plain }; }));
+    const moved = {}; for (const a of J.animations || []) for (const c of a.channels) (moved[c.target.node] = moved[c.target.node] || {})[c.target.path] = true;
+    const trs = (x, mv) => new T.Matrix4().compose(new T.Vector3().fromArray(x.translation || [0, 0, 0]), new T.Quaternion().fromArray(!mv.rotation && x.rotation || [0, 0, 0, 1]), new T.Vector3().fromArray(!mv.scale && x.scale || [1, 1, 1]));
+    const node = (i) => { const x = J.nodes[i]; return { name: x.name || '', m: trs(x, {}), m0: trs(x, moved[i] || {}), parts: x.mesh !== undefined ? meshes[x.mesh] : [], kids: (x.children || []).map(node) }; };
+    return node(J.scenes[0].nodes[0]);
+  }
+  const SWATCH = /^(variants|swatch)/;
+  /* a model ready to match: its parts where they rest, both ways (as exported, and with its moving joints at rest),
+     and every colour it comes in (its own and its swatches) */
+  function prep(T, M) {
+    const sw = new Set(), modes = [false, true].map((still) => { const out = [];
+      const walk = (n, m, up) => { if (SWATCH.test(n.name)) { n.parts.forEach((p) => sw.add(p.mat.color.getHex())); n.kids.forEach((k) => walk(k, m, up)); return; }
+        const w = m.clone().multiply(still ? n.m0 : n.m), me = { up, list: [] };
+        for (const p of n.parts) { const b = p.geo.boundingBox.clone().applyMatrix4(w), it = { p, w, grp: me, c: b.getCenter(new T.Vector3()), s: b.getSize(new T.Vector3()).length(), b }; out.push(it); me.list.push(it); }
+        for (const k of n.kids) walk(k, w, me); };
+      for (const k of M.kids) walk(k, new T.Matrix4(), null); return out; });
+    const box = new T.Box3(); for (const g of modes[0]) box.union(g.b);
+    return { modes, sw, big: box.getSize(new T.Vector3()).length() * .02 };
+  }
+  /* a page group's meshes where they rest, in the group's own frame (kept on the group) */
+  function page(T, root) {
+    if (root.userData.pp) return root.userData.pp; const inv = root.userData.restW.clone().invert(), out = [];
+    root.traverse((o) => { if (!o.isMesh || !o.userData.restW || o.userData.glb || !o.geometry) return; const w = inv.clone().multiply(o.userData.restW);
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(w);
+      out.push({ o, w, c: b.getCenter(new T.Vector3()), s: b.getSize(new T.Vector3()).length(), col: o.material && o.material.color ? o.material.color.getHex() : -1 }); });
+    return (root.userData.pp = out);
+  }
+  const near = (a, b) => a >= 0 && Math.abs((a >> 16) - (b >> 16)) <= 12 && Math.abs((a >> 8 & 255) - (b >> 8 & 255)) <= 12 && Math.abs((a & 255) - (b & 255)) <= 12;
+  /* each model part to the page part with the same middle and size (same colour first), one to one. The model is
+     tried at its own size and, where the page stretches the group itself, at that size too (f) */
+  function match(T, root, md) {
+    const P = page(T, root), sr = root.scale.x; let best = null;
+    for (const f of Math.abs(sr - 1) > .01 && Math.abs(root.scale.y - sr) < .01 ? [1, 1 / sr] : [1]) for (const G of md.modes) {
+      const pairs = [];
+      for (const g of G) { const gc = g.c.clone().multiplyScalar(f), gs = g.s * f; for (const q of P) { const tol = Math.max(md.big * f, .3 * Math.min(gs, q.s)), d = gc.distanceTo(q.c); if (d >= tol) continue;
+        const k = Math.max(gs, q.s) / Math.max(1e-6, Math.min(gs, q.s)); if (k < 2.2) pairs.push({ g, q, c: d / tol + (k - 1) * .3 + (near(q.col, g.p.mat.color.getHex()) ? 0 : .6) }); } }
+      pairs.sort((a, b) => a.c - b.c); const gq = new Map(), qd = new Set(); let score = 0;
+      let same = 0; for (const { g, q, c } of pairs) { if (gq.has(g) || qd.has(q)) continue; gq.set(g, q); qd.add(q); score += c < 1 ? 1 : .5; same += near(q.col, g.p.mat.color.getHex()); }
+      /* the biggest part has the page's colour (or one of the model's swatches): the same character, not a look-alike */
+      const top = G.reduce((a, g) => (g.s > a.s ? g : a), G[0]), tq = gq.get(top);
+      const r = { G, P, gq, qd, score, same, f, tot: G.length, body: !!tq && (near(tq.col, top.p.mat.color.getHex()) || [...md.sw].some((c) => near(tq.col, c))) };
+      if (!best || r.score > best.score) best = r;
+    }
+    return best;
+  }
+  /* hang the model's parts on the page's parts; a part with no page twin hangs on its nearest matched relative */
+  function dress(T, root, md, r, follow) {
+    const anchor = (g) => { if (r.gq.has(g)) return r.gq.get(g); for (let grp = g.grp; grp; grp = grp.up) for (const s of grp.list) if (r.gq.has(s)) return r.gq.get(s); return null; };
+    const S = new T.Matrix4().makeScale(r.f, r.f, r.f), box = new T.Box3(); for (const g of r.G) box.union(g.b.clone().applyMatrix4(S)); box.expandByScalar(box.getSize(new T.Vector3()).length() * .03);
+    for (const g of r.G) { const q = anchor(g), host = q ? q.o : root, twin = r.gq.get(g);
+      const mat = new T.MeshPhongMaterial({ color: g.p.mat.color, emissive: g.p.mat.emissive, shininess: 55, specular: 0x262626, transparent: g.p.mat.alpha < 1, opacity: g.p.mat.alpha });
+      const ms = new T.Mesh(g.p.geo, mat); ms.matrixAutoUpdate = false; ms.matrix.copy((q ? q.w : new T.Matrix4()).clone().invert().multiply(S).multiply(g.w)); ms.userData.glb = true;
+      ms.castShadow = host.castShadow; ms.receiveShadow = host.receiveShadow; host.add(ms);
+      if (twin && twin.o.material && twin.o.material.color) follow.push([mat, twin.o.material]); }
+    for (const q of r.P) if (r.qd.has(q) || box.containsPoint(q.c)) q.o.layers.set(31);
+  }
+  /* a body the page builds as a string of separate pieces (the dragon's beads, the caterpillar's segments): those
+     model pieces are matched one by one, in order, to the page's pieces, and the rest of the model as a whole */
+  const SPLIT = { dragon: /^bead-\d+$/, caterpillar: /^seg-\d+$/ };
+  function split(T, M, re) {
+    const units = [], cut = (n) => ({ ...n, kids: n.kids.filter((k) => !re.test(k.name)).map(cut) }), find = (n) => { for (const k of n.kids) { if (re.test(k.name)) units.push(k); find(k); } };
+    find(M); const id = new T.Matrix4(); units.sort((a, b) => +a.name.match(/\d+/)[0] - +b.name.match(/\d+/)[0]);
+    const rest = cut(M); if (rest.kids.length === 1) rest.kids = [{ ...rest.kids[0], m: id, m0: id }]; /* a lone head: its own piece too */
+    return { rest, units: units.map((u) => ({ name: '', m: id, m0: id, parts: [], kids: [{ ...cut(u), m: id, m0: id }] })) };
+  }
+  /* put every model of a world on the world (its build, before any step, is in each object's userData.restW) */
+  function fit(T, W, models) {
+    const groups = []; W.scene.traverse((o) => { if ((o.isGroup || o.type === 'Object3D') && o !== W.scene) groups.push(o); });
+    const taken = [], inside = (a, b) => { for (let o = a; o; o = o.parent) if (o === b) return true; return false; }, free = (g) => taken.every((t) => !inside(g, t) && !inside(t, g));
+    const follow = [], report = [], whole = [], strings = [];
+    for (const [name, M] of Object.entries(models)) {
+      if (!SPLIT[name]) { whole.push({ name, md: prep(T, M) }); continue; }
+      const s = split(T, M, SPLIT[name]); whole.push({ name, md: prep(T, s.rest) }); strings.push({ name, units: s.units.map((u) => prep(T, u)) });
+    }
+    const cands = []; for (const { name, md } of whole) for (const g of groups) { const r = match(T, g, md);
+      if (r.score >= Math.max(3, r.tot * .25) || (r.body && r.score >= 3 && r.score >= r.P.length * .6)) cands.push({ name, g, r, md }); }
+    /* the same character first; then fewest page parts left without a twin (a model may add details, like eye shines) */
+    const miss = (r) => (r.P.length - r.score + .1 * (r.tot - r.score)) / r.P.length;
+    cands.sort((a, b) => b.r.body - a.r.body || miss(a.r) - miss(b.r));
+    for (const c of cands) { if (!free(c.g)) continue; taken.push(c.g); dress(T, c.g, c.md, c.r, follow); report.push(c.name + ' ' + c.r.score + '/' + c.r.tot + ' page ' + c.r.P.length); }
+    for (const { name } of whole) if (!report.some((l) => l.startsWith(name + ' '))) report.push('NOT PLACED ' + name);
+    /* then the strings of pieces, in order, on the groups still free */
+    for (const { name, units } of strings) {
+      const fits = units.map((u) => groups.filter((g) => { if (!free(g)) return false; const r = match(T, g, u); return r.same >= 1 && r.score >= 1; }));
+      const pool = groups.filter((g) => fits.some((f) => f.includes(g))); let k = 0, n = 0;
+      units.forEach((u, i) => { const g = fits[i].find((x) => free(x) && pool.indexOf(x) >= k); if (!g) return; k = pool.indexOf(g) + 1; taken.push(g); dress(T, g, u, match(T, g, u), follow); n++; });
+      report.push(name + ':pieces ' + n + '/' + units.length);
+    }
+    return { follow, report };
+  }
+  /* which models each world wears; they are fetched the first time the world is drawn (not for a Scenes-tab tile) */
+  const MODELS = { space3d: 'rocket ufo', neon3d: 'car', blocks3d: 'boat chick cow pig sheep', robots3d: 'robot', dragon3d: 'dragon', dino3d: 'egg longneck ptero rex tricera',
+    reef3d: 'clownfish crab jelly octopus puffer sub tang turtle whale', snow3d: 'bear penguin seal snowman', moon3d: 'alien astronaut rover ufo', unicorn3d: 'bunny pegasus unicorn', garden3d: 'bee butterfly caterpillar ladybird snail' };
+  const got = {}, file = (src) => location.protocol !== 'file:' ? fetch('art/' + src).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('http ' + r.status))))
+    : toyPackIn(src.slice(0, src.lastIndexOf('/')), 'models.js').then(() => { const d = window.toyPack[src]; if (!d) throw new Error('no pack');
+      const b = atob(d.slice(d.indexOf(',') + 1)), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; });
+  /* a world just built: where everything rests, before its first step */
+  const rest = (W) => { W.scene.updateMatrixWorld(true); W.scene.traverse((o) => { o.userData.restW = o.matrixWorld.clone(); }); };
+  /* the world wears its models once they are here; until then the page's own shapes stand in. A load cut short is
+     asked for again a second later. */
+  function wear(id, W) {
+    if (W.glb || !MODELS[id]) return; const g = got[id];
+    if (g && g.models) { W.glb = fit(window.THREE, W, g.models).follow; return; }
+    if (g || toyHold) return; got[id] = 'loading';
+    Promise.all(MODELS[id].split(' ').map((n) => file('3d/' + id + '/' + n + '.glb').then((b) => [n, read(b, window.THREE)])))
+      .then((list) => { got[id] = { models: Object.fromEntries(list) }; try { refreshScene(); } catch (e) { /* ignore */ } })
+      .catch(() => setTimeout(() => { delete got[id]; }, 1000));
+  }
+  /* each frame, after the world's step: a model part takes the colour the page gave its twin */
+  const follow = (W) => { if (W.glb) for (const [m, p] of W.glb) { m.color.copy(p.color); if (p.emissive) m.emissive.copy(p.emissive); m.opacity = p.opacity; m.transparent = p.transparent || p.opacity < 1; } };
+  return { rest, wear, follow, MODELS };
+})();
 /* the little toolbox every world is built with */
 function kit3D(T) {
   const K = {};
@@ -7800,12 +7947,12 @@ def3D('robots3d', (T, K) => {
 /* 🐉 Dragon Sky: a friendly dragon circles a castle on a floating island, above the clouds at sunset */
 def3D('dragon3d', (T, K) => {
   const R = K.rng(77), scene = new T.Scene(), cam = new T.PerspectiveCamera(52, 1, .5, 950), TAU = Math.PI * 2;
-  const sky = K.sky(scene, [[0, '#231a63'], [.26, '#6a3a9c'], [.4, '#e0688f'], [.48, '#ffb36b'], [.53, '#ffe6a3'], [.6, '#ffc7a0'], [1, '#c98bc4']]);
-  scene.fog = new T.Fog(0xf2a58f, 55, 230);
+  const sky = K.sky(scene, [[0, '#302c51'], [.26, '#6a5284'], [.4, '#c2869a'], [.48, '#dab490'], [.53, '#e8dbba'], [.6, '#e7ccb8'], [1, '#b99bb7']]);
+  scene.fog = new T.Fog(0xdab2a7, 55, 230);
   scene.add(new T.HemisphereLight(0xffe0c0, 0x7a4f9e, .88));
   K.sun(scene, 0xffd9a0, .85, -14, 12, -20);
   K.sun(scene, 0xffffff, .35, 8, 10, 20);
-  K.glow(scene, 0xfff0b0, 150, -60, 12, -380, .95); K.glow(scene, 0xffb36b, 420, -60, 12, -390, .5);
+  K.glow(scene, 0xefe6c0, 150, -60, 12, -380, .95); K.glow(scene, 0xe1b489, 420, -60, 12, -390, .5);
   /* islands in the sky */
   const isles = [];
   const isle = (x, y, z, r, big) => {
@@ -8014,8 +8161,8 @@ def3D('dino3d', (T, K) => {
 /* 🐠 Coral Reef: clownfish in a school, a turtle, a whale, an octopus, jellyfish, a crab and a little submarine */
 def3D('reef3d', (T, K) => {
   const R = K.rng(83), scene = new T.Scene(), cam = new T.PerspectiveCamera(52, 1, .5, 950), TAU = Math.PI * 2, { blob, block, spike, pole, eyes } = K.parts(), UP = new T.Vector3(0, 1, 0);
-  const sky = K.sky(scene, [[0, '#7fe0f0'], [.2, '#2fb4dc'], [.5, '#1487c4'], [.75, '#0c5f9e'], [1, '#083b6e']]);
-  scene.fog = new T.Fog(0x1487c4, 16, 95);
+  const sky = K.sky(scene, [[0, '#8fd5e0'], [.2, '#47a7c4'], [.5, '#2d7fab'], [.75, '#205c8a'], [1, '#163b60']]);
+  scene.fog = new T.Fog(0x2d7fab, 16, 95);
   scene.add(new T.HemisphereLight(0xcff6ff, 0x1a5f8a, .82)); K.sun(scene, 0xe6fbff, .4, 5, 30, 8);
   const hf = (x, z) => .9 * Math.sin(x * .19) * Math.cos(z * .15) + .5 * Math.sin(x * .07 + z * .11);
   K.land(scene, 240, 60, hf, K.flat(0xdcc98c));
@@ -9599,7 +9746,7 @@ function paint3DTiles() {
   let k = 0;
   scenesEl.querySelectorAll('.tile.scene').forEach((b) => {
     const S = SCENES[b.dataset.scene], cv = b.querySelector('.scv'); if (!S || !S.three || !cv) return;
-    setTimeout(() => { const c = cv.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 78, 56); drawScene(c, S.id, 78, 56, S.at || 2.5); if (S.id !== state.scene && !(K.open && K.R && K.R.scene === S.id)) drop3D(S.id); }, 350 * k++); /* one world at a time, so the tab stays quick */
+    setTimeout(() => { const c = cv.getContext('2d'); c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 78, 56); toyHold = true; drawScene(c, S.id, 78, 56, S.at || 2.5); toyHold = false; if (S.id !== state.scene && !(K.open && K.R && K.R.scene === S.id)) drop3D(S.id); }, 350 * k++); /* one world at a time, so the tab stays quick */
   });
 }
 function want3D(say) {

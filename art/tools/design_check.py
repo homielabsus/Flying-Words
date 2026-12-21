@@ -3,7 +3,8 @@
 blender -b --factory-startup -P art/tools/design_check.py
 
 1. Word-hue value contrast: every hue in index.html's SCENE_HUES against its scene's backdrop
-   (art/2d/<scene>/backplate.webp, drawn 'cover', bottom-aligned), in the word zone (middle 70% of the
+   (art/2d/<scene>/backplate.webp, drawn 'cover', bottom-aligned; for a 3D world, its stage as photographed by
+   stage3d.js in art/previews/stage3d/<world>-<size>.webp), in the word zone (middle 70% of the
    width, 20-70% of the height) of the stage at 1280x800 (833x704) and on a phone (686x1076).
    Pass: |word L* - backdrop median L*| >= 20 at both sizes, the hue is >= 30 degrees from the
    backdrop's own hue, and the backdrop's saturation is at most half the word's (95%).
@@ -51,11 +52,12 @@ if not hues:
     fails.append('no SCENE_HUES found in index.html')
 for scene, pal in hues.items():
     path = os.path.join(fw.ART, '2d', scene, 'backplate.webp')
-    if not os.path.exists(path):
-        fails.append(f'{scene}: no backplate to check against'); continue
-    im = fw.load_rgba(path)
+    shots = {size: os.path.join(fw.ART, 'previews', 'stage3d', f'{scene}-{size}.webp') for size in STAGES}
+    if not os.path.exists(path) and not all(map(os.path.exists, shots.values())):
+        fails.append(f'{scene}: no backplate or stage3d.js photographs to check against'); continue
+    im = fw.load_rgba(path) if os.path.exists(path) else None
     for size, (sw, sh) in STAGES.items():
-        z = word_zone(im, sw, sh)
+        z = word_zone(im if im is not None else fw.load_rgba(shots[size]), sw, sh)
         bg_L = float(np.median(lab_L(z)))
         mean = z.reshape(-1, 3).mean(0)
         bh, _, bs = colorsys.rgb_to_hls(*mean)
@@ -86,6 +88,8 @@ def folder_size(rel):
 groups = {'ui': folder_size('ui') + folder_size('ui/icons'), 'ui/tiles': folder_size('ui/tiles')}  # the tiles load with the Scenes tab, not the first screen
 wired = re.search(r'const TOY_DIR = .*?\{\n(.*?)\n\}\)', page, re.S)  # the scenes whose pictures put() swaps in
 folders = {'2d/' + d for d in re.findall(r"(\w+): '", wired.group(1))} if wired else set()
+worn = re.search(r'const MODELS = \{(.*?)\};', page, re.S)  # the 3D worlds whose models GLB puts on
+folders |= {'3d/' + d for d in re.findall(r"(\w+): '", worn.group(1))} if worn else set()
 for g in sorted(folders | set(re.findall(r"'((?:2d|3d)/\w+)/", page))):
     groups[g] = folder_size(g)
 page_b = os.path.getsize(PAGE)
@@ -104,10 +108,10 @@ if first > FIRST_MB * 2**20 * 1.1:
 if everything > ALL_MB * 2**20 * 1.1:
     fails.append(f'all art {everything / 2**20:.2f} MB is over budget')
 
-for g in sorted(g for g in groups if g.startswith('2d/')):  # the copies a page opened from disk uses
-    p = os.path.join(fw.ART, g, 'pictures.js')
-    if not os.path.exists(p) or open(p, encoding='utf-8').read() != disk_packs.pack(g[3:]):
-        fails.append(g + '/pictures.js is out of date: run art/tools/disk_packs.py')
+for g in sorted(g for g in groups if g[:3] in ('2d/', '3d/')):  # the copies a page opened from disk uses
+    p = disk_packs.target(g)
+    if not os.path.exists(p) or open(p, encoding='utf-8').read() != disk_packs.pack(g):
+        fails.append(g + '/' + os.path.basename(p) + ' is out of date: run art/tools/disk_packs.py')
 
 print('\n' + ('FAIL\n  ' + '\n  '.join(fails) if fails else 'PASS'))
 sys.exit(1 if fails else 0)

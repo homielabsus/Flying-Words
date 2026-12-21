@@ -78,9 +78,10 @@ one by one:
 | `tools/check.py` | validates `manifest.json` against the files, `index.html` and the budgets, prints the budget table; exits 1 on a problem |
 | `tools/render_2d.py -- ui_icons` (and `ui_icons_looks`, `ui_icons_more`) | renders the UI icons in `ui/icons/`, drawn in `scenes2d/ui_icons.py` in three groups, one `.blend` each (the first 33 and the mascot are in `scenes2d/test_sea.py`); restore `manifest.json` afterwards |
 | `tools/backplates.py [scenes]` (in Blender) | each 2D scene's calm `backplate.webp` and `ground-tile.webp` (Under the Sea's are made by `test_sea_bg.py`) |
-| `tools/disk_packs.py` | `2d/<scene>/pictures.js`, the scene's pictures as data for a page opened from disk; run it after changing a picture in `2d/` |
+| `tools/disk_packs.py` | `2d/<scene>/pictures.js` and `3d/<world>/models.js`, the scene's pictures or the world's models as data for a page opened from disk; run it after changing a picture in `2d/` or a model in `3d/` |
+| `node tools/stage3d.js [worlds]` | photographs each 3D world's stage, models on and word hidden, at the two sizes `design_check.py` measures, into `previews/stage3d/` (Node 22+ and Chrome); run it after changing a 3D world |
 | `tools/icon_rules.py [skip...]` | prints the CSS that maps each UI emoji to its icon, for the Toy Box style block in `index.html` |
-| `tools/design_check.py` | `DESIGN.md` conditions 1 and 3: each scene's word hues against its backplate, and the download budget of the art `index.html` uses; exits 1 on a failure |
+| `tools/design_check.py` | `DESIGN.md` conditions 1 and 3: each scene's word hues against its backplate (a 3D world's: its `stage3d.js` photographs), and the download budget of the art `index.html` uses; exits 1 on a failure |
 | `tools/viewer.html` | loads any GLB with three@0.128.0 and plays its clips (`?f=3d/robot/robot.glb`) |
 
 (`blender -b --factory-startup -P <script> -- <args>`. `check.py` needs no
@@ -97,6 +98,14 @@ The 3D worlds are built by `tools/worlds3d/<world>.py` on a small kit
 torus, dome, flat wing outlines, `eyes`, joint `chain`s) at the code's sizes,
 colours and pivots, and `clip()`, which samples a pose function once per
 frame and keys only the nodes and channels that move.
+
+In the game, `GLB` in `index.html` reads a world's GLBs (meshes and plain
+colours only, so it needs no GLTFLoader) and dresses the world the code
+built: each model part is hung on the page shape with the same rest place,
+size and colour, and that shape is hidden. The code's `step(t)` still moves
+everything, so the models' own clips are not played in the game; they are
+for `tools/viewer.html`. A model that can't be matched leaves the page's
+shapes showing.
 
 ## Inventory (read from `index.html`)
 
