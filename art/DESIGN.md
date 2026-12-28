@@ -308,3 +308,9 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
   - **Loading:** a look's files load the first time the look is on the stage (`lookArt()` in `index.html`), never for the Styles tab's tiles; until they arrive, or if they can't, the look stays as it was.
   - **Saving:** the same tiles and ramps are drawn in kept pictures, GIFs and videos. From disk they come as data (`looks/pictures.js`, made by `tools/disk_packs.py`; `design_check.py` checks it is up to date).
   - **Before and after:** `previews/looks/step5/`.
+- 2026-12-28, batch step 6: the final pass. Nothing needed changing; measured:
+  - **Condition 2:** no device emoji shows anywhere in the UI, other than the two kept (the placeholder and the tab title). Checked in 10 states (start, the five tabs, a toast, the keep panel, the photo picker, the camera booth), at 1280×800 and on a phone. The same scan finds 16–60 device emoji per state on the page before the redesign, so the scan works.
+  - **Condition 1:** `design_check.py` passes, every scene and world at both sizes (run on Blender 5.3.1 as a Python module, `pip install bpy`).
+  - **Condition 3:** 6.64 MB of art (budget about 7.1 MB); the first screen is still 1.42 MB.
+  - **Accessible names:** the accessibility tree is identical to the page before the redesign (`main`) in those 10 states at both sizes.
+  - **Composition:** at the centre of every letter, in every scene at both sizes, the word is on top (672 letters); the mascot is only the logo mark.
