@@ -471,6 +471,7 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
   -webkit-text-stroke: var(--strokeW, .12em) hsl(var(--h, 0) 90% 42%); paint-order: stroke fill;
 }
 .look-bubble .g { filter: drop-shadow(0 .09em 0 hsl(var(--h, 0) 80% 35%)) drop-shadow(0 .16em .1em rgba(0, 0, 0, .25)); }
+html.art-bubble-ramp .look-bubble .t { background-image: linear-gradient(hsl(var(--h, 0) 100% 50%), hsl(var(--h, 0) 100% 50%)), var(--bubbleRamp); background-size: 100% 100%; background-blend-mode: color, normal; }
 /* -webkit-text-fill-color is NOT transitionable in Chromium (it snaps at t=0) and it wins over color,
    so the pour is driven by `color` alone and text-fill-color is left at its initial `currentcolor`. */
 .look-outline .t {
@@ -485,11 +486,11 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 .look-outline.filled .t, .look-outline.nostroke.filled .t { color: hsl(var(--h, 0) 95% 55%); }
 .look-neon .t { color: #fff; -webkit-text-fill-color: #fff; text-shadow: var(--neon, none); }
 .look-metal .t {
-  background-image: linear-gradient(180deg, #fff 0%, #dcdcdc 34%, #6f6f6f 50%, #f0f0f0 56%, #9c9c9c 78%, #fff 100%);
+  background-image: var(--chromeRamp, linear-gradient(180deg, #fff 0%, #dcdcdc 34%, #6f6f6f 50%, #f0f0f0 56%, #9c9c9c 78%, #fff 100%)); background-size: 100% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1px #4a4a4a; paint-order: stroke fill;
 }
-.look-metal.gold .t { background-image: linear-gradient(180deg, #fff6c2 0%, #ffd75e 34%, #b8860b 50%, #ffe58a 56%, #c99a2e 78%, #fff6c2 100%); -webkit-text-stroke: 1px #7a5a10; }
+.look-metal.gold .t { background-image: var(--goldRamp, linear-gradient(180deg, #fff6c2 0%, #ffd75e 34%, #b8860b 50%, #ffe58a 56%, #c99a2e 78%, #fff6c2 100%)); -webkit-text-stroke: 1px #7a5a10; }
 .look-metal .g { filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .45)); }
 .look-wavy .t {
   background-image: linear-gradient(180deg, #ffd200, #ff5e00 55%, #ff0077);
@@ -524,7 +525,7 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 }
 .look-fire .g { filter: drop-shadow(0 -.04em .12em #ff6a00) drop-shadow(0 0 .05em #ffb300); }
 .look-ice .t {
-  background-image: linear-gradient(180deg, #ffffff 0%, #d6f6ff 38%, #7fd6ff 62%, #3aa6f0 100%);
+  background-image: var(--iceRamp, linear-gradient(180deg, #ffffff 0%, #d6f6ff 38%, #7fd6ff 62%, #3aa6f0 100%)); background-size: 100% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   -webkit-text-stroke: var(--strokeW, .04em) #1c6fc4; paint-order: stroke fill;
 }
@@ -585,8 +586,8 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 }
 .look-lava .g { filter: drop-shadow(0 0 .09em #ff5a00) drop-shadow(0 .03em .16em rgba(255, 170, 0, .7)); }
 .look-diamond .t {
-  background-image: var(--gemsImg, none), linear-gradient(180deg, #f2fdff 0%, #9fdcff 55%, #6aa8ff 100%);
-  background-size: .75em .75em, 100% 100%;
+  background-image: var(--diamondRamp, none), var(--gemsImg, none), linear-gradient(180deg, #f2fdff 0%, #9fdcff 55%, #6aa8ff 100%);
+  background-size: 100% 100%, .75em .75em, 100% 100%; background-blend-mode: soft-light, normal, normal; /* the ramp: a sheen over the gems */
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   -webkit-text-stroke: var(--strokeW, .04em) #ffffff; paint-order: stroke fill;
 }
@@ -606,7 +607,7 @@ html.calm #soundBtn.wiggle .ico, html.calm .line.typing::after { animation: none
 }
 .look-dino .g { filter: drop-shadow(.04em .06em 0 #0d3f1e); }
 .look-movie .t {
-  background-image: linear-gradient(180deg, #fffbe0 0%, #ffe07a 30%, #ffb02e 52%, #fff0a8 58%, #e8851a 82%, #a84a00 100%);
+  background-image: var(--movieRamp, linear-gradient(180deg, #fffbe0 0%, #ffe07a 30%, #ffb02e 52%, #fff0a8 58%, #e8851a 82%, #a84a00 100%)); background-size: 100% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   -webkit-text-stroke: var(--strokeW, .02em) #5a2500; paint-order: stroke fill;
 }
@@ -1846,7 +1847,7 @@ function star4(c, x, y, r) {
   c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r);
   c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.fill();
 }
-const TILES = {};
+const TILES = {}, RAMPS = {};
 function makeTile(kind) {
   const N = 96, cv = document.createElement('canvas'); cv.width = cv.height = N;
   const c = cv.getContext('2d'), r = mulberry32({ glitter: 7, stars: 11, sprinkles: 23, tiger: 31, seeds: 37, goo: 41, lava: 43, gems: 47 }[kind] || 1);
@@ -1936,6 +1937,27 @@ function makeTile(kind) {
 ['glitter', 'stars', 'sprinkles', 'tiger', 'seeds', 'goo', 'lava', 'gems', 'bar', 'scales'].forEach((k) => {
   try { TILES[k] = makeTile(k); root.style.setProperty('--' + k + 'Img', 'url(' + TILES[k].toDataURL() + ')'); } catch (e) { /* the looks keep their base colours */ }
 });
+/* Toy Box: the rendered tiles and ramps in art/looks take the place of the ones above, the first time a look is on
+   the stage (not for the Styles tab's tiles); until one has come, or if it can't, the look stays as it was. On the
+   page (CSS) and in a kept picture (TILES, RAMPS) alike; from disk they come as data (art/looks/pictures.js). */
+const LOOK_ART = { glitter: 'glitter', galaxy: 'stars', sprinkles: 'sprinkles', tiger: 'tiger', melon: 'seeds', slime: 'goo', lava: 'lava', diamond: 'gems diamond-ramp',
+  choco: 'bar', dino: 'scales', metal: 'chrome-ramp gold-ramp', movie: 'movie-ramp', ice: 'ice-ramp', bubble: 'bubble-ramp' };
+const TILE_ART = { glitter: 'glitter', stars: 'galaxy', sprinkles: 'sprinkles', tiger: 'tiger', seeds: 'melon', goo: 'slime', lava: 'lava', gems: 'diamond', bar: 'choco', scales: 'dino' };
+const lookAsked = {};
+function lookArt(id) {
+  for (const a of (LOOK_ART[id] || '').split(' ')) {
+    if (!a || lookAsked[a]) continue; lookAsked[a] = 1;
+    setTimeout(() => { /* (after the page's start-up, so the loader below is there) */
+      const name = a.replace(/-ramp$/, ''), ramp = name !== a, im = new Image();
+      im.onload = () => {
+        if (ramp) RAMPS[name] = im; else TILES[a] = im;
+        root.style.setProperty('--' + name + (ramp ? 'Ramp' : 'Img'), 'url("' + im.src + '")'); root.classList.add('art-' + a);
+      };
+      im.onerror = () => { delete lookAsked[a]; }; /* asked again the next time the look is on */
+      toyLoad(im, 'looks/' + (ramp ? a : TILE_ART[a] + '-tile') + '.webp');
+    }, 0);
+  }
+}
 /* a look painted by background-clip:text, with a solid fallback colour where that is missing */
 const clipLook = (cls, fallback) => (ctx) => {
   const l = ctx.line; l.classList.add(cls);
@@ -1973,7 +1995,7 @@ function layoutPass(ctx, fs) {
 function swapLook(ctx, look) {
   /* NOTE: never writes ctx.combo — that object is state.lastCombo, and a temporary arch→wavy
      fallback at one viewport size must not rewrite what "again" / the next replay will use. */
-  clearLook(ctx); ctx.look = look; look.apply(ctx);
+  clearLook(ctx); ctx.look = look; look.apply(ctx); lookArt(look.id);
   ctx.line.classList.toggle('oneline', !!look.oneLine);
 }
 /* Start from the STAGE's size, not the window's: a short word should fill the stage it is on (a
@@ -2789,7 +2811,7 @@ function build(text, combo) {
       a.finished.catch(() => {}); ctx.anims.push(a); return a;
     }
   };
-  look.apply(ctx);
+  look.apply(ctx); lookArt(look.id);
   return ctx;
 }
 
@@ -9152,6 +9174,26 @@ const KEEP = (() => {
     return p;
   }
   const texture = (kind, em) => (c, P) => { const p = tilePattern(c, kind, em * P.fs); if (p) { c.fillStyle = p; c.fillRect(-P.pad, -P.pad, P.bw + P.pad * 2, P.bh + P.pad * 2); } };
+  /* a rendered ramp (art/looks) stretched over the letter as in CSS; the page's own gradient until it has come */
+  function stretch(c, P, im) {
+    const p = c.createPattern(im, 'repeat'); if (!p) return null;
+    try { p.setTransform(new DOMMatrix([P.bw / im.width, 0, 0, P.bh / im.height, 0, 0])); } catch (e) { return null; }
+    return p;
+  }
+  const ramp = (c, P, name, stops) => (RAMPS[name] && stretch(c, P, RAMPS[name])) || down(c, P, stops);
+  /* bubble gum's ramp in the letter's hue (CSS: background-blend-mode color) */
+  const tinted = (im, h) => {
+    const k = 'hue' + h; if (im[k]) return im[k];
+    const t = newCanvas(im.width, im.height), x = t.getContext('2d'); x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'color'; x.fillStyle = hsl(h, 100, 50); x.fillRect(0, 0, t.width, t.height); return (im[k] = t);
+  };
+  /* a ramp laid over what is painted, as a soft-light sheen (CSS: background-blend-mode soft-light) */
+  const sheen = (name) => (c, P) => {
+    const im = RAMPS[name]; if (!im) return;
+    const t = newCanvas(c.canvas.width, c.canvas.height), x = t.getContext('2d'); x.drawImage(c.canvas, 0, 0);
+    x.setTransform(c.getTransform()); x.globalCompositeOperation = 'soft-light'; x.drawImage(im, 0, 0, P.bw, P.bh);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(t, 0, 0); /* (source-atop: only on the letter) */
+  };
   const PAINT = {
     rainbow: (P) => ({ base: (c) => across(c, P, RAINBOW), drops: [[3, 4, 0, 'rgba(0,0,0,.35)']] }),
     arch: (P) => PAINT.rainbow(P),
@@ -9161,13 +9203,13 @@ const KEEP = (() => {
       const shade = hsl(P.h, 95, 30), text = []; for (let k = 1; k <= D; k++) text.push([k, k, 0, shade]); text.push([D + 3, D + 6, 14, 'rgba(0,0,0,.35)']);
       return { base: () => P.col(hsl(P.h, 95, 58)), stroke: [1, shade], text };
     },
-    bubble: (P) => ({ base: (c) => down(c, P, [[0, '#fff'], [.46, '#fff'], [.46, hsl(P.h, 100, 88)], [1, hsl(P.h, 100, 88)]]), stroke: [.12 * P.fs, hsl(P.h, 90, 42)],
+    bubble: (P) => ({ base: (c) => (RAMPS.bubble && stretch(c, P, tinted(RAMPS.bubble, P.h))) || down(c, P, [[0, '#fff'], [.46, '#fff'], [.46, hsl(P.h, 100, 88)], [1, hsl(P.h, 100, 88)]]), stroke: [.12 * P.fs, hsl(P.h, 90, 42)],
       drops: [[0, .09 * P.fs, 0, hsl(P.h, 80, 35)], [0, .16 * P.fs, .1 * P.fs, 'rgba(0,0,0,.25)']] }),
     outline: (P) => ({ base: () => P.col(hsl(P.h, 95, 55)), fillAlpha: P.fill, stroke: [Math.max(2, .07 * P.fs), INK] }),
     neon: (P) => ({ base: () => P.col('#fff'), text: P.n > 40 ? [[0, 0, 2, '#fff'], [0, 0, 14, P.glow]] : [[0, 0, 2, '#fff'], [0, 0, 8, P.glow], [0, 0, 18, P.glow], [0, 0, 36, P.glow], [0, 0, 70, P.glow]] }),
     metal: (P) => {
       const gold = P.gold;
-      return { base: (c) => down(c, P, gold ? [[0, '#fff6c2'], [.34, '#ffd75e'], [.5, '#b8860b'], [.56, '#ffe58a'], [.78, '#c99a2e'], [1, '#fff6c2']] : [[0, '#fff'], [.34, '#dcdcdc'], [.5, '#6f6f6f'], [.56, '#f0f0f0'], [.78, '#9c9c9c'], [1, '#fff']]),
+      return { base: (c) => ramp(c, P, gold ? 'gold' : 'chrome', gold ? [[0, '#fff6c2'], [.34, '#ffd75e'], [.5, '#b8860b'], [.56, '#ffe58a'], [.78, '#c99a2e'], [1, '#fff6c2']] : [[0, '#fff'], [.34, '#dcdcdc'], [.5, '#6f6f6f'], [.56, '#f0f0f0'], [.78, '#9c9c9c'], [1, '#fff']]),
         stroke: [1, gold ? '#7a5a10' : '#4a4a4a'], drops: [[2, 3, 2, 'rgba(0,0,0,.45)']] };
     },
     wavy: (P) => ({ base: (c) => down(c, P, [[0, '#ffd200'], [.55, '#ff5e00'], [1, '#ff0077']]), drops: [[2, 3, 0, 'rgba(0,0,0,.35)']] }),
@@ -9183,7 +9225,7 @@ const KEEP = (() => {
       drops: [[0, 0, .08 * P.fs, 'rgba(255,255,255,.9)'], [.03 * P.fs, .06 * P.fs, 0, '#8a2bbf']] }),
     fire: (P) => ({ base: (c) => down(c, P, [[0, '#ff2d00'], [.45, '#ff8a00'], [.85, '#ffe14a'], [1, '#fff6c8']]), stroke: [.03 * P.fs, '#a51b00'],
       drops: [[0, -.04 * P.fs, .12 * P.fs, '#ff6a00'], [0, 0, .05 * P.fs, '#ffb300']] }),
-    ice: (P) => ({ base: (c) => down(c, P, [[0, '#ffffff'], [.38, '#d6f6ff'], [.62, '#7fd6ff'], [1, '#3aa6f0']]), stroke: [.04 * P.fs, '#1c6fc4'],
+    ice: (P) => ({ base: (c) => ramp(c, P, 'ice', [[0, '#ffffff'], [.38, '#d6f6ff'], [.62, '#7fd6ff'], [1, '#3aa6f0']]), stroke: [.04 * P.fs, '#1c6fc4'],
       drops: [[0, 0, .1 * P.fs, 'rgba(180,240,255,.95)'], [.03 * P.fs, .05 * P.fs, 0, '#145a9e']] }),
     galaxy: (P) => ({ base: (c) => down(c, P, [[0, '#1b0b4a'], [.4, '#4a1aa0'], [.75, '#c03bb5'], [1, '#ff7ad9']], 135), layers: [texture('stars', 1.1)], stroke: [.03 * P.fs, '#e9d8ff'],
       drops: [[0, 0, .12 * P.fs, 'rgba(170,120,255,.8)']] }),
@@ -9209,12 +9251,12 @@ const KEEP = (() => {
       drops: [[0, .07 * P.fs, 0, '#0f6a2a'], [0, 0, .1 * P.fs, 'rgba(170,255,90,.85)']] }),
     lava: (P) => ({ base: (c) => down(c, P, [[0, '#6b2012'], [.6, '#2e0d0a'], [1, '#140606']]), layers: [texture('lava', 1.1)], stroke: [.035 * P.fs, '#ff7a1a'],
       drops: [[0, 0, .09 * P.fs, '#ff5a00'], [0, .03 * P.fs, .16 * P.fs, 'rgba(255,170,0,.7)']] }),
-    diamond: (P) => ({ base: (c) => down(c, P, [[0, '#f2fdff'], [.55, '#9fdcff'], [1, '#6aa8ff']]), layers: [texture('gems', .75)], stroke: [.04 * P.fs, '#ffffff'],
+    diamond: (P) => ({ base: (c) => down(c, P, [[0, '#f2fdff'], [.55, '#9fdcff'], [1, '#6aa8ff']]), layers: [texture('gems', .75), sheen('diamond')], stroke: [.04 * P.fs, '#ffffff'],
       drops: [[0, 0, .08 * P.fs, 'rgba(255,255,255,.95)'], [.03 * P.fs, .06 * P.fs, 0, '#3a6fd0']] }),
     choco: (P) => ({ base: (c) => down(c, P, [[0, '#b06a30'], [.55, '#7a4220'], [1, '#4a2410']]), layers: [texture('bar', .46)], stroke: [.045 * P.fs, '#2e1608'],
       drops: [[.03 * P.fs, .07 * P.fs, 0, '#2e1608'], [0, .1 * P.fs, .08 * P.fs, 'rgba(0,0,0,.25)']] }),
     dino: (P) => ({ base: (c) => down(c, P, [[0, '#c9f76b'], [.55, '#45c25c'], [1, '#1f8f45']]), layers: [texture('scales', .8)], stroke: [.05 * P.fs, '#145a2c'], drops: [[.04 * P.fs, .06 * P.fs, 0, '#0d3f1e']] }),
-    movie: (P) => ({ base: (c) => down(c, P, [[0, '#fffbe0'], [.3, '#ffe07a'], [.52, '#ffb02e'], [.58, '#fff0a8'], [.82, '#e8851a'], [1, '#a84a00']]), stroke: [.02 * P.fs, '#5a2500'],
+    movie: (P) => ({ base: (c) => ramp(c, P, 'movie', [[0, '#fffbe0'], [.3, '#ffe07a'], [.52, '#ffb02e'], [.58, '#fff0a8'], [.82, '#e8851a'], [1, '#a84a00']]), stroke: [.02 * P.fs, '#5a2500'],
       drops: [[0, .04 * P.fs, 0, '#7a3300'], [0, .05 * P.fs, 0, '#4a1e00'], [0, .1 * P.fs, .14 * P.fs, 'rgba(0,0,0,.55)']] })
   };
   const CLIP_LOOKS = { rainbow: 1, arch: 1, bubble: 1, metal: 1, wavy: 1, unicorn: 1, lollipop: 1, glitter: 1, fire: 1, ice: 1, galaxy: 1, balloon: 1, sprinkles: 1,

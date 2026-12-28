@@ -265,10 +265,10 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
 - **Art loads per scene,** the first time that scene is shown, as the test does: a picture is requested the first time it is drawn, and until it arrives the old drawing stands in. UI icons and the logo load with the page.
 - **Track totals against the projection** at every batch step. Record the new figure here and flag it if a step would push past the budget.
 
-| Budget | Projection | Now (step 4: all 16 2D scenes, all 11 3D worlds, 118 icons and 27 scene tiles wired in) |
+| Budget | Projection | Now (step 5: all 16 2D scenes, all 11 3D worlds, 118 icons, 27 scene tiles and the letter looks wired in) |
 |---|---|---|
-| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 6.54 MB wired in; 6.64 MB of art made so far (2d, 3d, looks, ui) |
-| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.42 MB at most, with the heaviest 2D scene (page 0.82, `art/ui` 0.33, Flower Garden 0.27). Measured in a browser, a first visit loads the page and 61 KB of icons, then the scene's art the first time it is shown (Garden 273 KB, Under the Sea 202 KB): about 1.1 MB. The 27 scene tiles (160 KB) load with the Scenes tab. A 3D world's models load the first time the world is shown (Coral Reef 921 KB is the heaviest, Neon Sunset 106 KB the lightest), after three.js itself. |
+| All scenes, everything | about 7.1 MB (2D 2.11, 3D 4.06, posters 0.29, letter tiles 0.10, about 108 icons about 0.28, backplates and textures about 0.24, logo 0.02) | 6.64 MB wired in (step 5 added the letter looks, 0.10 MB, each loaded the first time its look is on the stage); 6.64 MB of art made (2d, 3d, looks, ui) |
+| First screen (page, UI icons and logo, one 2D scene) | about 1.3 MB (with the full icon set of about 0.28 MB) | 1.42 MB at most, with the heaviest 2D scene (page 0.82; step 5 added 3.6 KB of page code and no first-screen download, `art/ui` 0.33, Flower Garden 0.27). Measured in a browser, a first visit loads the page and 61 KB of icons, then the scene's art the first time it is shown (Garden 273 KB, Under the Sea 202 KB): about 1.1 MB. The 27 scene tiles (160 KB) load with the Scenes tab. A 3D world's models load the first time the world is shown (Coral Reef 921 KB is the heaviest, Neon Sunset 106 KB the lightest), after three.js itself. |
 | One icon | about 2.6 KB | 2.8 KB on average (118 icons, 325 KB, plus the 17 KB mascot) |
 | One backplate and texture | about 15 KB | 5–15 KB a backplate, about 1 KB a ground tile |
 
@@ -301,3 +301,10 @@ These values are the system as it ships. Batch work does not restyle the UI beyo
   - **Word hues:** each world's palette passes condition 1, measured on its stage (`tools/stage3d.js`).
   - **Scene tiles:** pictures of the 11 worlds, as for the 2D scenes.
   - **Saving:** pictures and GIFs save from a served page and from disk (`models.js` packs).
+- 2026-12-28, batch step 5: the letter looks.
+  - **Art:** the rendered tiles and ramps in `looks/` take the place of the page's own (`makeTile()` tiles and CSS gradients) in the 14 looks that have them: tiger, dino, chocolate, lava, slime, diamond, glitter, galaxy, sprinkles, melon (tiles, at the same `background-size` as before, so one tile is one repeat), chrome and its gold, movie star, ice (ramps, stretched over the letter as the gradients were).
+  - **Diamond:** its tile is opaque, so its ramp lies over the gems as a soft-light sheen.
+  - **Bubble gum:** the ramp is pink, so it is shown in each letter's own hue (`background-blend-mode: color`), keeping the word-colour rule.
+  - **Loading:** a look's files load the first time the look is on the stage (`lookArt()` in `index.html`), never for the Styles tab's tiles; until they arrive, or if they can't, the look stays as it was.
+  - **Saving:** the same tiles and ramps are drawn in kept pictures, GIFs and videos. From disk they come as data (`looks/pictures.js`, made by `tools/disk_packs.py`; `design_check.py` checks it is up to date).
+  - **Before and after:** `previews/looks/step5/`.

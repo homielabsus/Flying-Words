@@ -92,6 +92,8 @@ worn = re.search(r'const MODELS = \{(.*?)\};', page, re.S)  # the 3D worlds whos
 folders |= {'3d/' + d for d in re.findall(r"(\w+): '", worn.group(1))} if worn else set()
 for g in sorted(folders | set(re.findall(r"'((?:2d|3d)/\w+)/", page))):
     groups[g] = folder_size(g)
+if "'looks/'" in page:  # the letter looks' tiles and ramps, each the first time its look is on the stage
+    groups['looks'] = folder_size('looks')
 page_b = os.path.getsize(PAGE)
 for g in sorted(groups):
     print(f'  {g:12} {groups[g] / 1024:7.1f} KB')
@@ -108,7 +110,7 @@ if first > FIRST_MB * 2**20 * 1.1:
 if everything > ALL_MB * 2**20 * 1.1:
     fails.append(f'all art {everything / 2**20:.2f} MB is over budget')
 
-for g in sorted(g for g in groups if g[:3] in ('2d/', '3d/')):  # the copies a page opened from disk uses
+for g in sorted(g for g in groups if g[:3] in ('2d/', '3d/') or g == 'looks'):  # the copies a page opened from disk uses
     p = disk_packs.target(g)
     if not os.path.exists(p) or open(p, encoding='utf-8').read() != disk_packs.pack(g):
         fails.append(g + '/' + os.path.basename(p) + ' is out of date: run art/tools/disk_packs.py')
